@@ -1,13 +1,23 @@
 
+import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import HomePage from './Pages/HomePage/HomePage'
+import NotFoundPage from './services/interface/utils/NotFoundPage'
+import NavBar from './components/NavBar/NavBar'
+
+
+
 
 function App() {
 
 
   return (
     <>
-    <HomePage />
+    <NavBar />
+    <Routes>
+      <Route path='/' element={<HomePage />} />
+      <Route path='*' element={<NotFoundPage />} />
+    </Routes>
      
     </>
   )
