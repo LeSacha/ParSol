@@ -1,10 +1,34 @@
 import { Banner, Button, Card, Label, TextInput } from "flowbite-react";
+import { useEffect, useState } from "react";
 import { HiX } from 'react-icons/hi';
+import { getTodos } from "../../services/api/todo";
+
+
 
 export default function HomePage() {
 
+    const [todoList, setTodoList] = useState<any>([])
+
+    useEffect(() => {
+        console.log("Je suis dans le useEffect");
+
+        async function loadTodos() {
+            const todos = await getTodos();
+            setTodoList(todos)
+        }
+
+        loadTodos();
+    }, [])
+
+    
     return (
         <>
+        {todoList.map((todo:any, index:number)=>
+        (
+            <div key={index}>
+                <p>{todo.title}</p>
+            </div>
+        ))}
             <Banner>
                 <div className="flex w-full items-center justify-between border-b border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700">
                     <div className="mx-auto flex w-full flex-shrink-0 items-center sm:w-auto">
