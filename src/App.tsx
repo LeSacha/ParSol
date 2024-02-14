@@ -4,6 +4,7 @@ import './App.css'
 import HomePage from './Pages/HomePage/HomePage'
 import NotFoundPage from './services/interface/utils/NotFoundPage'
 import NavBar from './components/NavBar/NavBar'
+import FooterComponent from './components/Footer/Footer'
 
 
 
@@ -18,7 +19,7 @@ function App() {
       <Route path='/' element={<HomePage />} />
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
-     
+     <FooterComponent/>
     </>
   )
 }
