@@ -12,7 +12,8 @@ export default function CarpoolingListPage() {
   const toggleButton = () => {
     setIsButtonActive(!isButtonActive);
   };
-console.log(fakerCarpooling)
+  
+  console.log(fakerCarpooling)
 
   return (
     <div className="flex flex-col items-center mt-8">

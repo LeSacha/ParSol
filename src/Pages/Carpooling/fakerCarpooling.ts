@@ -14,13 +14,13 @@ lattitude?:string,
 city?:string,
 description?:string,
 picture?:string,
-info:Carpooling_info,
+info:CarpoolingInfo,
 userId:string, 
 created_at:string,
 updated_at:string,
 }
 
-type Carpooling_info = {
+type CarpoolingInfo = {
 id:string,
 departure_time?:string,
 arrival_time:string,
@@ -33,7 +33,7 @@ updated_at:string,
 
 export const fakerCarpooling:Ads[] = [
     {
-        id:uuid(),
+        id:"string",
         title:"",
         type: AdsType.Carpooling,
         isAvailable:true,
@@ -50,7 +50,7 @@ export const fakerCarpooling:Ads[] = [
         userId:uuid(),
         created_at:"lundi",
         updated_at:"lundi",
-    }
+    },   
 
 ]
 
