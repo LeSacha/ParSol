@@ -14,7 +14,7 @@ export default function Outings() {
 
                 <Dropdown label="Date" dismissOnClick={false}>
                     <Datepicker
-                        weekStart={1} // Monday
+                        weekStart={1} 
                     />
 
                 </Dropdown>
