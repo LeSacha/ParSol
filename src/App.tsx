@@ -6,7 +6,7 @@ import NotFoundPage from './services/interface/utils/NotFoundPage'
 import NavBar from './components/NavBar/NavBar'
 import Outings from './Pages/Outings/Outings'
 import FooterComponent from './components/Footer/Footer'
-import Tutoring from './Pages/Tutoring/tutoring'
+import Tutoring from './Pages/Tutoring/TutoringPage'
 
 
 
