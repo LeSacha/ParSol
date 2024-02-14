@@ -6,6 +6,7 @@ import NotFoundPage from './services/interface/utils/NotFoundPage'
 import NavBar from './components/NavBar/NavBar'
 import Outings from './Pages/Outings/Outings'
 import FooterComponent from './components/Footer/Footer'
+import Tutoring from './Pages/Tutoring/tutoring'
 
 
 
@@ -19,6 +20,7 @@ function App() {
     <Routes>
       <Route path='/' element={<HomePage />} />
       <Route path='/outings' element={<Outings />} />
+      <Route path='/tutoring' element={<Tutoring />} />
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
      <FooterComponent/>
