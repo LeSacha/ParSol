@@ -126,10 +126,10 @@ export default function TutoringsPage() {
                   {tutoring.city}
                 </p>
 
-                <Button>Détails</Button>
                 <div className="flex justify-center gap-4">
-                  <Button color="warning">Modifier</Button>
-                  <Button color="failure">Supprimer</Button>
+                    <Button className="w-24" >Détails</Button>
+                    <Button className="w-24" color="warning">Modifier</Button>
+                    <Button className="w-24" color="failure">Supprimer</Button>
                 </div>
               </Card>
             </div>

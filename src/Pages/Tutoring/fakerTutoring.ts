@@ -12,7 +12,7 @@ export const fakerTutorings = [
         school_level: 'CP',
         disponibility: 'Tous les jours',
         subject: 'Français',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
         
     },
     {
@@ -26,7 +26,7 @@ export const fakerTutorings = [
         school_level: 'CM2',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },
     {
         id: 3,
@@ -39,7 +39,7 @@ export const fakerTutorings = [
         school_level: 'CM1',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },
     {
         id: 4,
@@ -52,7 +52,7 @@ export const fakerTutorings = [
         school_level: 'CM2',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },
     {
         id: 5,
@@ -65,7 +65,7 @@ export const fakerTutorings = [
         school_level: '4ème',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },
     {
         id: 6,
@@ -78,7 +78,7 @@ export const fakerTutorings = [
         school_level: 'CM2',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },
     {
         id: 7,
@@ -91,7 +91,7 @@ export const fakerTutorings = [
         school_level: 'CE2',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },
     {
         id: 8,
@@ -104,7 +104,7 @@ export const fakerTutorings = [
         school_level: '3ème',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },  {
         id: 9,
         title: 'Soutien',
@@ -116,7 +116,7 @@ export const fakerTutorings = [
         school_level: '6ème',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     },
     {
         id: 10,
@@ -129,7 +129,7 @@ export const fakerTutorings = [
         school_level: 'CE1',
         disponibility: 'Tous les jours',
         subject: 'Maths',
-        picture: "https://th.bing.com/th/id/R.103796a9f6dd03740323dfb14710f250?rik=S67YtI3qkpDsgQ&pid=ImgRaw&r=0",
+        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
     }
 ];
 
