@@ -5,6 +5,7 @@ import HomePage from './Pages/HomePage/HomePage'
 import NotFoundPage from './services/interface/utils/NotFoundPage'
 import NavBar from './components/NavBar/NavBar'
 import CarpoolingListPage from './Pages/Carpooling/CarpoolingListPage'
+import CarpoolingDetailsPage from './Pages/Carpooling/CarpoolingDetailsPage'
 
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
     <Routes>
       <Route path='/' element={<HomePage />} />
       <Route path='/carpooling' element={<CarpoolingListPage />} />
+      <Route path='/carpooling/details' element={<CarpoolingDetailsPage />} />
       <Route path='*' element={<NotFoundPage />} />
     </Routes>     
     </>

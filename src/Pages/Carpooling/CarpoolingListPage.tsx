@@ -50,7 +50,7 @@ export default function CarpoolingListPage() {
           </div>
           {/* Cards */}
           {[...Array(4)].map((_, index) => (
-            <Card key={index} className="max-w-sm overflow-auto">
+            <Card key={index} onClick={()=>navigate("/carpooling/details")} className="max-w-sm overflow-auto">
               <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
                 Noteworthy technology acquisitions 2021
               </h5>
