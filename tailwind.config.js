@@ -7,6 +7,11 @@ module.exports = {
   
   theme: {
     extend: {
+      colors: {
+        'bleuPastel': '#6071D7',
+        'fauxBlanc' : '#F9FAFF',
+        'bleuFonce' : '#03045E',
+      },
     },
   },
 
