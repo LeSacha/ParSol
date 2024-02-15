@@ -10,6 +10,7 @@ import Outings from './Pages/Outings/Outings'
 import FooterComponent from './components/Footer/Footer'
 import Tutoring from './Pages/Tutoring/TutoringPage'
 import Ads from './Pages/Ads/Ads'
+import TutoringDetailPage from './Pages/Tutoring/TutoringDetailPage'
 
 
 
@@ -26,6 +27,7 @@ function App() {
       <Route path='/carpooling/details' element={<CarpoolingDetailsPage />} />     
       <Route path='/outings' element={<Outings />} />
       <Route path='/tutoring' element={<Tutoring />} />
+      <Route path='/tutoring/details/:idTutoring' element={< TutoringDetailPage />} />
       <Route path='/ads' element={<Ads />} />
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
