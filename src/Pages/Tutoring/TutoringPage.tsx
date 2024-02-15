@@ -22,16 +22,16 @@ export default function TutoringsPage() {
   return (
     <>
     {/* Affichage des filtres */}
-      <div className="flex flex-col w-2/3 m-auto gap-4">
+      <div className="flex flex-col w-4/5 m-auto gap-4">
         <div className="mt-4 flex justify-between">
           <Button
             onClick={handleClick}
             color={buttonStatus ? "bg-bleuPastel" : "failure"}
           >
-            Mes soutiens
+            Afficher mes soutiens
           </Button>
 
-          <Button className="bg-bleuPastel">+</Button>
+          <Button className="bg-bleuPastel">+ Ajouter</Button>
         </div>
 
         <div className="flex flex-wrap justify-between">
@@ -46,7 +46,7 @@ export default function TutoringsPage() {
             <div className="mb-2 block">
               <Label htmlFor="price" value="Prix" />
             </div>
-            <Select id="price" required>
+            <Select id="price" required className="w-28">
               <option>Gratuit</option>
               <option>Payant</option>
             </Select>
@@ -56,7 +56,7 @@ export default function TutoringsPage() {
             <div className="mb-2 block">
               <Label htmlFor="localisation" value="Lieu de la sortie" />
             </div>
-            <Select id="localisation" required>
+            <Select id="localisation" required className="w-28">
               <option>Autour de moi</option>
               <option>Mon établissement</option>
               <option>Ma ville</option>
@@ -67,7 +67,7 @@ export default function TutoringsPage() {
             <div className="mb-2 block">
               <Label htmlFor="school" value="Niveau scolaire" />
             </div>
-            <Select id="school" required>
+            <Select id="school" required className="w-28">
               <option>Primaire</option>
               <option>Collège</option>
             </Select>
@@ -77,7 +77,7 @@ export default function TutoringsPage() {
             <div className="mb-2 block">
               <Label htmlFor="school" value="Matière" />
             </div>
-            <Select id="school" required>
+            <Select id="school" required className="w-28">
               <option>Français</option>
               <option>Maths</option>
               <option>Maths</option>
