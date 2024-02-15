@@ -1,64 +1,67 @@
-import { NavLink } from "react-router-dom";
-import "./NavBar.css"
+import { Avatar, Dropdown, Navbar } from "flowbite-react";
+import { useNavigate } from "react-router-dom";
 
-export default function NavBar() {
-    return (
-        <>
-        <nav className="navbar">
-        <NavLink
-            to="/"
-            className={({ isActive }) =>
-                isActive ? "activeLink" : undefined
-            }
-        >
-            Accueil
-        </NavLink>
+export default function Nav() {
+  const navigate = useNavigate();
 
-        <NavLink
-            to="/ads"
-            className={({ isActive }) =>
-                isActive ? "activeLink" : undefined
-            }
+  return (
+    <Navbar fluid className="bg-bleuPastel">
+      <div className="flex md:order-2 gap-3">
+        <Navbar.Toggle className="bg-fauxBlanc" />
+        <Dropdown
+          arrowIcon={false}
+          inline
+          label={
+            <Avatar
+              alt="User settings"
+              img="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+              rounded
+            />
+          }
         >
-            Ads
-        </NavLink>
-
-        <NavLink
-            to="/authentication"
-            className={({ isActive }) =>
-                isActive ? "activeLink" : undefined
-            }
+          <Dropdown.Header>
+            <span className="block text-sm">Bonnie Green</span>
+            <span className="block truncate text-sm font-medium">
+              name@flowbite.com
+            </span>
+          </Dropdown.Header>
+          <Dropdown.Item>Profil</Dropdown.Item>
+          <Dropdown.Divider />
+          <Dropdown.Item>Se déconnecter</Dropdown.Item>
+        </Dropdown>
+      </div>
+      <Navbar.Collapse>
+        <Navbar.Link
+          className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
+          onClick={() => navigate("/")}
         >
-            Authentication
-        </NavLink>
-
-        <NavLink
-            to="/carpooling"
-            className={({ isActive }) =>
-                isActive ? "activeLink" : undefined
-            }
+          Accueil
+        </Navbar.Link>
+        <Navbar.Link
+          className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
+          onClick={() => navigate("/carpooling")}
         >
-           Carpooling
-        </NavLink>
-
-        <NavLink
-            to="/outings"
-            className={({ isActive }) =>
-                isActive ? "activeLink" : undefined
-            }
+          Covoiturage
+        </Navbar.Link>
+        <Navbar.Link
+          className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
+          onClick={() => navigate("/outings")}
         >
-            Outings
-        </NavLink>
-
-        <NavLink
-            to="/tutoring"
-            className={({ isActive }) =>
-                isActive ? "activeLink" : undefined
-            }
+          Sorties extra-scolaires
+        </Navbar.Link>
+        <Navbar.Link
+          className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
+          onClick={() => navigate("/ads")}
         >
-            Tutoring
-        </NavLink>
-        </nav>
-        </>
-    )
+          Annonces
+        </Navbar.Link>
+        <Navbar.Link
+          className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
+          onClick={() => navigate("/tutoring")}
+        >
+          Soutien scolaire
+        </Navbar.Link>
+      </Navbar.Collapse>
+    </Navbar>
+  );
 }

@@ -6,6 +6,12 @@ import NotFoundPage from './services/interface/utils/NotFoundPage'
 import NavBar from './components/NavBar/NavBar'
 import CarpoolingListPage from './Pages/Carpooling/CarpoolingListPage'
 import CarpoolingDetailsPage from './Pages/Carpooling/CarpoolingDetailsPage'
+import Outings from './Pages/Outings/Outings'
+import FooterComponent from './components/Footer/Footer'
+import Tutoring from './Pages/Tutoring/TutoringPage'
+import Ads from './Pages/Ads/Ads'
+
+
 
 
 function App() {
@@ -17,9 +23,13 @@ function App() {
     <Routes>
       <Route path='/' element={<HomePage />} />
       <Route path='/carpooling' element={<CarpoolingListPage />} />
-      <Route path='/carpooling/details' element={<CarpoolingDetailsPage />} />
+      <Route path='/carpooling/details' element={<CarpoolingDetailsPage />} />     
+      <Route path='/outings' element={<Outings />} />
+      <Route path='/tutoring' element={<Tutoring />} />
+      <Route path='/ads' element={<Ads />} />
       <Route path='*' element={<NotFoundPage />} />
-    </Routes>     
+    </Routes>
+     <FooterComponent/>      
     </>
   )
 }
