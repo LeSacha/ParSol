@@ -31,44 +31,46 @@ export default function Outings() {
                         <Datepicker
                             weekStart={1}
                         />
-                    </div>
 
-                    <div className="max-w-md">
-                        <div className="mb-2 block">
-                            <Label htmlFor="price" value="" />
-                        </div>
-                        <Select id="price" required>
-                            <option>Prix</option>
-                            <option>Gratuit</option>
-                            <option>Payant</option>
-                        </Select>
-                    </div>
-
-
-                    <div className="max-w-md">
-                        <div className="mb-2 block">
-                            <Label htmlFor="localisation" value="" />
-                        </div>
-                        <Select id="localisation" required>
-                            <option>Lieu de la sortie</option>
-                            <option>Autour de moi</option>
-                            <option>Mon établissement</option>
-                            <option>Ma ville</option>
-                        </Select>
-                    </div>
-
-                    <div className="max-w-md">
-                        <div className="mb-2 block">
-                            <Label htmlFor="school" value="" />
-                        </div>
-                        <Select id="school" required>
-                            <option>Niveau scolaire</option>
-                            <option>Primaire</option>
-                            <option>Collège</option>
-                        </Select>
                     </div>
                 </div>
-            </div >
+
+                <div className="max-w-md">
+                    <div className="mb-2 block">
+                        <Label htmlFor="price" value="" />
+                    </div>
+                    <Select id="price" required>
+                        <option>Prix</option>
+                        <option>Gratuit</option>
+                        <option>Payant</option>
+                    </Select>
+                </div>
+
+
+                <div className="max-w-md">
+                    <div className="mb-2 block">
+                        <Label htmlFor="localisation" value="" />
+                    </div>
+                    <Select id="localisation" required>
+                        <option>Lieu de la sortie</option>
+                        <option>Autour de moi</option>
+                        <option>Mon établissement</option>
+                        <option>Ma ville</option>
+                    </Select>
+                </div>
+
+                <div className="max-w-md">
+                    <div className="mb-2 block">
+                        <Label htmlFor="school" value="" />
+                    </div>
+                    <Select id="school" required>
+                        <option>Niveau scolaire</option>
+                        <option>Primaire</option>
+                        <option>Collège</option>
+                    </Select>
+                </div>
+            </div>
+        
 
 
             <div className="flex justify-center mt-2">
