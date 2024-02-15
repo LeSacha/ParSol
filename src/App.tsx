@@ -7,6 +7,7 @@ import NavBar from './components/NavBar/NavBar'
 import Outings from './Pages/Outings/Outings'
 import FooterComponent from './components/Footer/Footer'
 import Tutoring from './Pages/Tutoring/TutoringPage'
+import Ads from './Pages/Ads/Ads'
 
 
 
@@ -21,9 +22,10 @@ function App() {
       <Route path='/' element={<HomePage />} />
       <Route path='/outings' element={<Outings />} />
       <Route path='/tutoring' element={<Tutoring />} />
+      <Route path='/ads' element={<Ads />} />
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
-     <FooterComponent/>
+     <FooterComponent/>      
     </>
   )
 }
