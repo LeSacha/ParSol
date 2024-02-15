@@ -12,7 +12,7 @@ title?:string,
 type:AdsType.Carpooling,
 isAvailable:boolean,
 longitude?:number,
-lattitude?:number, 
+latitude?:number, 
 city?:string,
 description?:string,
 picture?:string,
@@ -34,8 +34,7 @@ updated_at:string,
 }
 
 function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
-    
-    return {    
+   return {    
         id: uuid(),
         departure_time: faker.date.future().toISOString(),
         arrival_time: faker.date.future().toISOString(),
@@ -47,62 +46,40 @@ function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
 
 }
 
-const commonAds = () => {
-    const id = uuid()
-    return{
-    id: id,
-    title: faker.lorem.words(),
-    type: AdsType.Carpooling,
-    isAvailable: true,
-    longitude: faker.location.longitude(),
-    lattitude: faker.location.latitude(),
-    city: faker.location.city(),
-    description: faker.lorem.paragraph(),
-    picture: faker.image.avatar(),
-    info:createRandomCarpoolingInfo(id),
-    userId: uuid(),
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-}
-}
-
-
-
-
-
 function createRandomCarpoolingAds(): Ads {
-    const adsId = uuid();
-    const carpoolingInfoId = uuid();
-    const departureTime = faker.date.future().toISOString();
-    const arrivalTime = faker.date.future().toISOString();
-    
+    const id = uuid();
     return {
-        id: adsId,
+        id: id,
         title: faker.lorem.words(),
         type: AdsType.Carpooling,
         isAvailable: true,
         longitude: faker.location.longitude(),
-        lattitude: faker.location.latitude(),
+        latitude: faker.location.latitude(),
         city: faker.location.city(),
         description: faker.lorem.paragraph(),
         picture: faker.image.avatar(),
-        info: {
-            id: carpoolingInfoId,
-            departure_time: departureTime,
-            arrival_time: arrivalTime,
-            place_departure: faker.location.streetAddress(),
-            place_arrival: faker.location.streetAddress(),
-            adsID: adsId,
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-        },
+        info: createRandomCarpoolingInfo(id),
         userId: uuid(),
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
     };
 }
 
-export const fakerCarpooling= [createRandomCarpoolingAds()]
+function generateCarpoolingAdsList(count: number): Ads[] {
+    const carpoolingAdsList: Ads[] = [];
+    for (let i = 0; i < count; i++) {
+        carpoolingAdsList.push(createRandomCarpoolingAds());
+    }
+    return carpoolingAdsList;
+}
+
+//GENERER DES CARPOOLING 
+export const fakerCarpooling: Ads[] = generateCarpoolingAdsList(10);
+
+
+
+
+
 
 
 

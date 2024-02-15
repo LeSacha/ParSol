@@ -17,7 +17,7 @@ export default function CarpoolingListPage() {
 
   return (
     <div className="flex flex-col items-center mt-8">
-      <div className="flex flex-col w-64 ">
+      <div className="flex flex-col">
         <Button>+ Publier une nouvelle annonce</Button>
         <div className="mt-8">
           <div className="flex max-w-md flex-col gap-4">
@@ -36,7 +36,7 @@ export default function CarpoolingListPage() {
               onClick={toggleButton}
               color={isButtonActive ? "success" : "gray"}
             >
-              Mes annonces
+              Afficher mes annonces
             </Button>
           </div>          
           <Button className="m-auto w-64 mt-4" color="blue">Rechercher </Button>
