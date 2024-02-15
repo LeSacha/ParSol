@@ -100,7 +100,7 @@ export default function TutoringsPage() {
         {tutorings &&
           tutorings.map((tutoring: any, index: number) => (
             <div key={index}>
-              <Card className="" imgSrc={tutoring.picture} horizontal>
+              <Card className="md:w-80" imgSrc={tutoring.picture} >
                 <div className="flex items-baseline justify-between ">
                   <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
                     {tutoring.title}
