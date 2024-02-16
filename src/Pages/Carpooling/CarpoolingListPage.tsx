@@ -1,13 +1,13 @@
 import { Button, Card, TextInput } from "flowbite-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { fakerCarpooling } from "./fakerCarpooling";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import { getCarpoolingAds } from "../../services/api/carpooling";
+import { queryClient } from "../../main";
 
 export default function CarpoolingListPage() {
     const navigate = useNavigate();
-
+    queryClient.cancelQueries({ queryKey: ["carpooling"] });
     //Gestion du bouton "Afficher mes annonces"
     const [isButtonActive, setIsButtonActive] = useState(false);
     const toggleButton = () => {
@@ -19,12 +19,16 @@ export default function CarpoolingListPage() {
         queryFn: () => getCarpoolingAds(),
     });
 
-    console.log(data);
+    function goToDetails(id: string) {
+        queryClient.cancelQueries({ queryKey: ["carpooling", `id:${id}`] });
+        navigate(`/carpooling/details/${id}`);
+    }
 
     return (
         <div className="flex flex-col items-center mt-8">
             <div className="flex flex-col">
                 <Button>+ Publier une nouvelle annonce</Button>
+
                 <div className="mt-8">
                     <div className="flex max-w-md flex-col gap-4">
                         <div>
@@ -72,28 +76,12 @@ export default function CarpoolingListPage() {
             </div>
 
             <div className="flex-grow p-4">
-                <div className="bg-white p-4 shadow rounded-lg">
-                    <div className="mb-4 font-bold text-xl w-full bg-blue-950 p-2 text-center text-white">
+                <div className="flex flex-col gap-4 bg-white p-4 shadow rounded-lg">
+                    <div className="font-bold text-xl w-full bg-blue-950 p-2 text-center text-white">
                         Ceci pourrait vous intéresser
                     </div>
-                    {/* {data?.datas.map((data, index) => (
-                        <Card
-                            key={index}
-                            onClick={() => navigate("/carpooling/:id")}
-                            className="max-w-sm overflow-auto"
-                        >
-                            <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                                Noteworthy technology acquisitions 2021
-                            </h5>
-                            <p className="font-normal text-gray-700 dark:text-gray-400">
-                                Here are the biggest enterprise technology
-                                acquisitions of 2021 so far, in reverse
-                                chronological order.
-                            </p>
-                        </Card>
-                    ))} */}
                     {data?.datas.map((ad, index) => (
-                        <Card key={index}>
+                        <Card className="overflow-auto" key={index}>
                             <div className="flex flex-col p-4">
                                 <div className="flex justify-between">
                                     <div className="flex flex-col">
@@ -104,9 +92,7 @@ export default function CarpoolingListPage() {
                                             {ad.info &&
                                                 ad.info.departure_time && (
                                                     <span className="text-lg font-semibold">
-                                                        {new Date(
-                                                            ad.info.departure_time
-                                                        ).toLocaleTimeString()}
+                                                        {ad.info.departure_time.toLocaleTimeString()}
                                                     </span>
                                                 )}
                                         </span>
@@ -115,6 +101,7 @@ export default function CarpoolingListPage() {
                                         <span className="text-sm font-medium">
                                             Places
                                         </span>
+
                                         <span className="text-lg font-semibold">
                                             {ad.info.space_available}
                                         </span>
@@ -131,7 +118,7 @@ export default function CarpoolingListPage() {
                                         </span>
                                     </div>
                                     <div className="flex flex-col">
-                                        <span className="text-sm font-medium">
+                                        <span className="text-sm font-medium text-end">
                                             Arrivée
                                         </span>
                                         <span className="text-lg font-semibold">
@@ -149,16 +136,26 @@ export default function CarpoolingListPage() {
                                     </p>
                                 </div>
 
-                                <div className="flex items-center mt-4">
-                                    <img
-                                        src={ad.picture}
-                                        alt="Avatar"
-                                        className="h-10 w-10 rounded-full"
-                                    />
-                                    <div className="flex flex-col ml-4">
+                                <div className="flex items-center mt-4 justify-between">
+                                    <div className="flex gap-4 items-center">
+                                        <img
+                                            src={ad.picture}
+                                            alt="Avatar"
+                                            className="h-10 w-10 rounded-full"
+                                        />
                                         <span className="text-lg font-semibold">
                                             {ad.userName}
                                         </span>
+                                    </div>
+                                    <div>
+                                        <Button
+                                            onClick={() => goToDetails(ad.id)}
+                                            className="px-4"
+                                            size={"xl"}
+                                        >
+                                            {" "}
+                                            Détails
+                                        </Button>
                                     </div>
                                 </div>
                             </div>

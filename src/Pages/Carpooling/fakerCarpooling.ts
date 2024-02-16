@@ -1,43 +1,7 @@
 import { v4 as uuid } from 'uuid';
 import { faker } from '@faker-js/faker';
+import { Ads, AdsType, CarpoolingInfo, Data } from './types';
 
-enum AdsType {
-    Carpooling="carpooling",
-    //+ les autres type
-    }
-
-type Ads = {
-id:string,
-title?:string,
-type:AdsType.Carpooling,
-isAvailable:boolean,
-longitude?:number,
-latitude?:number, 
-city?:string,
-description?:string,
-picture?:string,
-info:CarpoolingInfo,
-userId:string, 
-userName:string,
-created_at:string,
-updated_at:string,
-}
-
-type CarpoolingInfo = {
-id:string,
-departure_time?:string,
-arrival_time:string,
-place_departure?:string,
-place_arrival?:string,
-space_available?:number,
-adsID:string,
-created_at:string,
-updated_at:string,
-}
-
-type Data = {
-    datas:Ads[],
- }
 
 function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
    return {    
@@ -50,7 +14,6 @@ function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
         adsID: adsId,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),}
-
 }
 
 function createRandomCarpoolingAds(): Ads {
