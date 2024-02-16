@@ -1,10 +1,10 @@
-import { fakerCarpooling } from "../../Pages/Carpooling/fakerCarpooling";
-import { Ads, AdsWithDates } from "../../Pages/Carpooling/types";
+import { adsComments, fakerCarpooling } from "../../Pages/Carpooling/fakerCarpooling";
+import { Ads, AdsComment, AdsCommentWithDates, AdsWithDates } from "../../Pages/Carpooling/types";
 //import { useApi } from "../../hooks/useApi";
 
 //const api = useApi();
 
-function DateCarpoolingAds (ads: Ads):AdsWithDates {
+function dateCarpoolingAds (ads: Ads):AdsWithDates {
     const dataTemp: AdsWithDates = {
         ...ads,
         created_at: new Date(ads.created_at),
@@ -22,10 +22,20 @@ function DateCarpoolingAds (ads: Ads):AdsWithDates {
     return dataTemp;
 };
 
+function dateAdsComments (adsComment:AdsComment):AdsCommentWithDates {
+    const dataTemp: AdsCommentWithDates = {
+        ...adsComment,
+        date:new Date(adsComment.date),
+        created_at: new Date(adsComment.created_at),
+        updated_at: new Date(adsComment.updated_at),
+    };
+    return dataTemp;
+};
+
 export async function getCarpoolingAds() {
     try {
         //const { data } = await api.get("todos");
-        const dataTemp: AdsWithDates[] = fakerCarpooling.datas.map((data) => (DateCarpoolingAds(data)));
+        const dataTemp: AdsWithDates[] = fakerCarpooling.datas.map((data) => (dateCarpoolingAds(data)));
         const data = { datas: dataTemp };
         return data;
     } catch (error) {
@@ -38,10 +48,27 @@ export async function getCarpoolingAdsById(id: string) {
         //const { data } = await api.get("todos");
         const ad = fakerCarpooling.datas.find((ad) => ad.id == id);
         if (ad) {
-            const adWithDate = DateCarpoolingAds(ad)
+            const adWithDate = dateCarpoolingAds(ad)
             const data = { datas: adWithDate };
             return data;
         } else {
+            throw Error;
+        }
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+export async function getCommentsByAdId(id: string) {
+    try {
+        //const { data } = await api.get("todos");
+        const comments = adsComments.datas.filter((comment) => comment.adsId == id);
+        if (comments) {
+            const commentsWithDate:AdsCommentWithDates[] = comments.map(adsComment=>dateAdsComments(adsComment))
+            const data = {datas: commentsWithDate}
+            return data;
+        }
+         else {
             throw Error;
         }
     } catch (error) {

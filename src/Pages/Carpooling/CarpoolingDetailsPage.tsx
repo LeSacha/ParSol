@@ -2,7 +2,8 @@ import { Button, Card, Label, TextInput } from "flowbite-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { getCarpoolingAdsById } from "../../services/api/carpooling";
+import { getCarpoolingAdsById, getCommentsByAdId } from "../../services/api/carpooling";
+import Comments from "../../components/Comments/Comments";
 
 export default function CarpoolingDetailsPage() {
     const navigate = useNavigate();
@@ -13,7 +14,9 @@ export default function CarpoolingDetailsPage() {
         queryFn: () => getCarpoolingAdsById(id || ""),
     });
 
-    const ad = data?.datas;
+const ad = data?.datas;
+// const test = id?getCommentsByAdId(id):"";
+// console.log(test)
 
     return (
         <>
@@ -94,6 +97,8 @@ export default function CarpoolingDetailsPage() {
                     </div>
                 </Card>
             )}
+
+            <Comments AdsId="id"/>
         </>
     );
 }

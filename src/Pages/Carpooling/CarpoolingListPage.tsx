@@ -6,6 +6,12 @@ import { getCarpoolingAds } from "../../services/api/carpooling";
 import { queryClient } from "../../main";
 
 export default function CarpoolingListPage() {
+    // window.scroll({
+    //     top: 100,
+    //     left: 100,
+    //     behavior: "smooth",
+    //   });
+    
     const navigate = useNavigate();
     queryClient.cancelQueries({ queryKey: ["carpooling"] });
     //Gestion du bouton "Afficher mes annonces"
@@ -23,6 +29,7 @@ export default function CarpoolingListPage() {
         queryClient.cancelQueries({ queryKey: ["carpooling", `id:${id}`] });
         navigate(`/carpooling/details/${id}`);
     }
+    //console.log(allCommentsList)
 
     return (
         <div className="flex flex-col items-center mt-8">

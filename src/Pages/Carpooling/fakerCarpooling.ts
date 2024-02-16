@@ -1,6 +1,19 @@
 import { v4 as uuid } from 'uuid';
 import { faker } from '@faker-js/faker';
-import { Ads, AdsType, CarpoolingInfo, Data } from './types';
+import { Ads, AdsComment, AdsType, CarpoolingInfo, CommentsData, Data } from './types';
+
+function createRandomComment(adsID:string):AdsComment { 
+    return { 
+        id:uuid(),
+        message:faker.lorem.paragraph(),
+        date:new Date().toISOString(),
+        adsId:adsID,
+        userName: faker.person.fullName(),
+        userPicture: faker.image.avatar(),
+        created_at:new Date().toISOString(),
+        updated_at:new Date().toISOString(),
+    } 
+}
 
 
 function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
@@ -18,6 +31,7 @@ function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
 
 function createRandomCarpoolingAds(): Ads {
     const id = uuid();
+
     return {
         id: id,
         title: faker.lorem.words(),
@@ -45,15 +59,25 @@ function generateCarpoolingAdsList(count: number): Ads[] {
     return carpoolingAdsList;
 }
 
-//GENERER DES CARPOOLING 
+//Générer des annonces de carpooling 
 const fakerCarpoolingAdsonly: Ads[] = generateCarpoolingAdsList(10);
 
 export const fakerCarpooling: Data = {
     datas:fakerCarpoolingAdsonly,
 }
 
+//Générer des commentaires associés aux annonces 
+const adsCommentsOnly:AdsComment[] = [];
+fakerCarpoolingAdsonly.map((ads)=> {
+const numberOfComments:number = faker.number.int({min:3,max:10});
+for (let i = 0; i < numberOfComments; i++){
+    adsCommentsOnly.push(createRandomComment(ads.id))
+}
+})
 
-
+export const adsComments:CommentsData = {
+    datas: adsCommentsOnly,
+};
 
 
 
