@@ -17,11 +17,9 @@ export async function getTutoringById(id: any) {
     try {
         // const { data } = await api.get(`tutoring/${id}`);
         const tutorings = faker.datas;
-        console.log(tutorings);
-        const tutoring = tutorings.find((tutoring) => tutoring.id === id);
-        console.log(tutoring);
+        const tutoring = tutorings.find((tutoring) => tutoring.id == id);
         
-         return tutoring;
+        return tutoring;
     } catch ( error ) {
         console.log(error);
     }
