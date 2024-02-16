@@ -13,9 +13,6 @@ import Ads from './Pages/Ads/Ads'
 import TutoringDetailPage from './Pages/Tutoring/TutoringDetailPage'
 import TutoringAddPage from './Pages/Tutoring/TutoringAddPage'
 
-
-
-
 function App() {
 
 

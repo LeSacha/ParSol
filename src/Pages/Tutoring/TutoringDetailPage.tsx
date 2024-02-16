@@ -44,8 +44,8 @@ export default function TutoringDetailPage() {
                     </div>
                     <div className="flex justify-center gap-4">
                         <Button className="w-24" onClick={() => navigate(`/tutoring`)} >Retour</Button>
-                        <Button className="w-24" color="warning">Modifier</Button>
-                        <Button className="w-24" color="failure">Supprimer</Button>
+                        {/* <Button className="w-24" color="warning">Modifier</Button>
+                        <Button className="w-24" color="failure">Supprimer</Button> */}
                     </div>
                 </Card>
             </div>

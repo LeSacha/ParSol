@@ -3,14 +3,15 @@ import { Button, Label, Select, TextInput, Textarea } from "flowbite-react";
 import { useNavigate } from "react-router-dom";
 
 export default function TutoringAddPage() {
-  const {
-    register,
-    handleSubmit,
-    watch,
-    formState: { errors },
-  } = useForm();
+    const navigate = useNavigate();
 
-const navigate = useNavigate();
+    const {
+        register,
+        handleSubmit,
+        watch,
+        formState: { errors },
+    } = useForm();
+
 
   return (
     <>
@@ -21,34 +22,31 @@ const navigate = useNavigate();
                 <div className="mb-2 block">
                 <Label htmlFor="title" value="Titre de l'annonce :" />
                 </div>
-                <TextInput id="title" type="text" sizing="sm" />
+                <TextInput id="title" type="text" sizing="sm" {...register("title")} />
             </div>
             <div>
                 <div className="mb-2 block">
                 <Label htmlFor="category" value="Catégorie" />
                 </div>
-                <Select id="category" required>
-                    <option>Soutien scolaire</option>
+                <Select id="category" required {...register("category")}>
+                    <option>Objet trouvé/perdu</option>
+                    <option>Covoiturage</option>
+                    <option>Sortie extra scolaire</option>
                     <option>Annonce</option>
+                    <option>Soutien scolaire</option>
                 </Select>
             </div>
             <div>
                 <div className="mb-2 block">
                 <Label htmlFor="date" value="Date :" />
                 </div>
-                <TextInput id="date" type="date" sizing="md" />
-            </div>
-            <div>
-                <div className="mb-2 block">
-                <Label htmlFor="large" value="Large input" />
-                </div>
-                <TextInput id="large" type="text" sizing="lg" />
+                <TextInput id="date" type="date" sizing="md" {...register("date")} />
             </div>
             <div>
                 <div className="mb-2 block">
                 <Label htmlFor="school_level" value="Niveau scolaire :" />
                 </div>
-                <Select id="school_level" required>
+                <Select id="school_level" required {...register("school_level")}>
                     <option>CP</option>
                     <option>CE1</option>
                     <option>CE2</option>
@@ -64,7 +62,7 @@ const navigate = useNavigate();
                 <div className="mb-2 block">
                 <Label htmlFor="subject" value="Matière :" />
                 </div>
-                <Select id="subject" required>
+                <Select id="subject" required {...register("subject")}>
                     <option>Français</option>
                     <option>Maths</option>
                     <option>Anglais</option>
@@ -78,7 +76,7 @@ const navigate = useNavigate();
                 <div className="mb-2 block">
                 <Label htmlFor="disponobility" value="Disponibilités :" />
                 </div>
-                <Select id="disponobility" required>
+                <Select id="disponobility" required {...register("disponobility")}>
                     <option>Lundi</option>
                     <option>Mardi</option>
                     <option>Mercredi</option>
@@ -89,24 +87,15 @@ const navigate = useNavigate();
             </div>
             <div className="max-w-md">
                 <div className="mb-2 block">
-                <Label htmlFor="comment" value="Your message" />
+                <Label htmlFor="description" value="Votre message :" />
                 </div>
-                <Textarea id="comment" placeholder="Leave a comment..." required rows={4} />
+                <Textarea id="description" placeholder="Votre message..." required rows={4} {...register("description")} />
             </div>
             <div className="flex justify-center gap-4">
                 <Button className="w-24" color="gray" onClick={() => navigate("/tutoring")}>Retour</Button>
-                <Button className="w-24">Envoyer</Button>
+                <Button className="w-24" type="submit">Envoyer</Button>
             </div>
         </div>
-        
-
-        {/* register your input into the hook by invoking the "register" function */}
-        <input defaultValue="test" {...register("example")} />
-        {/* include validation with required or other standard HTML validation rules */}
-        <input {...register("exampleRequired", { required: true })} />
-        {/* errors will return when field validation fails */}
-        {errors.exampleRequired && <span>This field is required</span>}
-        <input type="submit" />
       </form>
     </>
   );

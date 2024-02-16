@@ -29,8 +29,8 @@ export async function getTutoringById(id: any) {
 {/* 
 export async function createTutoring(body:any) {
     try {
-        const { data } = await api.post("tutoring", body);
-        return data;
+        // const { data } = await api.post("tutoring", body);
+        // return data;
     } catch (error) {
         console.log(error);
     }

@@ -21,7 +21,7 @@ export default function TutoringsPage() {
         <div className="flex flex-col w-4/5 m-auto gap-4">
             <div className="mt-4 flex justify-between">
                 <Button> Afficher mes soutiens</Button>
-                <Button className="bg-bleuPastel" onClick={() => navigate("/tutoring/add")}><FaPlus className="mr-2" /> Ajouter</Button>
+                <Button className="" onClick={() => navigate("/tutoring/add")}><FaPlus className="mr-2" /> Créer une annonce</Button>
             </div>
 
             <div className="flex flex-wrap justify-between">
@@ -44,7 +44,7 @@ export default function TutoringsPage() {
 
                 <div className="max-w-md">
                     <div className="mb-2 block">
-                    <Label htmlFor="localisation" value="Lieu de la sortie" />
+                    <Label htmlFor="localisation" value="Lieu " />
                     </div>
                     <Select id="localisation" required className="w-28">
                     <option>Autour de moi</option>
