@@ -21,7 +21,7 @@ export default function TutoringsPage() {
         <div className="flex flex-col w-4/5 m-auto gap-4">
             <div className="mt-4 flex justify-between">
                 <Button> Afficher mes soutiens</Button>
-                <Button className="bg-bleuPastel">{" "}<FaPlus className="mr-2" /> Ajouter</Button>
+                <Button className="bg-bleuPastel" onClick={() => navigate("/tutoring/add")}><FaPlus className="mr-2" /> Ajouter</Button>
             </div>
 
             <div className="flex flex-wrap justify-between">
