@@ -29,15 +29,15 @@ function dateCarpoolingAds (ads: Ads):AdsWithDates {
     return dataTemp;
 };
 
-function dateAdsComments (adsComment:AdsComment):AdsCommentWithDates {
-    const dataTemp: AdsCommentWithDates = {
-        ...adsComment,
-        date:new Date(adsComment.date),
-        created_at: new Date(adsComment.created_at),
-        updated_at: new Date(adsComment.updated_at),
-    };
-    return dataTemp;
-};
+// function dateAdsComments (adsComment:AdsComment):AdsCommentWithDates {
+//     const dataTemp: AdsCommentWithDates = {
+//         ...adsComment,
+//         date:new Date(adsComment.date),
+//         created_at: new Date(adsComment.created_at),
+//         updated_at: new Date(adsComment.updated_at),
+//     };
+//     return dataTemp;
+// };
 
 export async function getCarpoolingAds() {
     try {
