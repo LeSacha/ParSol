@@ -2,8 +2,8 @@ import { Button, Card, Label, TextInput } from "flowbite-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { getCarpoolingAdsById, getCommentsByAdId } from "../../services/api/carpooling";
-import Comments from "../../components/Comments/Comments";
+import { getCarpoolingAdsById } from "../../services/api/carpooling";
+import Comment from "../../components/Comment/Comment";
 
 export default function CarpoolingDetailsPage() {
     const navigate = useNavigate();
@@ -15,8 +15,8 @@ export default function CarpoolingDetailsPage() {
     });
 
 const ad = data?.datas;
-// const test = id?getCommentsByAdId(id):"";
-// console.log(test)
+
+console.log(ad)
 
     return (
         <>
@@ -92,13 +92,18 @@ const ad = data?.datas;
                                     {" "}
                                     Retour
                                 </Button>
+                                <div>
+                                    
+                                </div>
                             </div>
                         </div>
                     </div>
                 </Card>
             )}
 
-            <Comments AdsId="id"/>
+            {ad?.comments.map((comment,index)=>{
+                return <Comment key={index} comment={comment}/>
+            } )}
         </>
     );
 }

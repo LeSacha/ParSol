@@ -1,4 +1,4 @@
-import { adsComments, fakerCarpooling } from "../../Pages/Carpooling/fakerCarpooling";
+import { fakerCarpooling } from "../../Pages/Carpooling/fakerCarpooling";
 import { Ads, AdsComment, AdsCommentWithDates, AdsWithDates } from "../../Pages/Carpooling/types";
 //import { useApi } from "../../hooks/useApi";
 
@@ -18,6 +18,13 @@ function dateCarpoolingAds (ads: Ads):AdsWithDates {
                 ? new Date(ads.info.arrival_time)
                 : undefined,
         },
+        comments:ads.comments.map( (comment) => ({
+            ...comment,
+            created_at: new Date(comment.created_at),
+            updated_at: new Date(comment.updated_at),
+            date: new Date(comment.date),
+        }),
+        )
     };
     return dataTemp;
 };
@@ -59,19 +66,19 @@ export async function getCarpoolingAdsById(id: string) {
     }
 }
 
-export async function getCommentsByAdId(id: string) {
-    try {
-        //const { data } = await api.get("todos");
-        const comments = adsComments.datas.filter((comment) => comment.adsId == id);
-        if (comments) {
-            const commentsWithDate:AdsCommentWithDates[] = comments.map(adsComment=>dateAdsComments(adsComment))
-            const data = {datas: commentsWithDate}
-            return data;
-        }
-         else {
-            throw Error;
-        }
-    } catch (error) {
-        console.log(error);
-    }
-}
+// export async function getCommentsByAdId(id: string) {
+//     try {
+//         //const { data } = await api.get("todos");
+//         const comments = adsComments.datas.filter((comment) => comment.adsId == id);
+//         if (comments) {
+//             const commentsWithDate:AdsCommentWithDates[] = comments.map(adsComment=>dateAdsComments(adsComment))
+//             const data = {datas: commentsWithDate}
+//             return data;
+//         }
+//          else {
+//             throw Error;
+//         }
+//     } catch (error) {
+//         console.log(error);
+//     }
+// }

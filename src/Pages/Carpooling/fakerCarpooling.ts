@@ -15,6 +15,15 @@ function createRandomComment(adsID:string):AdsComment {
     } 
 }
 
+//Générer des commentaires associés aux annonces 
+function generateCommentsListByAd(count: number,adsId:string): AdsComment[] {
+    const commentsList: AdsComment[] = [];
+    for (let i = 0; i < count; i++) {
+        
+        commentsList.push(createRandomComment(adsId));
+    }
+    return commentsList;
+}
 
 function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
    return {    
@@ -31,7 +40,7 @@ function createRandomCarpoolingInfo( adsId:string): CarpoolingInfo {
 
 function createRandomCarpoolingAds(): Ads {
     const id = uuid();
-
+    const numberOfComments:number = faker.number.int({min:3,max:7});
     return {
         id: id,
         title: faker.lorem.words(),
@@ -43,6 +52,7 @@ function createRandomCarpoolingAds(): Ads {
         description: faker.lorem.paragraph(),
         picture: faker.image.avatar(),
         info: createRandomCarpoolingInfo(id),
+        comments:generateCommentsListByAd(numberOfComments, id),
         userId: uuid(),
         userName:faker.person.fullName(),
         created_at: new Date().toISOString(),
@@ -66,18 +76,7 @@ export const fakerCarpooling: Data = {
     datas:fakerCarpoolingAdsonly,
 }
 
-//Générer des commentaires associés aux annonces 
-const adsCommentsOnly:AdsComment[] = [];
-fakerCarpoolingAdsonly.map((ads)=> {
-const numberOfComments:number = faker.number.int({min:3,max:10});
-for (let i = 0; i < numberOfComments; i++){
-    adsCommentsOnly.push(createRandomComment(ads.id))
-}
-})
 
-export const adsComments:CommentsData = {
-    datas: adsCommentsOnly,
-};
 
 
 

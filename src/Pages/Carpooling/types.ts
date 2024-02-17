@@ -40,6 +40,7 @@ export type Ads = {
   description?: string;
   picture?: string;
   info: CarpoolingInfo;
+  comments:AdsComment[];
   userId: string;
   userName: string;
   created_at: string;
@@ -57,6 +58,7 @@ export type AdsWithDates = {
   description?: string;
   picture?: string;
   info: CarpoolingInfoWithDates;
+  comments:AdsCommentWithDates[];
   userId: string;
   userName: string;
   created_at: Date;
