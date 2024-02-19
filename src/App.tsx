@@ -11,7 +11,9 @@ import FooterComponent from './components/Footer/Footer'
 import Tutoring from './Pages/Tutoring/TutoringPage'
 import Ads from './Pages/Ads/Ads'
 import TutoringDetailPage from './Pages/Tutoring/TutoringDetailPage'
-import TutoringAddPage from './Pages/Tutoring/TutoringAddPage'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import TutoringNewAddPage from './Pages/Tutoring/TutoringNewAddPage'
+
 
 function App() {
 
@@ -26,11 +28,12 @@ function App() {
       <Route path='/outings' element={<Outings />} />
       <Route path='/tutoring' element={<Tutoring />} />
       <Route path='/tutoring/details/:idTutoring' element={< TutoringDetailPage />} />
-      <Route path='/tutoring/add' element={< TutoringAddPage/>}/>
+      <Route path='/tutoring/add' element={< TutoringNewAddPage/>}/>
       <Route path='/ads' element={<Ads />} />
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
-     <FooterComponent/>      
+     <FooterComponent/>   
+     <ReactQueryDevtools/>   
     </>
   )
 }

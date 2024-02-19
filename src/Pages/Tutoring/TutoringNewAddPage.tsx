@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { Button, Label, Select, TextInput, Textarea } from "flowbite-react";
+import { Button, FileInput, Label, Select, TextInput, Textarea } from "flowbite-react";
 import { useNavigate } from "react-router-dom";
 
 export default function TutoringAddPage() {
@@ -11,7 +11,7 @@ export default function TutoringAddPage() {
         watch,
         formState: { errors },
     } = useForm();
-
+   
 
   return (
     <>
@@ -35,12 +35,6 @@ export default function TutoringAddPage() {
                     <option>Annonce</option>
                     <option>Soutien scolaire</option>
                 </Select>
-            </div>
-            <div>
-                <div className="mb-2 block">
-                <Label htmlFor="date" value="Date :" />
-                </div>
-                <TextInput id="date" type="date" sizing="md" {...register("date")} />
             </div>
             <div>
                 <div className="mb-2 block">
@@ -91,6 +85,12 @@ export default function TutoringAddPage() {
                 </div>
                 <Textarea id="description" placeholder="Votre message..." required rows={4} {...register("description")} />
             </div>
+            <div id="fileUpload" className="max-w-md">
+                <div className="mb-2 block">
+                    <Label htmlFor="picture" value="Ajouter une image :" />
+                </div>
+                <FileInput id="picture" helperText="" />
+            </div>
             <div className="flex justify-center gap-4">
                 <Button className="w-24" color="gray" onClick={() => navigate("/tutoring")}>Retour</Button>
                 <Button className="w-24" type="submit">Envoyer</Button>
@@ -100,3 +100,4 @@ export default function TutoringAddPage() {
     </>
   );
 }
+

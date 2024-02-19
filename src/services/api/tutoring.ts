@@ -1,12 +1,14 @@
-import { faker } from "../../Pages/Tutoring/fakerTutoring";
+import { fakerTutoring } from "../../Pages/Tutoring/fakerTutoring";
 
 // récupération de la liste des soutiens
 export async function getTutorings() {
     try {
         // const { data } = await api.get("tutoring");
-        const response = faker; 
+        const response = fakerTutoring; 
         // return data;    
-        return response.datas;
+        return response;
+        // console.log(response);
+        
     } catch (error) {
         console.log(error);
     }
@@ -16,7 +18,7 @@ export async function getTutorings() {
 export async function getTutoringById(id: any) {
     try {
         // const { data } = await api.get(`tutoring/${id}`);
-        const tutorings = faker.datas;
+        const tutorings = fakerTutoring;
         const tutoring = tutorings.find((tutoring) => tutoring.id == id);
         
         return tutoring;
@@ -26,8 +28,8 @@ export async function getTutoringById(id: any) {
 }
 
 // création d'un nouveau soutien
-{/* 
-export async function createTutoring(body:any) {
+export async function createTutoring() {
+
     try {
         // const { data } = await api.post("tutoring", body);
         // return data;
@@ -35,7 +37,7 @@ export async function createTutoring(body:any) {
         console.log(error);
     }
 }
-*/}
+
 
 // Suppression d'un soutien
 {/* 

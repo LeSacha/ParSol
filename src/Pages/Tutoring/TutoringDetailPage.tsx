@@ -3,11 +3,17 @@ import { getTutoringById } from "../../services/api/tutoring";
 import { Button, Card } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 
 export default function TutoringDetailPage() {
     const navigate = useNavigate();
     const { idTutoring } = useParams();
     const [tutoring, setTutoring] = useState({} as any);
+
+    const { data, isLoading, isError } = useQuery({
+        queryKey: ["tutoring", idTutoring],
+        queryFn: () => getTutoringById(idTutoring),
+    })
 
     useEffect(() => {
         async function getTutoring() {
@@ -22,9 +28,12 @@ export default function TutoringDetailPage() {
     }, [idTutoring]);
     // console.log(tutoring, idTutoring);
 
+    if (isLoading) return <div>Chargement...</div>;
+    if (isError) return <div>Une erreur est survenue</div>;
 
     return (
         <>
+            
             <div className="flex flex-wrap justify-center gap-4 m-auto mt-6">
                 <Card className="" imgSrc={tutoring.picture} horizontal>
                     <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
