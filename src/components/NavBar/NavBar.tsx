@@ -1,13 +1,27 @@
+import { useState } from "react";
 import { Avatar, Dropdown, Navbar } from "flowbite-react";
 import { useNavigate } from "react-router-dom";
+import { HiOutlineBell, HiEnvelope } from "react-icons/hi2";
 
 export default function Nav() {
   const navigate = useNavigate();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
 
   return (
     <Navbar fluid className="bg-bleuPastel">
-      <div className="flex md:order-2 gap-3">
-        <Navbar.Toggle className="bg-fauxBlanc" />
+      <div className="flex items-center md:order-2 gap-3">
+        <Navbar.Toggle className="bg-fauxBlanc" onClick={toggleMenu}>
+        </Navbar.Toggle>
+        <HiOutlineBell className="cursor-pointer text-3xl text-white" />
+        <HiEnvelope className="cursor-pointer text-3xl text-white" />
         <Dropdown
           arrowIcon={false}
           inline
@@ -30,34 +44,34 @@ export default function Nav() {
           <Dropdown.Item>Se déconnecter</Dropdown.Item>
         </Dropdown>
       </div>
-      <Navbar.Collapse>
+      <Navbar.Collapse className={isMenuOpen ? "block" : "hidden"}>
         <Navbar.Link
           className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
-          onClick={() => navigate("/")}
+          onClick={() => { navigate("/"); closeMenu(); }}
         >
           Accueil
         </Navbar.Link>
         <Navbar.Link
           className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
-          onClick={() => navigate("/carpooling")}
+          onClick={() => { navigate("/carpooling"); closeMenu(); }}
         >
           Covoiturage
         </Navbar.Link>
         <Navbar.Link
           className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
-          onClick={() => navigate("/outings")}
+          onClick={() => { navigate("/outings"); closeMenu(); }}
         >
           Sorties extra-scolaires
         </Navbar.Link>
         <Navbar.Link
           className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
-          onClick={() => navigate("/ads")}
+          onClick={() => { navigate("/ads"); closeMenu(); }}
         >
           Annonces
         </Navbar.Link>
         <Navbar.Link
           className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
-          onClick={() => navigate("/tutoring")}
+          onClick={() => { navigate("/tutoring"); closeMenu(); }}
         >
           Soutien scolaire
         </Navbar.Link>
