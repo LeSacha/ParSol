@@ -29,12 +29,20 @@ export default function CarpoolingListPage() {
         queryClient.cancelQueries({ queryKey: ["carpooling", `id:${id}`] });
         navigate(`/carpooling/details/${id}`);
     }
-    //console.log(allCommentsList)
+
+    function goToNewCarpoolingAd() {
+        navigate(`/carpooling/new`);
+    }
+
+    function goToModifyCarpoolingAd(id: string) {
+        navigate(`/carpooling/modify/${id}`);
+    }
+    
 
     return (
         <div className="flex flex-col items-center mt-8">
             <div className="flex flex-col">
-                <Button>+ Publier une nouvelle annonce</Button>
+                <Button onClick={()=>goToNewCarpoolingAd()}>+ Publier une nouvelle annonce</Button>
 
                 <div className="mt-8">
                     <div className="flex max-w-md flex-col gap-4">
@@ -84,7 +92,7 @@ export default function CarpoolingListPage() {
 
             <div className="flex-grow p-4">
                 <div className="flex flex-col gap-4 bg-white p-4 shadow rounded-lg">
-                    <div className="font-bold text-xl w-full bg-blue-950 p-2 text-center text-white">
+                    <div className="font-bold text-xl w-full bg-blue-950 p-2 text-center text-white"> {/*COULEURS A MODIF */}
                         Ceci pourrait vous intéresser
                     </div>
                     {data?.datas.map((ad, index) => (
@@ -154,7 +162,7 @@ export default function CarpoolingListPage() {
                                             {ad.userName}
                                         </span>
                                     </div>
-                                    <div>
+                                    <div className="flex gap-2">
                                         <Button
                                             onClick={() => goToDetails(ad.id)}
                                             className="px-4"
@@ -162,6 +170,14 @@ export default function CarpoolingListPage() {
                                         >
                                             {" "}
                                             Détails
+                                        </Button>
+                                        <Button
+                                            onClick={() => goToModifyCarpoolingAd(ad.id)}
+                                            className="px-4"
+                                            size={"xl"}
+                                        >
+                                            {" "}
+                                            Modifier
                                         </Button>
                                     </div>
                                 </div>

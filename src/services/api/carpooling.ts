@@ -66,6 +66,21 @@ export async function getCarpoolingAdsById(id: string) {
     }
 }
 
+export const postComment = async (adsId:string, userId:string,comment:AdsComment) => {
+    try {
+        //const {data} = await api.post('users', user);
+        const ad = fakerCarpooling.datas.find((ad) => ad.id == adsId);
+        if(ad){
+
+           // return data;
+        }else {
+            throw Error;
+        }
+        
+    } catch (error) {
+        console.error("Une erreur s'est produite : ", error);
+    }
+}
 // export async function getCommentsByAdId(id: string) {
 //     try {
 //         //const { data } = await api.get("todos");

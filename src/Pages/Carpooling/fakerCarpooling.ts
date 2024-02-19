@@ -69,6 +69,10 @@ function generateCarpoolingAdsList(count: number): Ads[] {
     return carpoolingAdsList;
 }
 
+function addComment(adsId:string,userId:string,comment:AdsComment){
+
+}
+
 //Générer des annonces de carpooling 
 const fakerCarpoolingAdsonly: Ads[] = generateCarpoolingAdsList(10);
 

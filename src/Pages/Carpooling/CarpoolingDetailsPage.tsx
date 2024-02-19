@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { getCarpoolingAdsById } from "../../services/api/carpooling";
 import Comment from "../../components/Comment/Comment";
+import CommentForm from "../../components/Comment/CommentForm";
 
 export default function CarpoolingDetailsPage() {
     const navigate = useNavigate();
@@ -14,9 +15,9 @@ export default function CarpoolingDetailsPage() {
         queryFn: () => getCarpoolingAdsById(id || ""),
     });
 
-const ad = data?.datas;
+    const ad = data?.datas;
 
-console.log(ad)
+    //console.log(ad);
 
     return (
         <>
@@ -92,18 +93,25 @@ console.log(ad)
                                     {" "}
                                     Retour
                                 </Button>
-                                <div>
-                                    
-                                </div>
+                                <div></div>
                             </div>
                         </div>
                     </div>
                 </Card>
             )}
-
-            {ad?.comments.map((comment,index)=>{
-                return <Comment key={index} comment={comment}/>
-            } )}
+            <div className="bg-gray-200 pb-4">
+                <div className="font-bold text-xl w-full bg-blue-950 p-2 text-center text-white">
+                    Commentaire(s)
+                </div>
+                {id && <CommentForm adsId={id}></CommentForm>}
+                <div className="flex flex-col max-w-md mx-auto gap-2 mt-4 md:min-w-full md:mx-0">
+                    {ad &&
+                        ad.comments &&
+                        ad.comments.map((comment, index) => {
+                            return <Comment key={index} comment={comment} />;
+                        })}
+                </div>
+            </div>
         </>
     );
 }
