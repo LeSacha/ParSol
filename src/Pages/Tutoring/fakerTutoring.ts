@@ -1,141 +1,73 @@
+import { v4 as uuid } from 'uuid';
+import { faker } from '@faker-js/faker';
 
-
-export const fakerTutorings = [
-    {
-        id: 1,
-        title: 'Soutien français',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: true,
-        city: 'Paris',
-        description: 'Mon fils est nul en français, je raconte ma vie, blablabla blablablablablabla blablablablablabla blablabla blablablablablabla',
-        school_level: 'CP',
-        disponibility: 'Tous les jours',
-        subject: 'Français',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-        
-    },
-    {
-        id: 2,
-        title: 'Soutien en maths',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: true,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablablablablablabla blablablablablabla blablabla blablablablablabla',
-        school_level: 'CM2',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },
-    {
-        id: 3,
-        title: 'Soutien en histoire',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: false,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablablablablabla blablablablablabla blablabla blablablablablabla',
-        school_level: 'CM1',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },
-    {
-        id: 4,
-        title: 'Soutien',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: true,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablablablablabla blablablablablabla blablabla blablablablablabla, je suis en dep',
-        school_level: 'CM2',
-        disponibility: 'Mercredi et vendredi',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },
-    {
-        id: 5,
-        title: 'Soutien',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: true,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablablablablabla blablablablablabla blablabla blablablablablabla, je suis en dep',
-        school_level: '4ème',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },
-    {
-        id: 6,
-        title: 'Soutien',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: false,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths     blablabla blablablablablabla blablablablablabla blablabla blablablablablabla, je suis en dep',
-        school_level: 'CM2',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },
-    {
-        id: 7,
-        title: 'Soutien',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: false,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablabla blalbalbalbalba bl  abl',
-        school_level: 'CE2',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },
-    {
-        id: 8,
-        title: 'Soutien',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: true,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablabla blalbalbalbalba bl  abl',
-        school_level: '3ème',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },  {
-        id: 9,
-        title: 'Soutien',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: true,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablabla blalbalbalbalba bl  abl',
-        school_level: '6ème',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    },
-    {
-        id: 10,
-        title: 'Soutien',
-        date: "17/02/2024",
-        type: 'tutoring',
-        isAvalaible: false,
-        city: 'Perpignan',
-        description: 'Mon fils est nul en maths blablabla blablabla blalbalbalbalba bl  abl',
-        school_level: 'CE1',
-        disponibility: 'Tous les jours',
-        subject: 'Maths',
-        picture: "https://img.freepik.com/vecteurs-libre/retour-plat-au-fond-ecole-fournitures-scolaires_23-2149452367.jpg?size=626&ext=jpg&ga=GA1.1.1141335507.1707523200&semt=ais",
-    }
-];
-
-const faker = {
-    datas: fakerTutorings,
-    status: 200
+enum AdsType {
+    Tutoring="tutoring",
 }
 
-export {faker}
+type Ads = {
+    id:string,
+    title?:string,
+    type:AdsType.Tutoring,
+    isAvailable:boolean,
+    longitude?:number,
+    latitude?:number, 
+    city?:string,
+    description?:string,
+    picture?:string,
+    info:TutoringInfo,
+    userId:string, 
+    created_at:string,
+    updated_at:string,
+    }
+
+type TutoringInfo = {
+    id:string,
+    school_level?:string,
+    disponibility?:string,
+    subject?:string,
+    adsID:string,
+    created_at:string,
+    updated_at:string,
+}
+
+function createRandomTutoringInfo( adsId:string): TutoringInfo {
+    return {
+        id: uuid(),
+        school_level: faker.lorem.word(),
+        disponibility: faker.lorem.word(),
+        subject: faker.lorem.word(),
+        adsID: adsId,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+    }
+}
+
+function createRandomTutoringAds(): Ads {
+    const id = uuid();
+    return {
+        id: id,
+        title: faker.lorem.words(),
+        type: AdsType.Tutoring,
+        isAvailable: true,
+        longitude: faker.location.longitude(),
+        latitude: faker.location.latitude(),
+        city: faker.location.city(),
+        description: faker.lorem.paragraph(),
+        picture: faker.image.avatar(),
+        info: createRandomTutoringInfo(id),
+        userId: uuid(),
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+    }
+}
+
+function generateTutoringAdsList(count: number): Ads[] {
+    const TutoringAdsList = [];
+    for (let i = 0; i < count; i++) {
+        TutoringAdsList.push(createRandomTutoringAds());
+    }
+    return TutoringAdsList;
+}
+
+export const fakerTutoring = generateTutoringAdsList(10);
