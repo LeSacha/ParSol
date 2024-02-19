@@ -8,3 +8,20 @@ export async function getOutings() {
         console.log(error);
     }
 }
+
+
+export async function getOutingsById(id: string) {
+    try {
+        const response = fakerOutings.find((outing) => outing.id == id);     
+       console.log(response);
+       if (response) {
+        return response;
+       } else{
+        throw Error
+       }
+       
+        
+    } catch (error) {
+        console.log(error);
+    }
+}
