@@ -96,3 +96,12 @@ export type Data = {
 export type CommentsData = {
     datas: AdsComment[];
 }
+
+export type Filter = { 
+  place_departure?: string; //en pratique plutôt latitude logitude
+  place_arrival?: string;
+  departure_time?: Date;
+  userAds?: boolean;
+  
+  
+}

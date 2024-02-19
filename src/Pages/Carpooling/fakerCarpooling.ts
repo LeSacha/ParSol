@@ -1,6 +1,6 @@
 import { v4 as uuid } from 'uuid';
 import { faker } from '@faker-js/faker';
-import { Ads, AdsComment, AdsType, CarpoolingInfo, CommentsData, Data } from './types';
+import { Ads, AdsComment, AdsType, CarpoolingInfo, Data } from './types';
 
 function createRandomComment(adsID:string):AdsComment { 
     return { 
@@ -60,6 +60,28 @@ function createRandomCarpoolingAds(): Ads {
     };
 }
 
+function createCarpoolingAdsFixedUser(): Ads {
+    const id = uuid();   
+    const numberOfComments:number = faker.number.int({min:3,max:7});
+    return {
+        id: id,
+        title: faker.lorem.words(),
+        type: AdsType.Carpooling,
+        isAvailable: true,
+        longitude: faker.location.longitude(),
+        latitude: faker.location.latitude(),
+        city: faker.location.city(),
+        description: faker.lorem.paragraph(),
+        picture: "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/905.jpg",
+        info: createRandomCarpoolingInfo(id),
+        comments:generateCommentsListByAd(numberOfComments, id),
+        userId: "d605f973-ecb4-466d-ae3e-47fdbeb57f5e",
+        userName:"Jean Sylvain WEBER",
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+    };
+}
+
 function generateCarpoolingAdsList(count: number): Ads[] {
     const carpoolingAdsList: Ads[] = [];
     for (let i = 0; i < count; i++) {
@@ -69,18 +91,29 @@ function generateCarpoolingAdsList(count: number): Ads[] {
     return carpoolingAdsList;
 }
 
+function generateCarpoolingAdFixedUser(count: number): Ads[] {
+    const carpoolingAdsList: Ads[] = [];
+    for (let i = 0; i < count; i++) {
+        
+        carpoolingAdsList.push(createCarpoolingAdsFixedUser());
+    }
+    return carpoolingAdsList;
+}
+
 function addComment(adsId:string,userId:string,comment:AdsComment){
 
 }
 
 //Générer des annonces de carpooling 
-const fakerCarpoolingAdsonly: Ads[] = generateCarpoolingAdsList(10);
+const fakerCarpoolingAdsonly: Ads[] = generateCarpoolingAdsList(20);
+const fakerCarpoolingAdsWithFixedUser = generateCarpoolingAdFixedUser (10);
+fakerCarpoolingAdsWithFixedUser.forEach(ad => fakerCarpoolingAdsonly.push(ad));
 
 export const fakerCarpooling: Data = {
     datas:fakerCarpoolingAdsonly,
 }
 
-
+console.log(fakerCarpooling) 
 
 
 
