@@ -4,11 +4,14 @@ import { Button, Card } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import DeleteModal from "../../components/Modal/DeleteModal";
+
 
 export default function TutoringDetailPage() {
     const navigate = useNavigate();
     const { idTutoring } = useParams();
     const [tutoring, setTutoring] = useState({} as any);
+    const [openModal, setOpenModal] = useState(false);
 
     const { data, isLoading, isError } = useQuery({
         queryKey: ["tutoring", idTutoring],
@@ -33,7 +36,6 @@ export default function TutoringDetailPage() {
 
     return (
         <>
-            
             <div className="flex flex-wrap justify-center gap-4 m-auto mt-6">
                 <Card className="" imgSrc={tutoring.picture} horizontal>
                     <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
@@ -53,9 +55,10 @@ export default function TutoringDetailPage() {
                     </div>
                     <div className="flex justify-center gap-4">
                         <Button className="w-24" onClick={() => navigate(`/tutoring`)} >Retour</Button>
-                        {/* <Button className="w-24" color="warning">Modifier</Button>
-                        <Button className="w-24" color="failure">Supprimer</Button> */}
+                        <Button className="w-24" color="warning">Modifier</Button>
+                        <Button className="w-24" color="failure" onClick={() => setOpenModal(true)}>Supprimer</Button>
                     </div>
+                    <DeleteModal openModal={openModal} setOpenModal={setOpenModal} />
                 </Card>
             </div>
         </>
