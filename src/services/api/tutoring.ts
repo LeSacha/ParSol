@@ -27,7 +27,8 @@ export async function getTutoringById(id: any) {
 }
 
 // création d'un nouveau soutien
-export async function createTutoring() {
+/*
+export async function createTutoring(id:any) {
 
     try {
         // const { data } = await api.post("tutoring", body);
@@ -36,10 +37,11 @@ export async function createTutoring() {
         console.log(error);
     }
 }
+*/
 
 
 // Suppression d'un soutien
-{/* 
+/* 
 export async function deleteTutoring(id: string) {
     try {
         const { data } = await api.delete(`tutoring/${id}`);
@@ -48,10 +50,11 @@ export async function deleteTutoring(id: string) {
         console.log(error);
     }
 }
-*/}
+*/
+
 
 // Modification d'un soutien
-{/* 
+/* 
 export async function updateTutoring(id: string, body:any) {
     try {
         const { data } = await api.put(`tutoring/${id}`, body);
@@ -60,4 +63,4 @@ export async function updateTutoring(id: string, body:any) {
         console.log(error);
     }
 }
-*/}
+*/

@@ -5,6 +5,28 @@ enum AdsType {
     Tutoring="tutoring",
 }
 
+enum SubjectType {
+    Math="Math",
+    French="Français",
+    Science="Sciences",
+    English="Anglais",
+    History="Histoire",
+    Geography="Géographie",
+    Physics="Physique",
+    Chemistry="Chimie",
+}
+
+enum school_levelType {
+    Cp= "CP",
+    Ce1 = "CE1",
+    Ce2 = "CE2",
+    Cm1 = "CM1",
+    Cm2 = "CM2",
+    Six = "6ème",
+    five = "5ème",
+    Four = "4ème",
+    Three = "3ème",
+}
 type Ads = {
     id:string,
     title?:string,
@@ -23,9 +45,9 @@ type Ads = {
 
 type TutoringInfo = {
     id:string,
-    school_level?:string,
+    school_level?:school_levelType,
     disponibility?:string,
-    subject?:string,
+    subject?:SubjectType,
     adsID:string,
     created_at:string,
     updated_at:string,
@@ -34,9 +56,9 @@ type TutoringInfo = {
 function createRandomTutoringInfo( adsId:string): TutoringInfo {
     return {
         id: uuid(),
-        school_level: faker.lorem.word(),
+        school_level: faker.helpers.arrayElement(Object.values(school_levelType)),
         disponibility: faker.lorem.word(),
-        subject: faker.lorem.word(),
+        subject: faker.helpers.arrayElement(Object.values(SubjectType)),
         adsID: adsId,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
