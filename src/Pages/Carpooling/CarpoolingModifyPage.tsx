@@ -24,44 +24,16 @@ export default function CarpoolingModifyPage() {
 
     useEffect(() => {
         if (isSuccess && data) {
-            // Préremplissage
-            setValue(
-                "date",
-                data.datas.info.departure_time
-                    ? new Date(data.datas.info.departure_time)
-                          .toISOString()
-                          .split("T")[0]
-                    : ""
-            );
+            setValue("date", data.datas.info.departure_time ? data.datas.info.departure_time.toISOString().split("T")[0] : "");
             setValue("availableSeats", data.datas.info.space_available);
-            setValue(
-                "departureTime",
-                data.datas.info.departure_time
-                    ? new Date(
-                          data.datas.info.departure_time
-                      ).toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                      })
-                    : ""
-            );
-            setValue(
-                "arrivalTime",
-                data.datas.info.arrival_time
-                    ? new Date(data.datas.info.arrival_time).toLocaleTimeString(
-                          [],
-                          { hour: "2-digit", minute: "2-digit" }
-                      )
-                    : ""
-            );
-            setValue(
-                "departureLocation",
-                data.datas.info.place_departure || ""
-            );
+            setValue("departureTime", data.datas.info.departure_time ? data.datas.info.departure_time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "");
+            setValue("arrivalTime", data.datas.info.arrival_time ? data.datas.info.arrival_time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "");
+            setValue("departureLocation", data.datas.info.place_departure || "");
             setValue("arrivalLocation", data.datas.info.place_arrival || "");
             setValue("description", data.datas.description || "");
         }
     }, [isSuccess, data, setValue]);
+    
 
     return (
         <>

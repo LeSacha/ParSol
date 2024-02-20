@@ -86,7 +86,8 @@ export default function CarpoolingDetailsPage() {
                             </div>
                             <div>
                                 <Button
-                                    onClick={() => navigate("/carpooling")}
+                                    // onClick={() => navigate(`/carpooling/#${ad.id}`)}
+                                    onClick={() => navigate(`/carpooling/`)}
                                     className="px-4"
                                     size={"xl"}
                                 >

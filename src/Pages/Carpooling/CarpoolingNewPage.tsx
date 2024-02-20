@@ -7,7 +7,7 @@ export default function CarpoolingNewPage() {
     const onSubmit = (data: any) => {
         console.log(data);
     };
-
+    
     return (
         <>
         <h1 className="text-center font-bold my-4">Nouvelle annonce de covoiturage</h1>
