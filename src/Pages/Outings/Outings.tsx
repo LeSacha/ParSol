@@ -34,9 +34,7 @@ export default function Outings() {
         queryKey: ["outings"],
         queryFn: () => getOutings(),
     });
-    console.log(isSuccess);
-    console.log(data);
-    
+
     
     const navigate = useNavigate();
     function handleDetailClick(id: string) {     
@@ -47,11 +45,15 @@ export default function Outings() {
         navigate(`/outings/add`);
     }
 
+    function handleMyOutings() {     
+        navigate(`/outings/myOutings`);
+    }
+
     return (
         <>
             <div className="mt-2 flex justify-between ml-2 mr-2">
 
-                <Button onClick={handleClick} color={buttonStatus ? "blue" : "failure"}>Mes sorties</Button>
+                <Button onClick={handleMyOutings} >Mes sorties</Button>
 
                 <Button onClick={handleAddClick}> <HiPlus /> Ajouter</Button>
             </div>

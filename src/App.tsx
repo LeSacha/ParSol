@@ -11,11 +11,12 @@ import Tutoring from './Pages/Tutoring/TutoringPage';
 import Ads from './Pages/Ads/Ads';
 import OutingsDetails from './Pages/Outings/OutingsDetails';
 import OutingsAdd from './Pages/Outings/OutingsAdd';
+import MyOutings from './Pages/Outings/MyOutings';
+
 
 
 function App() {
 
-  
   return (
     <>
       <NavBar />
@@ -24,7 +25,8 @@ function App() {
         <Route path='/carpooling' element={<CarpoolingListPage />} />
         <Route path='/carpooling/details' element={<CarpoolingDetailsPage />} />
         <Route path='/outings' element={<Outings />} /> 
-        <Route path='/outings/add' element={<OutingsAdd />} />
+        <Route path='/outings/add' element={<OutingsAdd  />} />
+        <Route path='/outings/myoutings' element={<MyOutings  />} />
         <Route path='/outings/:idOuting' element={<OutingsDetails />} /> 
         <Route path='/tutoring' element={<Tutoring />} />
         <Route path='/ads' element={<Ads />} />
