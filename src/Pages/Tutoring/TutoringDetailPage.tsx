@@ -36,30 +36,30 @@ export default function TutoringDetailPage() {
 
     return (
         <>
-            <Card className="" imgSrc={tutoring.picture} horizontal>
-                    <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                    {tutoring.title}
-                    </h5>
-                    <div className=" flex justify-between font-normal text-gray-700 dark:text-gray-400">
-                        <p>Date: {tutoring.created_at}</p>
-                        <p>Ville : {tutoring.city}</p>
-                    </div>
-                    <div className="font-normal text-gray-700 dark:text-gray-400">
-                        <p>Description :</p>
-                        <p >{tutoring.description}</p>
-                    </div>
-                    <div className="font-normal text-gray-700 dark:text-gray-400">
-                        <p>Matière : {tutoring.info.subject}</p>
-                        <p>Niveau scolaire : {tutoring.info.school_level}</p>
-                        <p>Disponibilité : {tutoring.info.disponibility}</p>
-                    </div>
-                    <div className="flex justify-center gap-4">
-                        <Button className="w-24" onClick={() => navigate(`/tutoring`)} >Retour</Button>
-                        <Button className="w-24" color="warning">Modifier</Button>
-                        <Button className="w-24" color="failure" onClick={() => setOpenModal(true)}>Supprimer</Button>
-                    </div>
-                    <DeleteModal openModal={openModal} setOpenModal={setOpenModal} />
-                </Card>
+            <Card className="m-auto mt-8" imgSrc={tutoring.picture} horizontal>
+                <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                {tutoring.title}
+                </h5>
+                <div className=" flex justify-between font-normal text-gray-700 dark:text-gray-400">
+                    <p>Date: {tutoring.created_at}</p>
+                    <p>Ville : {tutoring.city}</p>
+                </div>
+                <div className="font-normal text-gray-700 dark:text-gray-400">
+                    <p>Description :</p>
+                    <p >{tutoring.description}</p>
+                </div>
+                <div className="font-normal text-gray-700 dark:text-gray-400">
+                    <p>Matière : {tutoring.info.subject}</p>
+                    <p>Niveau scolaire : {tutoring.info.school_level}</p>
+                    <p>Disponibilité : {tutoring.info.disponibility}</p>
+                </div>
+                <div className="flex justify-center gap-4">
+                    <Button className="w-24" onClick={() => navigate(`/tutoring`)} >Retour</Button>
+                    <Button className="w-24" color="warning">Modifier</Button>
+                    <Button className="w-24" color="failure" onClick={() => setOpenModal(true)}>Supprimer</Button>
+                </div>
+                <DeleteModal openModal={openModal} setOpenModal={setOpenModal} />
+            </Card>
         </>
     );
 }
