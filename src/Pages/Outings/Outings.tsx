@@ -1,5 +1,6 @@
 import { Button, Card, Datepicker, Label, Select } from "flowbite-react";
 import { useState } from "react";
+import { HiPlus } from "react-icons/hi";
 
 
 export default function Outings() {
@@ -12,42 +13,46 @@ export default function Outings() {
 
     return (
         <>
-   
+
             <div className="mt-2 flex justify-between ml-2 mr-2">
 
                 <Button onClick={handleClick} color={buttonStatus ? "blue" : "failure"}>Mes sorties</Button>
 
-                <Button>+</Button>
+                <Button> <HiPlus /> Ajouter</Button>
 
             </div>
 
-            <div className="flex flex-wrap justify-around">
+            <div className="flex justify-around">
+                <div className="md:flex flex-wrap justify-around gap-1">
+                    <div className="max-w-md">
+                        <div className="mb-2 block">
+                            <Label htmlFor="date" value="" />
+                        </div>
+                        <Datepicker
+                            weekStart={1}
+                        />
 
-                <div className="max-w-md">
-                    <div className="mb-2 block">
-                        <Label htmlFor="date" value="Date" />
                     </div>
-                    <Datepicker
-                        weekStart={1} 
-                    />
                 </div>
 
                 <div className="max-w-md">
                     <div className="mb-2 block">
-                        <Label htmlFor="price" value="Prix" />
+                        <Label htmlFor="price" value="" />
                     </div>
                     <Select id="price" required>
+                        <option>Prix</option>
                         <option>Gratuit</option>
                         <option>Payant</option>
                     </Select>
                 </div>
-        
+
 
                 <div className="max-w-md">
                     <div className="mb-2 block">
-                        <Label htmlFor="localisation" value="Lieu de la sortie" />
+                        <Label htmlFor="localisation" value="" />
                     </div>
                     <Select id="localisation" required>
+                        <option>Lieu de la sortie</option>
                         <option>Autour de moi</option>
                         <option>Mon établissement</option>
                         <option>Ma ville</option>
@@ -56,16 +61,17 @@ export default function Outings() {
 
                 <div className="max-w-md">
                     <div className="mb-2 block">
-                        <Label htmlFor="school" value="Niveau scolaire" />
+                        <Label htmlFor="school" value="" />
                     </div>
                     <Select id="school" required>
+                        <option>Niveau scolaire</option>
                         <option>Primaire</option>
                         <option>Collège</option>
                     </Select>
                 </div>
-
-            </div >
+            </div>
         
+
 
             <div className="flex justify-center mt-2">
                 <Button color="success" pill>Appliquer</Button>
