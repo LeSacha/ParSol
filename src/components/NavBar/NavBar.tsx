@@ -75,6 +75,15 @@ export default function Nav() {
         >
           Soutien scolaire
         </Navbar.Link>
+
+        <Navbar.Link
+          className="cursor-pointer p-8 text-fauxBlanc hover:text-bleuPastel md:hover:text-bleuFonce"
+          onClick={() => navigate("/authentication")}
+          >
+            Authentification
+          </Navbar.Link>
+
+        
       </Navbar.Collapse>
     </Navbar>
   );
