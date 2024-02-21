@@ -1,0 +1,46 @@
+'use client';
+
+import { Button } from 'flowbite-react';
+
+
+import { Avatar } from 'flowbite-react';
+
+import { useNavigate } from 'react-router-dom';
+
+
+
+export default function ChoicePage() {
+
+        
+  const navigate = useNavigate();
+  
+      
+  
+
+  return (
+  
+    <body className="flex flex-col h-dvh ">
+    <main className="flex flex-col h-full justify-center  gap-20">
+    <div className="text-3xl text-center">PARENTS SOLIDAIRES</div>
+    <div className="flex h-30% justify-center">
+        
+    <Avatar img="" rounded bordered color="gray" className="h-[100px] w-[100px]" />
+        </div>
+    <div className="flex flex-row m-10 gap-20 max-h-70%  items-center justify-center"> 
+    
+      <Button onClick={() => navigate("/authentication/ParentCreation")}  className="h-[200px] w-[200px]" color="gray">Je suis un parent</Button>
+     
+      <Button onClick={() => navigate("/authentication/AssoCreation")} className="h-[200px] w-[200px]"  color="gray">Je suis une association</Button>
+     
+    </div>
+    </main>
+    </body>
+    
+  );
+}
+
+        
+        
+    
+
+
