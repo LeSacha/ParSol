@@ -1,18 +1,13 @@
-import { Button, Card, TextInput, TextInputProps } from "flowbite-react";
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Button, Card, TextInput } from "flowbite-react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { getCarpoolingAds } from "../../services/api/carpooling";
+import { getAddress, getCarpoolingAds } from "../../services/api/carpooling";
 import { queryClient } from "../../main";
 import { Filter } from "./types";
 import { SubmitHandler, useForm } from "react-hook-form";
 
 export default function CarpoolingListPage() {
-    // window.scroll({
-    //     top: 100,
-    //     left: 100,
-    //     behavior: "smooth",
-    //   });
     const navigate = useNavigate();
 
     // Reload ads each time user navigate to "/carpooling"
@@ -25,13 +20,17 @@ export default function CarpoolingListPage() {
         setFilter({ ...filter, userAds: !isButtonActive });
     };
 
-    //Init filter
+    //Init ads filter
     const [filter, setFilter] = useState<Filter>({
         userAds: isButtonActive,
         place_departure: undefined,
         place_arrival: undefined,
         departure_time: undefined,
     });
+
+    /* Init date and time input : 
+       data & time are combined in a unique var "combinedDateTime"
+       in the submit function of  the Form() */
 
     const [date, setDate] = useState("");
     const [time, setTime] = useState("");
@@ -49,9 +48,9 @@ export default function CarpoolingListPage() {
     ) => {
         setTime(e.target.value);
     };
+    //console.log("date:", date, "", "time:", time);
 
-    console.log("date:", date, "", "time:", time);
-    //Init useQuery
+    // Init useQuery for ads list display
     const { data, isSuccess } = useQuery({
         queryKey: [
             "carpooling",
@@ -62,18 +61,38 @@ export default function CarpoolingListPage() {
         ],
         queryFn: () => getCarpoolingAds(filter),
     });
+    // --------------------------------------------------------------
+    // Address management
+    const [addressFilter, setAddressFilter] = useState({
+        q: "",
+        limit: 8,
+    });
 
-    // const { data:dataAdress, isSuccess:isSuccessAdress } = useQuery({
-    //     queryKey: [
-    //         "carpooling",
-    //         `userAds:${filter.userAds}`,
-    //         `place_departure:${filter.place_departure}`,
-    //         `place_arrival:${filter.place_arrival}`,
-    //         `departure_time:${filter.departure_time}`,
-    //     ],
-    //     queryFn: () => getCarpoolingAds(filter),
-    // });
+    const [selectedAddress, setSelectedAddress] = useState<string>("");
+    const [selectedStatus, setSelectedStatus] = useState<boolean>(false);
+    const { data: dataAddress, isSuccess: isSuccessAddress } = useQuery({
+        queryKey: ["adresse", `q:${addressFilter.q}`],
+        queryFn: () => getAddress(addressFilter),
+        enabled: addressFilter.q.length > 3,
+    });
 
+    const handleAddressSelect = (address: string) => {
+        setSelectedAddress(address);
+        setSelectedStatus(true);
+    };
+    const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const inputValue = e.target.value;
+        setAddressFilter({
+            ...addressFilter,
+            q: inputValue,
+        });
+        setSelectedStatus(false);
+    };
+    //console.log("selectedAddress", selectedAddress);
+
+    // --------------------------------------------------------------
+
+    // Navigation
     function goToDetails(id: string) {
         queryClient.cancelQueries({ queryKey: ["carpooling", `id:${id}`] });
         navigate(`/carpooling/details/${id}`);
@@ -87,36 +106,72 @@ export default function CarpoolingListPage() {
         navigate(`/carpooling/modify/${id}`);
     }
 
-    //initialisation de gestionaire de form bien que peu utile ici 
+    //initialisation de gestionaire de form bien que peu utile ici
     const {
         register,
         handleSubmit,
-        formState: { errors }, //à ajouter, gestionnaire d'erreurs 
+        // formState: { errors }, // validateur à ajouter
     } = useForm<Filter>();
     const onSubmit: SubmitHandler<Filter> = (data) => {
-    const filterTemp:Filter = data; 
-    const combinedDateTime = new Date(`${date}T${time}`);
-    setFilter({...filterTemp, departure_time:combinedDateTime} )
-    console.log(filter)}
+        const filterTemp: Filter = data;
+        const combinedDateTime = new Date(`${date}T${time}`);
+        setFilter({ ...filterTemp, departure_time: combinedDateTime });
+        console.log(filter);
+    };
 
     return (
-        <div className="flex flex-col items-center mt-8">
-            <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-center mt-8 ">
+            <div className="flex flex-col gap-2 min-w-1/2 ">
                 <Button onClick={() => goToNewCarpoolingAd()}>
                     + Publier une nouvelle annoncee
                 </Button>
-                <Card>
+                <Card className="" >
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="mt-8">
-                            <div className="flex max-w-md flex-col gap-4">
+                            <div className="flex flex-col gap-4">
                                 <div>
                                     <TextInput
                                         id="departure"
                                         type="text"
                                         sizing="sm"
                                         placeholder="Départ"
-                                        {...register("place_departure")}
+                                        onChange={(e) => handleAddressChange(e)}
+                                        value={
+                                            selectedStatus
+                                                ? selectedAddress
+                                                : addressFilter.q
+                                        }
                                     />
+                                    {isSuccessAddress &&
+                                        dataAddress &&
+                                        !selectedStatus && (
+                                            <div>
+                                                {dataAddress.features.map(
+                                                    (
+                                                        feature,
+                                                        index: number
+                                                    ) => (
+                                                        <div
+                                                            className="adresse w-60 z-1 cursor-pointer border-solid border hover:bg-sky-700"
+                                                            key={index}
+                                                            onClick={() =>
+                                                                handleAddressSelect(
+                                                                    feature
+                                                                        .properties
+                                                                        .label
+                                                                )
+                                                            }
+                                                        >
+                                                            {
+                                                                feature
+                                                                    .properties
+                                                                    .label
+                                                            }
+                                                        </div>
+                                                    )
+                                                )}
+                                            </div>
+                                        )}
                                 </div>
                                 <div>
                                     <TextInput
@@ -171,7 +226,7 @@ export default function CarpoolingListPage() {
                     </div>
                     {data?.datas.map((ad, index) => (
                         <Card className="overflow-auto" key={index}>
-                          <a href={`#${ad.id}`}/>
+                            <a href={`#${ad.id}`} />
                             <div className="flex flex-col p-4">
                                 <div className="flex justify-between">
                                     <div className="flex flex-col gap-2">

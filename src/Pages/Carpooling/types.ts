@@ -101,7 +101,10 @@ export type Filter = {
   place_departure?: string; //en pratique plutôt latitude logitude
   place_arrival?: string;
   departure_time?: Date;
-  userAds?: boolean;
-  
-  
+  userAds?: boolean; 
+}
+
+export type addressFilter = {
+  q?:string,
+  limit:number,
 }
