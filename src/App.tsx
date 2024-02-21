@@ -1,3 +1,6 @@
+import OutingsDetails from './Pages/Outings/OutingsDetails';
+import OutingsAdd from './Pages/Outings/OutingsAdd';
+import MyOutings from './Pages/Outings/MyOutings';
 import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import HomePage from './Pages/HomePage/HomePage'
@@ -24,7 +27,6 @@ import ParentCreation from './Pages/Authentication/ParentCreation'
 
 function App() {
 
-
   return (
     <>
     <NavBar />
@@ -34,7 +36,10 @@ function App() {
       <Route path='/carpooling/new' element={<CarpoolingNewPage />} />
       <Route path='/carpooling/details/:id' element={<CarpoolingDetailsPage />} />    
       <Route path='/carpooling/modify/:id' element={<CarpoolingModifyPage />} />  
-      <Route path='/outings' element={<Outings />} />
+      <Route path='/outings' element={<Outings />} /> 
+        <Route path='/outings/add' element={<OutingsAdd  />} />
+        <Route path='/outings/myoutings' element={<MyOutings  />} />
+        <Route path='/outings/:idOuting' element={<OutingsDetails />} /> 
       <Route path='/tutoring' element={<Tutoring />} />
       <Route path='/ads' element={<Ads />} />
       <Route path='*' element={<NotFoundPage />} />
@@ -51,7 +56,7 @@ function App() {
      <FooterComponent/>    
      <ReactQueryDevtools initialIsOpen={false} />  
     </>
-  )
+  );
 }
 
-export default App
+export default App;
