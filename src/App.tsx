@@ -37,22 +37,6 @@ function App() {
       <Routes>
         <Route path='/' element={<HomePage />} />
         <Route path='/carpooling' element={<CarpoolingListPage />} />
-        <Route path='/carpooling/details' element={<CarpoolingDetailsPage />} />
-        <Route path='/outings' element={<Outings />} />
-        <Route path='/tutoring' element={<Tutoring />} />
-        <Route path='/ads' element={<Ads />} />
-        <Route path='/ads/createAds' element={<AdsCreatePage />} />
-        <Route path='/ads/modifyAds' element={<AdsModifyPage />} />
-        <Route path='/ads/adsdetails/:idAd' element={<AdsDetailsPage />} />
-        <Route path='/ads/adsresponse/:idAd' element={<AdsResponse />} />
-        <Route path='*' element={<NotFoundPage />} />
-      </Routes>
-      <FooterComponent />
-      <ReactQueryDevtools initialIsOpen={false} />
-      <NavBar />
-      <Routes>
-        <Route path='/' element={<HomePage />} />
-        <Route path='/carpooling' element={<CarpoolingListPage />} />
         <Route path='/carpooling/new' element={<CarpoolingNewPage />} />
         <Route path='/carpooling/details/:id' element={<CarpoolingDetailsPage />} />
         <Route path='/carpooling/modify/:id' element={<CarpoolingModifyPage />} />
@@ -62,6 +46,10 @@ function App() {
         <Route path='/outings/:idOuting' element={<OutingsDetails />} />
         <Route path='/tutoring' element={<Tutoring />} />
         <Route path='/ads' element={<Ads />} />
+        <Route path='/ads/createAds' element={<AdsCreatePage />} />
+        <Route path='/ads/modifyAds' element={<AdsModifyPage />} />
+        <Route path='/ads/adsdetails/:idAd' element={<AdsDetailsPage />} />
+        <Route path='/ads/adsresponse/:idAd' element={<AdsResponse />} />
         <Route path='*' element={<NotFoundPage />} />
         <Route path='/authentication' element={<FirstPage />} />
         <Route path='/authentication/ChoicePage' element={<ChoicePage />} />
@@ -70,8 +58,6 @@ function App() {
         <Route path='/authentication/AssoCreation' element={<AssoCreation />} />
         <Route path='/authentication/AssoConnection' element={<AssoConnection />} />
         <Route path='/authentication/ParentConnection' element={<ParentConnection />} />
-
-
       </Routes>
       <FooterComponent />
       <ReactQueryDevtools initialIsOpen={false} />
