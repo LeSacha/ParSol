@@ -5,9 +5,9 @@ import {
     AdsWithDates,
     Filter,
 } from "../../Pages/Carpooling/types";
-//import { useApi } from "../../hooks/useApi";
-
-//const api = useApi();
+import { useAdressApi } from "../../hooks/useAdressApi";
+//const api= useApi();
+const adressApi = useAdressApi();
 
 function dateCarpoolingAds(ads: Ads): AdsWithDates {
     const dataTemp: AdsWithDates = {
@@ -32,6 +32,11 @@ function dateCarpoolingAds(ads: Ads): AdsWithDates {
     };
     return dataTemp;
 }
+
+export const getAdress = async (filter:Filter) => {
+    const { data } = await adressApi.get("/", { params: filter });
+    return data;
+  };
 
 export async function getCarpoolingAds(filter: Filter) {
     try {

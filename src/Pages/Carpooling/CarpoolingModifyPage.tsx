@@ -7,6 +7,7 @@ import { AdsWithDates } from "./types";
 import { useEffect } from "react";
 
 export default function CarpoolingModifyPage() {
+    
     const { id } = useParams();
 
     const { data, isSuccess } = useQuery({
@@ -15,7 +16,7 @@ export default function CarpoolingModifyPage() {
     });
 
     const navigate = useNavigate();
-
+    //à ajouter: validateur 
     const { register, handleSubmit, setValue } = useForm();
 
     const onSubmit = (data: any) => {

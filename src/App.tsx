@@ -1,4 +1,3 @@
-
 import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import HomePage from './Pages/HomePage/HomePage'
@@ -12,6 +11,7 @@ import Tutoring from './Pages/Tutoring/TutoringPage'
 import Ads from './Pages/Ads/Ads'
 import CarpoolingNewPage from './Pages/Carpooling/CarpoolingNewPage'
 import CarpoolingModifyPage from './Pages/Carpooling/CarpoolingModifyPage'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 
 
@@ -33,7 +33,8 @@ function App() {
       <Route path='/ads' element={<Ads />} />
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
-     <FooterComponent/>      
+     <FooterComponent/>    
+     <ReactQueryDevtools initialIsOpen={false} />  
     </>
   )
 }

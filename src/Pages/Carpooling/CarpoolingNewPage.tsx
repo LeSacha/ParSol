@@ -2,6 +2,7 @@ import { Banner, Button, Card, TextInput, Textarea } from "flowbite-react";
 import { useForm } from "react-hook-form";
 
 export default function CarpoolingNewPage() {
+    //à ajouter: validateur 
     const { register, handleSubmit } = useForm();
 
     const onSubmit = (data: any) => {

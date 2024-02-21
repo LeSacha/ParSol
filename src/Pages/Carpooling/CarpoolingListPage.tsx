@@ -63,6 +63,17 @@ export default function CarpoolingListPage() {
         queryFn: () => getCarpoolingAds(filter),
     });
 
+    // const { data:dataAdress, isSuccess:isSuccessAdress } = useQuery({
+    //     queryKey: [
+    //         "carpooling",
+    //         `userAds:${filter.userAds}`,
+    //         `place_departure:${filter.place_departure}`,
+    //         `place_arrival:${filter.place_arrival}`,
+    //         `departure_time:${filter.departure_time}`,
+    //     ],
+    //     queryFn: () => getCarpoolingAds(filter),
+    // });
+
     function goToDetails(id: string) {
         queryClient.cancelQueries({ queryKey: ["carpooling", `id:${id}`] });
         navigate(`/carpooling/details/${id}`);
@@ -80,7 +91,7 @@ export default function CarpoolingListPage() {
     const {
         register,
         handleSubmit,
-        formState: { errors }, //à ajouter 
+        formState: { errors }, //à ajouter, gestionnaire d'erreurs 
     } = useForm<Filter>();
     const onSubmit: SubmitHandler<Filter> = (data) => {
     const filterTemp:Filter = data; 
