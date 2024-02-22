@@ -237,7 +237,7 @@ export default function CarpoolingListPage() {
                                         dataAddress2 &&
                                         !selectStatus2 && (
                                             <div className="absolute z-10 bg-slate-50">
-                                                {dataAddress.features.map(
+                                                {dataAddress2.features.map(
                                                     (
                                                         feature,
                                                         index: number

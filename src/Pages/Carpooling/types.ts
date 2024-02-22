@@ -77,6 +77,14 @@ export type CarpoolingInfo = {
   updated_at: string;
 };
 
+export type CarpoolingInfoForm = { 
+  date:string;
+  departuretime: string;
+  arrivaltime?: string;
+  space_available?: number;
+  description?:string;
+}
+
 export type CarpoolingInfoWithDates = {
   id: string;
   departure_time: Date;
