@@ -1,4 +1,4 @@
-import { Button, Card, TextInput } from "flowbite-react";
+import { Button, Card, Modal, TextInput } from "flowbite-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -6,9 +6,13 @@ import { getAddress, getCarpoolingAds } from "../../services/api/carpooling";
 import { queryClient } from "../../main";
 import { Filter } from "./types";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { HiOutlineExclamationCircle } from "react-icons/hi";
 
 export default function CarpoolingListPage() {
     const navigate = useNavigate();
+
+    //Modal init
+    const [openModal, setOpenModal] = useState(false);
 
     // Reload ads each time user navigate to "/carpooling"
     queryClient.cancelQueries({ queryKey: ["carpooling"] });
@@ -63,22 +67,37 @@ export default function CarpoolingListPage() {
     });
     // --------------------------------------------------------------
     // Address management
+    // --------------------------------------------------------------
+    // Initialisation des filtres pour la recherche d'adresse
     const [addressFilter, setAddressFilter] = useState({
         q: "",
-        limit: 8,
+        limit: 5,
     });
-
+    const [addressFilter2, setAddressFilter2] = useState({
+        q: "",
+        limit: 5,
+    });
+    /* 
+        Initialisation des variables d'état permettant de : 
+        Stocker les adresses selectionnées : selectedAddress
+        Afficher ou non la liste déroulante : selectStatus 
+    */
     const [selectedAddress, setSelectedAddress] = useState<string>("");
-    const [selectedStatus, setSelectedStatus] = useState<boolean>(false);
-    const { data: dataAddress, isSuccess: isSuccessAddress } = useQuery({
-        queryKey: ["adresse", `q:${addressFilter.q}`],
-        queryFn: () => getAddress(addressFilter),
-        enabled: addressFilter.q.length > 3,
-    });
+    const [selectStatus, setSelectStatus] = useState<boolean>(false);
 
+    const [selectedAddress2, setSelectedAddress2] = useState<string>("");
+    const [selectStatus2, setSelectStatus2] = useState<boolean>(false);
+
+    /* 
+        Initialisation des fonctions pour la recherche d'adresse 
+        handleAddressSelect : stock l'adresse selectionnée et 
+        cache la liste déroulante. 
+        handleAddressChange : modifie la clef q du filtre 
+        addressFilterX et affiche la liste déroulante. 
+    */
     const handleAddressSelect = (address: string) => {
         setSelectedAddress(address);
-        setSelectedStatus(true);
+        setSelectStatus(true);
     };
     const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = e.target.value;
@@ -86,8 +105,34 @@ export default function CarpoolingListPage() {
             ...addressFilter,
             q: inputValue,
         });
-        setSelectedStatus(false);
+        setSelectStatus(false);
     };
+
+    const handleAddressSelect2 = (address: string) => {
+        setSelectedAddress2(address);
+        setSelectStatus2(true);
+    };
+    const handleAddressChange2 = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const inputValue = e.target.value;
+        setAddressFilter2({
+            ...addressFilter2,
+            q: inputValue,
+        });
+        setSelectStatus2(false);
+    };
+
+    const { data: dataAddress, isSuccess: isSuccessAddress } = useQuery({
+        queryKey: ["adresse", `q:${addressFilter.q}`],
+        queryFn: () => getAddress(addressFilter),
+        enabled: addressFilter.q.length > 3,
+    });
+
+    const { data: dataAddress2, isSuccess: isSuccessAddress2 } = useQuery({
+        queryKey: ["adresse", `q:${addressFilter2.q}`],
+        queryFn: () => getAddress(addressFilter2),
+        enabled: addressFilter2.q.length > 3,
+    });
+
     //console.log("selectedAddress", selectedAddress);
 
     // --------------------------------------------------------------
@@ -125,7 +170,7 @@ export default function CarpoolingListPage() {
                 <Button onClick={() => goToNewCarpoolingAd()}>
                     + Publier une nouvelle annoncee
                 </Button>
-                <Card className="" >
+                <Card className="">
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="mt-8">
                             <div className="flex flex-col gap-4">
@@ -137,15 +182,15 @@ export default function CarpoolingListPage() {
                                         placeholder="Départ"
                                         onChange={(e) => handleAddressChange(e)}
                                         value={
-                                            selectedStatus
+                                            selectStatus
                                                 ? selectedAddress
                                                 : addressFilter.q
                                         }
                                     />
                                     {isSuccessAddress &&
                                         dataAddress &&
-                                        !selectedStatus && (
-                                            <div>
+                                        !selectStatus && (
+                                            <div className="absolute z-10 bg-slate-50">
                                                 {dataAddress.features.map(
                                                     (
                                                         feature,
@@ -178,9 +223,46 @@ export default function CarpoolingListPage() {
                                         id="arrival"
                                         type="text"
                                         sizing="sm"
-                                        placeholder="Destination"
-                                        {...register("place_arrival")}
+                                        placeholder="Arrivée"
+                                        onChange={(e) =>
+                                            handleAddressChange2(e)
+                                        }
+                                        value={
+                                            selectStatus2
+                                                ? selectedAddress2
+                                                : addressFilter2.q
+                                        }
                                     />
+                                    {isSuccessAddress2 &&
+                                        dataAddress2 &&
+                                        !selectStatus2 && (
+                                            <div className="absolute z-10 bg-slate-50">
+                                                {dataAddress.features.map(
+                                                    (
+                                                        feature,
+                                                        index: number
+                                                    ) => (
+                                                        <div
+                                                            className="adresse w-60 z-1 cursor-pointer border-solid border hover:bg-sky-700"
+                                                            key={index}
+                                                            onClick={() =>
+                                                                handleAddressSelect2(
+                                                                    feature
+                                                                        .properties
+                                                                        .label
+                                                                )
+                                                            }
+                                                        >
+                                                            {
+                                                                feature
+                                                                    .properties
+                                                                    .label
+                                                            }
+                                                        </div>
+                                                    )
+                                                )}
+                                            </div>
+                                        )}
                                 </div>
                                 <div className="flex gap-4 justify-between">
                                     <TextInput
@@ -226,7 +308,6 @@ export default function CarpoolingListPage() {
                     </div>
                     {data?.datas.map((ad, index) => (
                         <Card className="overflow-auto" key={index}>
-                            <a href={`#${ad.id}`} />
                             <div className="flex flex-col p-4">
                                 <div className="flex justify-between">
                                     <div className="flex flex-col gap-2">
@@ -323,16 +404,77 @@ export default function CarpoolingListPage() {
                                             {" "}
                                             Détails
                                         </Button>
-                                        <Button
-                                            onClick={() =>
-                                                goToModifyCarpoolingAd(ad.id)
-                                            }
-                                            className="px-4"
-                                            size={"xl"}
-                                        >
-                                            {" "}
-                                            Modifier
-                                        </Button>
+                                        {ad.userId ==
+                                            "d605f973-ecb4-466d-ae3e-47fdbeb57f5e" && (
+                                            <>
+                                                <Button
+                                                    onClick={() =>
+                                                        goToModifyCarpoolingAd(
+                                                            ad.id
+                                                        )
+                                                    }
+                                                    className="px-4"
+                                                    size={"xl"}
+                                                >
+                                                    {" "}
+                                                    Modifier
+                                                </Button>
+                                                <Button
+                                                    onClick={() =>
+                                                        setOpenModal(true)
+                                                    }
+                                                    className="px-4"
+                                                    size={"xl"}
+                                                >
+                                                    {" "}
+                                                    Supprimer
+                                                </Button>
+                                                <Modal
+                                                    show={openModal}
+                                                    size="md"
+                                                    onClose={() =>
+                                                        setOpenModal(false)
+                                                    }
+                                                    popup
+                                                >
+                                                    <Modal.Header />
+                                                    <Modal.Body>
+                                                        <div className="text-center">
+                                                            <HiOutlineExclamationCircle className="mx-auto mb-4 h-14 w-14 text-gray-400 dark:text-gray-200" />
+                                                            <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                                                Supprimer
+                                                                l'annonce, Êtes
+                                                                vous sure?
+                                                            </h3>
+                                                            <div className="flex justify-center gap-4">
+                                                                <Button
+                                                                    color="failure"
+                                                                    onClick={() =>
+                                                                        setOpenModal(
+                                                                            false
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    {
+                                                                        "Yes, I'm sure"
+                                                                    }
+                                                                </Button>
+                                                                <Button
+                                                                    color="gray"
+                                                                    onClick={() =>
+                                                                        setOpenModal(
+                                                                            false
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    No, cancel
+                                                                </Button>
+                                                            </div>
+                                                        </div>
+                                                    </Modal.Body>
+                                                </Modal>
+                                            </>
+                                        )}
                                     </div>
                                 </div>
                             </div>
