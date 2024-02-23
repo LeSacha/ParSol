@@ -1,4 +1,4 @@
-import { Button, Card, Datepicker, Label, Select } from "flowbite-react";
+import { Button, Card, Label, Select, TextInput } from "flowbite-react";
 import { useState } from "react";
 import { HiPlus } from "react-icons/hi";
 import { fakerOutings } from "./fakerOutings";
@@ -13,47 +13,58 @@ export default function Outings() {
 
     const [buttonStatus, setButtonStatus] = useState(false);
 
-    const handleClick = () => {
+    const handleMyOutingsClick = () => {
         setButtonStatus(!buttonStatus)
+        navigate(`/outings/myOutings`);
     }
 
     console.log(fakerOutings);
 
     //const [outingsList, setOutingsList] = useState<any>([]);
 
-   /* useEffect(() => {
-        async function loadOutings() {
-            const outings = await getOutings();
-            setOutingsList(outings);
-        }
-
-        loadOutings();
-    }, []);*/
+    /* useEffect(() => {
+         async function loadOutings() {
+             const outings = await getOutings();
+             setOutingsList(outings);
+         }
+ 
+         loadOutings();
+     }, []);*/
 
     const { data, isSuccess } = useQuery({
-        queryKey: ["outings"],
+        queryKey: [
+            "outings",
+        ],
         queryFn: () => getOutings(),
     });
 
-    
+
     const navigate = useNavigate();
-    function handleDetailClick(id: string) {     
+    function handleDetailClick(id: string) {
         navigate(`/outings/${id}`);
     }
-    
-    function handleAddClick() {     
+
+    function handleAddClick() {
         navigate(`/outings/add`);
     }
 
-    function handleMyOutings() {     
-        navigate(`/outings/myOutings`);
+    const [filterDate, setFilterDate] = useState("");
+
+    const handelSearchDate = (e: any) => {
+        setFilterDate(e.target.value);
     }
 
+    console.log(filterDate);
+
+   /* const handelSearchClickDate = (e:any) => {
+        setFilterDate(e.target.value);
+    };
+*/
     return (
         <>
             <div className="mt-2 flex justify-between ml-2 mr-2">
 
-                <Button onClick={handleMyOutings} >Mes sorties</Button>
+                <Button onClick={handleMyOutingsClick} >Mes sorties</Button>
 
                 <Button onClick={handleAddClick}> <HiPlus /> Ajouter</Button>
             </div>
@@ -64,8 +75,10 @@ export default function Outings() {
                         <div className="mb-2 block">
                             <Label htmlFor="date" value="" />
                         </div>
-                        <Datepicker
-                            weekStart={1}
+                        <TextInput id="date"
+                            type="date"
+                            sizing="md"
+                            onChange={handelSearchDate}
                         />
                     </div>
 
@@ -105,13 +118,14 @@ export default function Outings() {
                 </div>
             </div>
 
-
             <div className="flex justify-center mt-2">
-                <Button color="success" pill>Appliquer</Button>
+                <Button onClick={handelSearchDate} >Appliquer</Button>
             </div>
             <br />
             <div className="flex flex-wrap justify-center gap-4 m-auto">
-                {data?.map((outing: any, index: number) => (
+                {data?.filter((val: any) => {
+                    return val.info.date.toLowerCase().includes(filterDate.toLowerCase());
+                }).map((outing: any, index: number) => (
                     <div key={index} className="">
                         <Card imgSrc={outing.picture} horizontal className="">
                             <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
@@ -120,13 +134,14 @@ export default function Outings() {
                             <p className="font-normal text-gray-700 dark:text-gray-400">
                                 {outing.description.length > 100 ? outing.description.substring(0, 100) + "..." : outing.description}
                             </p>
+                            <p>Date: {outing.info.date.split("T")[0]}</p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
                                 Prix : {outing.info.price}
                             </p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                {outing.city} commence a : {outing.info.start_time}h, fini a : {outing.info.end_time}h 
+                                {outing.city} commence a : {outing.info.start_time}, fini a : {outing.info.end_time}
                             </p>
-                           <Button onClick={() => handleDetailClick(outing.id)}>Détails</Button>
+                            <Button onClick={() => handleDetailClick(outing.id)}>Détails</Button>
                         </Card>
                     </div>
                 ))}
@@ -134,4 +149,5 @@ export default function Outings() {
         </>
     )
 }
+
 

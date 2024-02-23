@@ -33,8 +33,6 @@ export default function AdsDetailsPage() {
     /*if (isLoading) return <div>Chargement...</div>
     if (isError) return <div>Une erreur est survenue...</div>*/
 
-
-
     //const [openModal, setOpenModal] = useState(false);
 
     return (

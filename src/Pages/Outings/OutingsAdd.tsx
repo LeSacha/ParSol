@@ -1,40 +1,30 @@
-import { Button, Datepicker, FileInput, Label, Modal, Select, TextInput, Textarea } from "flowbite-react";
+import { Button, FileInput, Label, Modal, Select, TextInput, Textarea } from "flowbite-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { HiPlus } from "react-icons/hi";
 import { HiOutlineExclamationCircle } from 'react-icons/hi';
 import { useNavigate } from "react-router-dom";
-
-
-interface FormData {
-    title: string;
-    comment: string;
-    city: string;
-    school: string;
-    date: any;
-    startTime: string;
-    endTime: string;
-    price:string;
-    picture: any;
-  }
+import { FormData } from "./typesOuting";
 
 
 export default function OutingsAdd() {
-    
+
     const [openModal, setOpenModal] = useState(false);
     const navigate = useNavigate();
-
 
     const { register, handleSubmit } = useForm<FormData>();
 
     const onSubmit = handleSubmit((data) => console.log(data))
 
+
+
     function clickBack() {
         navigate(`/outings`);
     }
-   /* function clickAdd() {
-        navigate(`/outings/myoutings`);
-    }*/
+
+    function clickAdd() {
+        navigate(`/outings/myOutings`);
+    }
 
     return (
         <>
@@ -54,14 +44,14 @@ export default function OutingsAdd() {
                         <div className="mb-2 block">
                             <Label htmlFor="comment" value="Description de la sortie" />
                         </div>
-                        <Textarea id="comment" required rows={4}  {...register("comment")}/>
+                        <Textarea id="comment" required rows={4}  {...register("comment")} />
                     </div>
 
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="city" value="Lieu de l'événement" />
                         </div>
-                        <TextInput id="city" type="text" sizing="md" {...register("city")}/>
+                        <TextInput id="city" type="text" sizing="md" {...register("city")} />
                     </div>
 
                     <div className="max-w-md">
@@ -78,33 +68,32 @@ export default function OutingsAdd() {
                         <div className="mb-2 block">
                             <Label htmlFor="date" value="Date" />
                         </div>
-                        <Datepicker {...register("date")}
-                           />
+                        <TextInput id="date" type="date" sizing="md"  {...register("date")} />
                     </div>
 
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="base" value="Heures de début et de fin" />
                         </div>
-                        <TextInput id="startTime" type="time" sizing="md" placeholder="Commence a 14h00...." {...register("startTime")}/>
+                        <TextInput id="startTime" type="time" sizing="md" placeholder="Commence a 14h00...." {...register("startTime")} />
                         <br />
-                        <TextInput id="endTime" type="time" sizing="md" placeholder="Fini a 17h00...." {...register("endTime")}/>
+                        <TextInput id="endTime" type="time" sizing="md" placeholder="Fini a 17h00...." {...register("endTime")} />
                     </div>
 
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="base" value="Prix" />
                         </div>
-                        <TextInput id="price" type="text" sizing="md" {...register("price")}/>
+                        <TextInput id="price" type="text" sizing="md" {...register("price")} />
                     </div>
 
                     <div id="fileUpload" className="max-w-md">
                         <div className="mb-2 block">
                             <Label htmlFor="picture" value="Ajouter une image" />
                         </div>
-                        <FileInput id="picture" helperText="La photo est falcutative" {...register("picture")}/>
+                        <FileInput id="picture" helperText="La photo est falcutative" {...register("picture")} />
                     </div>
-                    <Button type="submit"> <HiPlus /> Ajouter</Button>
+                    <Button type="submit" onClick={clickAdd}> <HiPlus /> Ajouter</Button>
 
                     <Button onClick={() => setOpenModal(true)} color="failure">Annuler</Button>
                     <Modal show={openModal} size="md" onClose={() => setOpenModal(false)} popup>

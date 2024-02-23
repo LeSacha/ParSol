@@ -1,6 +1,8 @@
 import { v4 as uuid } from "uuid";
 import { faker } from "@faker-js/faker";
 
+
+
 enum AdsType {
   Carpooling = "carpooling",
   Outings = "outings",
@@ -25,25 +27,37 @@ type Ads = {
 
 type OutingsInfo = {
     id:string,
+    date:string,
     start_time:string,
     end_time:string,
     price:string,
+    school:string,
     adsID:string,
     created_at:string,
     updated_at:string,
     }
 
-function createdRadomOutingsinfo( adsId:string): OutingsInfo {
-    return {
-        id: uuid(),
-        start_time: faker.number.bigInt(10).toString(),
-        end_time: faker.number.bigInt(10).toString(),
-        price: faker.commerce.price().toString(),
-        adsID: adsId,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),}
+    function padZero(number: number) {
+        return number < 10 ? "0" + number : number;
     }
-
+    
+    function createdRadomOutingsinfo(adsId: string): OutingsInfo {
+        const date = faker.date.anytime();
+        const hours = padZero(date.getHours());
+        const minutes = padZero(date.getMinutes());
+    
+        return {
+            id: uuid(),
+            date: faker.date.anytime().toISOString(),
+            start_time: `${hours}:${minutes}`,
+            end_time: `${hours}:${minutes}`,
+            price: faker.commerce.price().toString(),
+            school: "collège",
+            adsID: adsId,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+        };
+    }
 
 function createdRadomOutingsads():Ads{
     const id = uuid();
@@ -64,6 +78,25 @@ function createdRadomOutingsads():Ads{
     }
 }
 
+function createdRadomMyOutingsads():Ads{
+    const id = uuid();
+    return {
+        id:  id,
+        title: faker.lorem.words(),
+        type: AdsType.Outings,
+        isAvailable: true,
+        longitude: faker.location.longitude(),
+        latitude: faker.location.latitude(),
+        city: faker.location.city(),
+        description: faker.lorem.paragraph(),
+        picture: faker.image.avatar(),
+        info: createdRadomOutingsinfo(uuid()),
+        userId: uuid(),
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+    }
+}
+
 function generateOutingsAdsList(count: number): Ads[] {
     const outingsAdsList: Ads[] = [];
     for (let i = 0; i < count; i++) {
@@ -72,5 +105,21 @@ function generateOutingsAdsList(count: number): Ads[] {
     return outingsAdsList;
 }
 
+function generateRadomMyOutingsads(count: number): Ads[] {
+    const outingsMyList: Ads[] = [];
+    for (let i = 0; i < count; i++) {
+        outingsMyList.push(createdRadomMyOutingsads());
+    }
+    return outingsMyList;
+}
+
+
+
 //GENERER DES OUTINGS
+/*export const fakerMyOutingsAdd: Ads[] = generateRadomMyOutingsads(5)
+fakerMyOutingsAdd.forEach(ad => fakerOutings.push(ad));*/
+
+export const fakerMyOutings: Ads[] = generateRadomMyOutingsads(5);
+
 export const fakerOutings: Ads[] = generateOutingsAdsList(20);
+
