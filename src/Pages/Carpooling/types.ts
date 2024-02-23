@@ -79,10 +79,13 @@ export type CarpoolingInfo = {
 
 export type CarpoolingInfoForm = { 
   date:string;
-  departuretime: string;
-  arrivaltime?: string;
-  space_available?: number;
+  departureTime: string;
+  arrivalTime?: string;
+  spaceAvailable?: number;
   description?:string;
+  place_departure?: string;
+  place_arrival?: string;
+
 }
 
 export type CarpoolingInfoWithDates = {
