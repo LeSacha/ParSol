@@ -40,19 +40,35 @@ type OutingsInfo = {
     function padZero(number: number) {
         return number < 10 ? "0" + number : number;
     }
+
+    function randomSchool() {
+       
+        const randomNumber = Math.random();
+    
+        return randomNumber < 0.5 ? "Primaire" : "Collège";
+    }
+
+    function randomPrice() {
+       
+        const randomNumber = Math.random();
+    
+        return randomNumber < 0.5 ? "Gratuit" : "Payant";
+    }
     
     function createdRadomOutingsinfo(adsId: string): OutingsInfo {
         const date = faker.date.anytime();
         const hours = padZero(date.getHours());
         const minutes = padZero(date.getMinutes());
+        const schoolDisplay = randomSchool()
+        const priceDisplay = randomPrice()
     
         return {
             id: uuid(),
             date: faker.date.anytime().toISOString(),
             start_time: `${hours}:${minutes}`,
             end_time: `${hours}:${minutes}`,
-            price: faker.commerce.price().toString(),
-            school: "collège",
+            price: priceDisplay,
+            school: schoolDisplay,
             adsID: adsId,
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),

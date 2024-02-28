@@ -1,14 +1,37 @@
 import { fakerMyOutings, fakerOutings } from "../../Pages/Outings/fakerOutings";
+import { OutingFilter } from "../../Pages/Outings/typesOuting";
 
 //Pour le général
-export async function getOutings() {
+export async function getOutings(filter: OutingFilter) {
     try {
-        const response = fakerOutings;     
-        return response;
+        let response = fakerOutings;
+        if (response) {
+            let filteredResponse = response.filter((elt) => {
+                // Filtrer par date 
+                const isDateMatch = filter.date === "" || elt.info.date.split("T")[0] === filter.date;
+                
+                // Filtrer par prix 
+                const isPriceMatch = filter.price === "" || elt.info.price === filter.price;
+
+                // Filtrer par le niveau scolaire
+                const isSchoolMatch = filter.school === "" || elt.info.school === filter.school;
+
+                return isDateMatch && isPriceMatch && isSchoolMatch;
+            });
+            
+            console.log(filteredResponse);
+            console.log(filter.date);
+            console.log(response);
+            console.log(filteredResponse);
+            return filteredResponse;
+        } else {
+            return response;
+        }
     } catch (error) {
         console.log(error);
     }
 }
+
 
 //Pour le boutton détail
 export async function getOutingsById(id: string) {
@@ -31,10 +54,29 @@ export async function getOutingsById(id: string) {
 //Pour MyOutings
 
 //Général
-export async function getMyOutings() {
+export async function getMyOutings(filter: OutingFilter) {
     try {
-        const response = fakerMyOutings;     
-        return response;
+        const response = fakerMyOutings;
+        if (response){
+            let filteredResponse = response.filter((elt) => {
+                // Filtrer par date 
+                const isDateMatch = filter.date === "" || elt.info.date.split("T")[0] === filter.date;
+                
+                // Filtrer par prix 
+                const isPriceMatch = filter.price === "" || elt.info.price === filter.price;
+
+                // Filtrer par le niveau scolaire
+                const isSchoolMatch = filter.school === "" || elt.info.school === filter.school;
+
+                return isDateMatch && isPriceMatch && isSchoolMatch;
+            });
+            
+            return filteredResponse;
+
+        } else{
+            return response;
+        }    
+      
     } catch (error) {
         console.log(error);
     }

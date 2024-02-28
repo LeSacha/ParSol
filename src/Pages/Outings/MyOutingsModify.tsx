@@ -108,7 +108,7 @@ export default function MyOutingsModify() {
                                     <div className="mb-2 block">
                                         <Label htmlFor="school" value="Niveau scolaire recommandé" />
                                     </div>
-                                    <Select id="school" required >
+                                    <Select id="school" {...register("school")}>
                                         <option>Primaire</option>
                                         <option>Collège</option>
                                     </Select>
@@ -146,11 +146,10 @@ export default function MyOutingsModify() {
                                     <div className="mb-2 block">
                                         <Label htmlFor="base" value="Prix" />
                                     </div>
-                                    <TextInput
-                                        id="price"
-                                        type="text"
-                                        sizing="md"
-                                        {...register("price")} />
+                                    <Select id="school"  {...register("price")}>
+                                        <option>Payant</option>
+                                        <option>Gratuit</option>
+                                    </Select>
                                 </div>
 
                                 <Label htmlFor="picture" value="Modifier l'image" />
@@ -170,7 +169,7 @@ export default function MyOutingsModify() {
                                         <div className="text-center">
                                             <HiOutlineExclamationCircle className="mx-auto mb-4 h-14 w-14 text-gray-400 dark:text-gray-200" />
                                             <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                                                Are you sure you want to delete this product?
+                                                Etes vous sûr de vouloir supprimer la sortie ?
                                             </h3>
                                             <div className="flex justify-center gap-4">
                                                 <Button color="failure" onClick={() => removeData()}>
