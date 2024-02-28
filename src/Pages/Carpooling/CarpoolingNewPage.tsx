@@ -34,6 +34,7 @@ export default function CarpoolingNewPage() {
         Stocker les adresses selectionnées : selectedAddress
         Afficher ou non la liste déroulante : selectStatus 
     */
+
     const [selectedAddress, setSelectedAddress] = useState<string>("");
     const [selectStatus, setSelectStatus] = useState<boolean>(false);
 
@@ -47,6 +48,7 @@ export default function CarpoolingNewPage() {
         handleAddressChange : modifie la clef q du filtre 
         addressFilterX et affiche la liste déroulante. 
     */
+   
     const handleAddressSelect = (address: string) => {
         setSelectedAddress(address);
         setSelectStatus(true);

@@ -170,7 +170,7 @@ export default function CarpoolingListPage() {
                 <Button onClick={() => goToNewCarpoolingAd()}>
                     + Publier une nouvelle annoncee
                 </Button>
-                <Card className="">
+                <Card className="mb-4">
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="mt-8">
                             <div className="flex flex-col gap-4">
@@ -193,7 +193,7 @@ export default function CarpoolingListPage() {
                                             <div className="absolute z-10 bg-slate-50">
                                                 {dataAddress.features.map(
                                                     (
-                                                        feature,
+                                                        feature: any,
                                                         index: number
                                                     ) => (
                                                         <div
@@ -239,7 +239,7 @@ export default function CarpoolingListPage() {
                                             <div className="absolute z-10 bg-slate-50">
                                                 {dataAddress2.features.map(
                                                     (
-                                                        feature,
+                                                        feature: any,
                                                         index: number
                                                     ) => (
                                                         <div
@@ -300,15 +300,15 @@ export default function CarpoolingListPage() {
                 </Card>
             </div>
 
-            <div className="flex-grow p-4">
-                <div className="flex flex-col gap-4 bg-white p-4 shadow rounded-lg">
-                    <div className="font-bold text-xl w-full min-w-full bg-blue-950 p-2 text-center text-white">
+            <div className="flex-grow">
+                <div className="flex flex-col gap-y-4 bg-white rounded-lg">
+                    <div className="font-bold text-xl w-full bg-blue-950 text-center text-white">
                         {/*COULEURS A MODIF */}
                         Ceci pourrait vous intéresser
                     </div>
                     {data?.datas.map((ad, index) => (
                         <Card className="overflow-auto" key={index}>
-                            <div className="flex flex-col p-4">
+                            <div className="flex flex-col">
                                 <div className="flex justify-between">
                                     <div className="flex flex-col gap-2">
                                         <div className="flex items-center">
