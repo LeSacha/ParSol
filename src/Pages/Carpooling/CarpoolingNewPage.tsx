@@ -1,5 +1,5 @@
 import { Button, Card, TextInput, Textarea } from "flowbite-react";
-import { useForm } from "react-hook-form";
+import { Control, Controller, useForm, useWatch } from "react-hook-form";
 import { getAddress } from "../../services/api/carpooling";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -7,16 +7,21 @@ import { CarpoolingInfoForm } from "./types";
 
 export default function CarpoolingNewPage() {
     //à ajouter: validateur
-    const { register, handleSubmit, setValue } = useForm({
+    const { register, handleSubmit, setValue, control } = useForm({
         defaultValues: {
             date: "",
-            departureTime: "",
+            departure_time: "",
+            place_departure:"",
+            place_arrival: "",
         } as CarpoolingInfoForm,
     });
 
     const onSubmit = (data: CarpoolingInfoForm) => {
         console.log(data);
+        // POST 
+        // à ajouter un useMutation
     };
+
     // --------------------------------------------------------------
     // Address management
     // --------------------------------------------------------------
@@ -30,28 +35,21 @@ export default function CarpoolingNewPage() {
         limit: 5,
     });
     /* 
-        Initialisation des variables d'état permettant de : 
-        Stocker les adresses selectionnées : selectedAddress
-        Afficher ou non la liste déroulante : selectStatus 
+        Initialisation des variables d'état permettant d' 
+        Aafficher ou non la liste déroulante départ ou arrivée
     */
-
-    const [selectedAddress, setSelectedAddress] = useState<string>("");
     const [selectStatus, setSelectStatus] = useState<boolean>(false);
-
-    const [selectedAddress2, setSelectedAddress2] = useState<string>("");
     const [selectStatus2, setSelectStatus2] = useState<boolean>(false);
 
     /* 
         Initialisation des fonctions pour la recherche d'adresse 
-        handleAddressSelect : stock l'adresse selectionnée et 
-        cache la liste déroulante. 
+        handleAddressSelect : cache la liste déroulante. 
         handleAddressChange : modifie la clef q du filtre 
         addressFilterX et affiche la liste déroulante. 
     */
-   
     const handleAddressSelect = (address: string) => {
-        setSelectedAddress(address);
         setSelectStatus(true);
+        setValue("place_departure",`${address}`)
     };
     const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = e.target.value;
@@ -63,8 +61,8 @@ export default function CarpoolingNewPage() {
     };
 
     const handleAddressSelect2 = (address: string) => {
-        setSelectedAddress2(address);
         setSelectStatus2(true);
+        setValue("place_arrival",`${address}`)
     };
     const handleAddressChange2 = (e: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = e.target.value;
@@ -115,7 +113,7 @@ export default function CarpoolingNewPage() {
                                 type="number"
                                 sizing="sm"
                                 placeholder="Places disponibles"
-                                {...register("spaceAvailable", {
+                                {...register("space_available", {
                                     required: true,
                                 })}
                             />
@@ -128,7 +126,7 @@ export default function CarpoolingNewPage() {
                                 type="time"
                                 sizing="sm"
                                 placeholder="Heure de départ"
-                                {...register("departureTime", {
+                                {...register("departure_time", {
                                     required: true,
                                 })}
                             />
@@ -140,24 +138,31 @@ export default function CarpoolingNewPage() {
                                 type="time"
                                 sizing="sm"
                                 placeholder="Heure d'arrivée"
-                                {...register("arrivalTime", { required: true })}
+                                {...register("arrival_time", { required: true })}
                             />
                         </div>
                         <div>
                             <span> Lieu de départ</span>
-                            <TextInput
-                                className="mt-2"
-                                id="place_departure"
-                                type="text"
-                                sizing="sm"
-                                placeholder="Départ"
-                                onChange={(e) => handleAddressChange(e)}
-                                value={
-                                    selectStatus
-                                        ? selectedAddress
-                                        : addressFilter.q
-                                }
+                            <Controller
+                                control={control}
+                                name="place_departure"
+                                render={({
+                                    field: { onChange, value },
+                                }) => (
+                                    <TextInput
+                                        className="mt-2"
+                                        type="text"
+                                        sizing="sm"
+                                        placeholder="Départ"
+                                        onChange={(e) => {                                            
+                                            onChange(e);
+                                            handleAddressChange(e)
+                                        }}
+                                        value={value}                                        
+                                    />
+                                )}
                             />
+
                             {isSuccessAddress &&
                                 dataAddress &&
                                 !selectStatus && (
@@ -183,18 +188,26 @@ export default function CarpoolingNewPage() {
                         </div>
 
                         <div>
-                            <TextInput
-                                id="place_arrival"
-                                type="text"
-                                sizing="sm"
-                                placeholder="Arrivée"
-                                onChange={(e) => handleAddressChange2(e)}
-                                value={
-                                    selectStatus2
-                                        ? selectedAddress2
-                                        : addressFilter2.q
-                                }
+                        <Controller
+                                control={control}
+                                name="place_arrival"
+                                render={({
+                                    field: { onChange, value },
+                                }) => (
+                                    <TextInput
+                                        className="mt-2"
+                                        type="text"
+                                        sizing="sm"
+                                        placeholder="Arrivée"
+                                        onChange={(e) => {                                            
+                                            onChange(e);
+                                            handleAddressChange2(e)
+                                        }}
+                                        value={value}                                        
+                                    />
+                                )}
                             />
+
                             {isSuccessAddress2 &&
                                 dataAddress2 &&
                                 !selectStatus2 && (
@@ -231,6 +244,7 @@ export default function CarpoolingNewPage() {
                             Publier mon annonce
                         </Button>
                     </div>
+                    {/* <DeparturePlaceWatched control={control} /> */}
                 </form>
             </Card>
         </>

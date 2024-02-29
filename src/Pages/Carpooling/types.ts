@@ -79,9 +79,9 @@ export type CarpoolingInfo = {
 
 export type CarpoolingInfoForm = { 
   date:string;
-  departureTime: string;
-  arrivalTime?: string;
-  spaceAvailable?: number;
+  departure_time: string;
+  arrival_time?: string;
+  space_available?: number;
   description?:string;
   place_departure?: string;
   place_arrival?: string;
@@ -112,6 +112,14 @@ export type Filter = {
   place_departure?: string; //en pratique plutôt latitude logitude
   place_arrival?: string;
   departure_time?: Date;
+  userAds?: boolean; 
+}
+
+export type FormFilter = { 
+  place_departure?: string; //en pratique plutôt latitude logitude
+  place_arrival?: string;
+  date?: string;
+  time?:string;
   userAds?: boolean; 
 }
 
