@@ -1,5 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { Banner, Button, Card, TextInput, Textarea } from "flowbite-react";
+import {
+    Banner,
+    Button,
+    Card,
+    Modal,
+    TextInput,
+    Textarea,
+} from "flowbite-react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -8,9 +15,12 @@ import {
 } from "../../services/api/carpooling";
 import { CarpoolingInfoForm } from "./types";
 import { useEffect, useState } from "react";
+import { HiOutlineExclamationCircle } from "react-icons/hi";
 
 export default function CarpoolingModifyPage() {
     const { id } = useParams();
+    //Modal init
+    const [openModal, setOpenModal] = useState(false);
 
     const { data, isSuccess } = useQuery({
         queryKey: ["carpooling", `id:${id}`],
@@ -24,7 +34,7 @@ export default function CarpoolingModifyPage() {
             date: "",
             departure_time: "",
             arrival_time: "",
-            place_arrival:"",
+            place_arrival: "",
             place_departure: "",
         } as CarpoolingInfoForm,
     });
@@ -186,10 +196,12 @@ export default function CarpoolingModifyPage() {
                                 type="time"
                                 sizing="sm"
                                 placeholder="Heure d'arrivée estimée"
-                                {...register("arrival_time", { required: true })}
+                                {...register("arrival_time", {
+                                    required: true,
+                                })}
                             />
                         </div>
-                        <div >
+                        <div>
                             <span> Lieu de départ</span>
                             <Controller
                                 control={control}
@@ -284,15 +296,57 @@ export default function CarpoolingModifyPage() {
                                 {...register("description")}
                             />
                         </div>
-                        <Button type="submit" className="m-auto w-48">
+                        <Button type="submit" className="">
                             Modifier mon annonce
                         </Button>
+                        {data?.datas.userId == "d605f973-ecb4-466d-ae3e-47fdbeb57f5e" && (
+                <>
+                    <Button
+                        onClick={() => setOpenModal(true)}
+                        gradientMonochrome="info"
+                    >
+                        Supprimer
+                    </Button>
+                    <Modal
+                        show={openModal}
+                        size="md"
+                        onClose={() => setOpenModal(false)}
+                        popup
+                    >
+                        <Modal.Header />
+                        <Modal.Body>
+                            <div className="text-center">
+                                <HiOutlineExclamationCircle className="mx-auto mb-4 h-14 w-14 text-gray-400 dark:text-gray-200" />
+                                <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                    Supprimer l'annonce, Êtes vous sure?
+                                </h3>
+                                <div className="flex justify-center gap-4">
+                                    <Button
+                                        color="failure"
+                                        onClick={() => setOpenModal(false)}
+                                    >
+                                        {"Yes, I'm sure"}
+                                    </Button>
+                                    <Button
+                                        color="gray"
+                                        onClick={() => setOpenModal(false)}
+                                    >
+                                        No, cancel
+                                    </Button>
+                                </div>
+                            </div>
+                        </Modal.Body>
+                    </Modal>
+                </>
+            )}
                     </div>
                 </form>
             </Card>
             <Button onClick={() => navigate("/carpooling")} className="m-4">
                 Retour
             </Button>
+
+            
         </>
     );
 }
