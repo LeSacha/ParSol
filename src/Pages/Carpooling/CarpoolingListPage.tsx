@@ -158,7 +158,7 @@ export default function CarpoolingListPage() {
 
     return (
         <div className="flex flex-col items-center mt-8">
-            <div className="flex flex-col gap-y-2">
+            <div className="flex flex-col md:w-1/2 gap-y-2">
                 <Button gradientMonochrome="info" onClick={() => goToNewCarpoolingAd()}>
                     + Publier une nouvelle annoncee
                 </Button> 
@@ -270,6 +270,7 @@ export default function CarpoolingListPage() {
                                 </div>
                                 <div className="flex gap-4 justify-between">
                                     <TextInput
+                                        className="w-full"
                                         id="date"
                                         type="date"
                                         sizing="sm"
@@ -277,6 +278,7 @@ export default function CarpoolingListPage() {
                                         {...register("date")}
                                     />
                                     <TextInput
+                                        className="w-full"
                                         id="time"
                                         type="time"
                                         sizing="sm"
