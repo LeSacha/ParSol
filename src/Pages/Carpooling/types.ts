@@ -83,8 +83,8 @@ export type CarpoolingInfoForm = {
   arrival_time?: string;
   space_available?: number;
   description?:string;
-  place_departure?: string;
-  place_arrival?: string;
+  place_departure: string;
+  place_arrival: string;
 
 }
 
