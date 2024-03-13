@@ -1,0 +1,33 @@
+import express from "express"
+import {Request, Response} from "express"
+import dotenv from "dotenv"
+import { Routes } from "./routes";
+import {AppDataSource} from "./data-source"
+import * as bodyParser from "body-parser";
+
+const app = express()
+dotenv.config()
+app.use(bodyParser.json())
+
+AppDataSource.initialize()
+    .then(() => {        
+        console.log("Data Source has been initialized!")
+        Routes.forEach(route => {
+            (app as any)[route.method](route.route,(req:Request, res:Response, next:Function)=>{
+                const result = (new route.controller)[route.action](req,res,next)
+                if( result instanceof Promise){
+                    result.then(
+                        result => result!== null && result !== undefined ? res.send(result): undefined
+                    )
+                }
+                else if(result!==null && result!==undefined){
+                    res.json(result)
+                }
+            }
+        )});
+    }).catch((err) => {
+        console.error("Error during Data Source initialization", err)
+    })
+
+app.listen(process.env.PORT)
+console.log("express runing on port : ", process.env.PORT)
