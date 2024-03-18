@@ -45,12 +45,14 @@ export default function Outings() {
 
     console.log(filterInput);
 
-    const { register, handleSubmit } = useForm({defaultValues: {
-        date: "",
-        price: "",
-        city: "",
-        school: ""
-    } as OutingFilter});
+    const { register, handleSubmit } = useForm({
+        defaultValues: {
+            date: "",
+            price: "",
+            city: "",
+            school: ""
+        } as OutingFilter
+    });
 
     const onSubmit = (data: OutingFilter) => {
         console.log(data);
@@ -68,61 +70,61 @@ export default function Outings() {
     return (
         <>
             <div className="mt-2 flex justify-between ml-2 mr-2">
-                <Button onClick={handleMyOutingsClick}>Mes sorties</Button>
+                <Button gradientMonochrome="info" onClick={handleMyOutingsClick}>Mes sorties</Button>
 
-                <Button onClick={handleAddClick}>
+                <Button gradientMonochrome="info" onClick={handleAddClick}>
                     <HiPlus /> Ajouter
                 </Button>
             </div>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <div className="flex justify-around">
-                    <div className="md:flex flex-wrap justify-around gap-1">
-                        <div className="max-w-md">
-                            <div className="mb-2 block">
-                                <Label htmlFor="date" value="" />
-                            </div>
-                            <TextInput id="date" type="date" sizing="md"
-                                {...register("date")} />
-                        </div>
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-center">
 
-                        <div className="max-w-md">
-                            <div className="mb-2 block">
-                                <Label htmlFor="price" value="" />
-                            </div>
-                            <Select id="price"  {...register("price")}>
-                                <option value={""}>Prix</option>
-                                <option>Gratuit</option>
-                                <option>Payant</option>
-                            </Select>
+                <div className="md:flex flex-wrap justify-around gap-10">
+                    <div className="max-w-md">
+                        <div className="mb-2 block">
+                            <Label htmlFor="date" value="" />
                         </div>
+                        <TextInput id="date" type="date" sizing="md"
+                            {...register("date")} />
+                    </div>
 
-                        <div className="max-w-md">
-                            <div className="mb-2 block">
-                                <Label htmlFor="city" value="" />
-                            </div>
-                            <Select id="city" {...register("city")}>
-                                <option value={""}>Lieu de la sortie</option>
-                                <option>Autour de moi</option>
-                                <option >Mon établissement</option>
-                                <option>Ma ville</option>
-                            </Select>
+                    <div className="max-w-md">
+                        <div className="mb-2 block">
+                            <Label htmlFor="price" value="" />
                         </div>
+                        <Select id="price"  {...register("price")}>
+                            <option value={""}>Prix</option>
+                            <option>Gratuit</option>
+                            <option>Payant</option>
+                        </Select>
+                    </div>
 
-                        <div className="max-w-md">
-                            <div className="mb-2 block">
-                                <Label htmlFor="school" value="" />
-                            </div>
-                            <Select id="school" {...register("school")}>
-                                <option value={""}>Niveau scolaire</option>
-                                <option>Primaire</option>
-                                <option>Collège</option>
-                            </Select>
+                    <div className="max-w-md">
+                        <div className="mb-2 block">
+                            <Label htmlFor="city" value="" />
                         </div>
+                        <Select id="city" {...register("city")}>
+                            <option value={""}>Lieu de la sortie</option>
+                            <option>Autour de moi</option>
+                            <option >Mon établissement</option>
+                            <option>Ma ville</option>
+                        </Select>
+                    </div>
+
+                    <div className="max-w-md">
+                        <div className="mb-2 block">
+                            <Label htmlFor="school" value="" />
+                        </div>
+                        <Select id="school" {...register("school")}>
+                            <option value={""}>Niveau scolaire</option>
+                            <option>Primaire</option>
+                            <option>Collège</option>
+                        </Select>
                     </div>
                 </div>
 
+
                 <div className="flex justify-center mt-2">
-                    <Button type="submit">Appliquer</Button>
+                    <Button gradientMonochrome="info" type="submit">Appliquer</Button>
                 </div>
             </form>
             <br />
@@ -130,7 +132,7 @@ export default function Outings() {
                 {isSuccess && data?.map((outing: any, index: number) => (
                     <div key={index} className="">
                         <Card className="w-[350px] h-full md:w-[450px]"
-                           
+
 
                         >
                             < img src={outing.picture} />
@@ -153,7 +155,7 @@ export default function Outings() {
                                 {outing.info.start_time}, fini a :{" "}
                                 {outing.info.end_time}
                             </p>
-                            <Button
+                            <Button gradientMonochrome="info"
                                 onClick={() => handleDetailClick(outing.id)}>
                                 Détails
                             </Button>

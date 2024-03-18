@@ -3,11 +3,11 @@ export type FormData = {
     comment: string;
     city: string;
     school: string;
-    date: any;
+    date: string;
     startTime: string;
     endTime: string;
     price:string;
-    picture: any;
+    picture: string;
   }
 
   export type OutingFilter={

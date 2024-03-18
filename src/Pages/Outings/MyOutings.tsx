@@ -30,6 +30,10 @@ export default function MyOutings() {
         navigate(`/outings/myOutings/${id}`);
     }
 
+    function handleBackClick(){
+        navigate(`/outings`)
+    }
+
     const { register, handleSubmit } = useForm();
 
     const onSubmit = (data: any) => {
@@ -48,9 +52,12 @@ export default function MyOutings() {
 
     return (
         <>
+              <div className="mt-2 flex justify-between ml-2 mr-2">
+                <Button gradientMonochrome="info" onClick={handleBackClick}>Retour</Button>
+            </div>
             <h1 className="text-4xl font-bold text-center mt-1">Mes sorties</h1>
             <br />
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)} className="mb-2">
                 <div className="flex justify-around">
                     <div className="md:flex flex-wrap justify-around gap-1">
                         <div className="max-w-md">
@@ -98,7 +105,7 @@ export default function MyOutings() {
                 </div>
 
                 <div className="flex justify-center mt-2">
-                    <Button type="submit">Appliquer</Button>
+                    <Button gradientMonochrome="info" type="submit">Appliquer</Button>
                 </div>
             </form>
             <div className="flex flex-wrap justify-center gap-4 m-auto">
@@ -125,7 +132,7 @@ export default function MyOutings() {
                                 {outing.city} commence a : {outing.info.start_time}h, fini a : {outing.info.end_time}h
                             </p>
                             
-                            <Button onClick={() => handleModifyClick(outing.id)}>Modifier</Button>
+                            <Button gradientMonochrome="info" onClick={() => handleModifyClick(outing.id)}>Modifier</Button>
                         </Card>
                     </div>
                 ))}

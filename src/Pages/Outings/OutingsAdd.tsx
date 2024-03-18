@@ -1,41 +1,57 @@
 import { Button, FileInput, Label, Modal, Select, TextInput, Textarea } from "flowbite-react";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useFormState } from "react-hook-form";
 import { HiPlus } from "react-icons/hi";
 import { HiOutlineExclamationCircle } from 'react-icons/hi';
 import { useNavigate } from "react-router-dom";
-import { FormData } from "./typesOuting";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as Yup from "yup";
 
 
 export default function OutingsAdd() {
 
+    const schema = Yup.object().shape({
+        title: Yup.string().required("Un titre est nécessaire."),
+        comment: Yup.string().min(8, "Le commentaire doit avoir au moins 8 caractères.").required(),
+        city: Yup.string().required("Une ville est nécessaire."),
+        school: Yup.string().required("Une école est nécessaire."),
+        date: Yup.string().required("Veuillez entrer une date."),
+        startTime: Yup.string().required("Veuillez entrer une heure de début."),
+        endTime: Yup.string().required("Veuillez entrer une heure de fin."),
+        price: Yup.string().required("Entrez un prix."),
+        picture: Yup.string()
+    })
+
     const [openModal, setOpenModal] = useState(false);
     const navigate = useNavigate();
 
-    const { register, handleSubmit } = useForm<FormData>();
+    const { register, handleSubmit, formState: { errors } } = useForm({
+        resolver:yupResolver(schema)
+    });
 
-    const onSubmit = handleSubmit((data) => console.log(data))
+ 
 
-
+    const onSubmit = ((value: any) => {
+        console.log(value);
+        navigate(`/outings/myOutings`);
+      });
+      
 
     function clickBack() {
         navigate(`/outings`);
-    }
-
-    function clickAdd() {
-        navigate(`/outings/myOutings`);
     }
 
     return (
         <>
             <h1 className="text-4xl font-bold text-center mt-1">Ajouter une sortie</h1>
             <br />
-            <form onSubmit={onSubmit}>
+            <form onSubmit={handleSubmit(onSubmit)}>
                 <div className="flex max-w-md flex-col gap-4 m-auto ">
 
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="title" value="Titre de la sortie" />
+                            {errors.title &&<p className="text-red-500">{errors.title.message}</p>}
                         </div>
                         <TextInput id="title" type="text" sizing="md" {...register("title")} />
                     </div>
@@ -43,13 +59,15 @@ export default function OutingsAdd() {
                     <div className="max-w-md">
                         <div className="mb-2 block">
                             <Label htmlFor="comment" value="Description de la sortie" />
+                            {errors.comment && <p className="text-red-500">{errors.comment.message}</p>}
                         </div>
-                        <Textarea id="comment" required rows={4}  {...register("comment")} />
+                        <Textarea id="comment"  rows={4}  {...register("comment")} />
                     </div>
 
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="city" value="Lieu de l'événement" />
+                            {errors.city && <p className="text-red-500">{errors.city.message}</p>}
                         </div>
                         <TextInput id="city" type="text" sizing="md" {...register("city")} />
                     </div>
@@ -57,6 +75,7 @@ export default function OutingsAdd() {
                     <div className="max-w-md">
                         <div className="mb-2 block">
                             <Label htmlFor="school" value="Niveau scolaire recommandé" />
+                            {errors.school && <p className="text-red-500">{errors.school.message}</p>}
                         </div>
                         <Select id="school" required {...register("school")}>
                             <option>Primaire</option>
@@ -67,6 +86,7 @@ export default function OutingsAdd() {
                     <div className="max-w-md">
                         <div className="mb-2 block">
                             <Label htmlFor="date" value="Date" />
+                            {errors.date && <p className="text-red-500">{errors.date.message}</p>}
                         </div>
                         <TextInput id="date" type="date" sizing="md"  {...register("date")} />
                     </div>
@@ -74,6 +94,8 @@ export default function OutingsAdd() {
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="base" value="Heures de début et de fin" />
+                            {errors.startTime && <p className="text-red-500">{errors.startTime.message}</p>}
+                            {errors.endTime && <p className="text-red-500">{errors.endTime.message}</p>}
                         </div>
                         <TextInput id="startTime" type="time" sizing="md" placeholder="Commence a 14h00...." {...register("startTime")} />
                         <br />
@@ -83,6 +105,7 @@ export default function OutingsAdd() {
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="base" value="Prix" />
+                            {errors.price && <p className="text-red-500">{errors.price.message}</p>}
                         </div>
                         <TextInput id="price" type="text" sizing="md" {...register("price")} />
                     </div>
@@ -93,7 +116,7 @@ export default function OutingsAdd() {
                         </div>
                         <FileInput id="picture" helperText="La photo est falcutative" {...register("picture")} />
                     </div>
-                    <Button type="submit" onClick={clickAdd}> <HiPlus /> Ajouter</Button>
+                    <Button gradientMonochrome="info" type="submit" > <HiPlus /> Ajouter</Button>
 
                     <Button onClick={() => setOpenModal(true)} color="failure">Annuler</Button>
                     <Modal show={openModal} size="md" onClose={() => setOpenModal(false)} popup>
