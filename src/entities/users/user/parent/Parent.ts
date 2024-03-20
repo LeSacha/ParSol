@@ -1,24 +1,15 @@
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
-export class User {
+export class Parent {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({type:"varchar",length:75,default:"toto"})
-    nickname: string;
-
-    @Column({type:"varchar",length:75})
+    @Column({type: "varchar", length: 90})
     firstname: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({type: "varchar", length: 90})
     lastname: string;
-
-    @Column({type:"varchar",length:75, unique:true})
-    email: string;
-
-    @Column({type:"varchar",length:75})
-    password: string;
 
     @CreateDateColumn()
     created_at:Date;
