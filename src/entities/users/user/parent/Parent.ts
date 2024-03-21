@@ -5,24 +5,24 @@ export class User {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({type:"varchar",length:75,default:"toto"})
+    @Column({ type: "varchar", length: 75, default: "toto" })
     nickname: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({ type: "varchar", length: 75 })
     firstname: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({ type: "varchar", length: 75 })
     lastname: string;
 
-    @Column({type:"varchar",length:75, unique:true})
+    @Column({ type: "varchar", length: 75, unique: true })
     email: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({ type: "varchar", length: 75 })
     password: string;
 
     @CreateDateColumn()
-    created_at:Date;
+    created_at: Date;
 
     @UpdateDateColumn()
-    updated_at:Date
+    updated_at: Date
 }
