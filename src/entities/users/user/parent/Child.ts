@@ -20,17 +20,13 @@ export class Child {
     @Column({type: "varchar", length: 90})
     code_school: string;
 
-    @ManyToMany(() => User)
-    @JoinTable()
-    user: User;
-
     @ManyToOne(() => Grade, (grade) => grade.childs)
     grade: Grade;
     
     @CreateDateColumn()
     created_at:Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({nullable: true})
     updated_at:Date
 
 }

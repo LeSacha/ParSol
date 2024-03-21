@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { User } from "../User";
 
 @Entity()
 export class Parent {
@@ -11,9 +12,16 @@ export class Parent {
     @Column({type: "varchar", length: 90})
     lastname: string;
 
+    @Column({type: "varchar", length: 90})
+    picture: string;
+
+    @OneToOne(() => User)
+    @JoinColumn()
+    user: User;
+
     @CreateDateColumn()
     created_at:Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({ nullable: true })
     updated_at:Date
 }
