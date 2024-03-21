@@ -20,7 +20,7 @@ export const Routes = [
         method: "patch",
         route: "/user/:id",
         controller: UserController,
-        action: "updatePassword",
+        action: "update",
     },
     {
         method: "delete",
@@ -54,5 +54,9 @@ export const Routes = [
         controller: AssociationController,
         action: "delete"
     },
+
+    // school
+
+    // grade
     
 ];

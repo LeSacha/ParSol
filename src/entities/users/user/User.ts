@@ -1,5 +1,7 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm"
 import { School } from "../../others/School";
+import { Association } from "./asso/Association";
+import { Parent } from "./parent/Parent";
 
 export enum Role {
     PARENT = "parent",
@@ -17,9 +19,15 @@ export class User {
     @Column({ type: "varchar", length: 70 })
     password: string;
 
-    @Column({ type: "varchar", length: 90 })
-    role: Role;  
-   
+    @Column({type: "enum", enum: Role})
+    role: Role; 
+
+    @OneToOne(() => Association)
+    info_asso: Association;   
+
+    @OneToOne(() => Parent)
+    info_parent: Parent; 
+
     @CreateDateColumn()
     created_at: Date;
 
