@@ -9,10 +9,11 @@ export enum adType {
     miscellaneous="miscellaneous"
 }
 
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Carpooling } from "./Carpooling";
 import { Outing } from "./Outing";
 import { Tutoring } from "./Tutoring";
+import { Comment } from "../others/Comment";
 
 @Entity()
 export class Ad {
@@ -55,6 +56,9 @@ export class Ad {
     @OneToOne(() => Tutoring)
     @JoinColumn()
     info_tutoring: Tutoring
+
+    @OneToMany(()=> Comment, (comment)=>comment.ad)
+    comments: Comment[]
 
     @CreateDateColumn()
     created_at:Date;
