@@ -1,3 +1,3 @@
-import { Doggo } from "./entities/Doggo";
+// import { Doggo } from "./entities/Doggo";
 
-export type PartialDoggo = Pick<Doggo, "name"| "breed" | "id">;
+// export type PartialDoggo = Pick<Doggo, "name"| "breed" | "id">;
