@@ -14,4 +14,39 @@ export class AssociationController {
             throw new Error("Erreur lors de la creation");
         }
     }
+
+    async getAll(req: Request, res: Response, next: Function): Promise<{ asso: Association[], message: string}> {
+        try {
+            const asso = await this.associationService.getAll()
+            return { asso, message: "Liste des associations" };
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async getById(req: Request, res: Response, next: Function): Promise<{ asso: Association, message: string}> {
+        try {
+            const asso = await this.associationService.getById(+req.params.id)
+            return { asso, message: "Voici l'associations" };
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async update(req: Request, res: Response, next: Function): Promise<{ asso: Association, message: string}> {
+        try {
+            const asso = await this.associationService.update(+req.params.id, req.body)
+            return { asso, message:"Votre profil a bien été modifié"}
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async delete(req: Request, res: Response, next: Function): Promise<{ message: string }> {        try {
+            await this.associationService.delete(+req.params.id);
+            return { message: "Votre compte a bien été supprimé " };
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
 }

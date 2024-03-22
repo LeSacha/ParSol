@@ -29,9 +29,9 @@ export class UserService {
         }
     }
 
-    async updatePassword(id: number, data: {password: string}): Promise<User>{
+    async update(id: number, body: {email: string, password: string}): Promise<User>{
         try {
-            await this.userRepository.update(id, data);
+            await this.userRepository.update(id, body);
             return this.userRepository.findOne({where: { id }})
             
         } catch (error) {

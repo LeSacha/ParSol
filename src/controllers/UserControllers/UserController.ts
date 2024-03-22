@@ -16,8 +16,8 @@ export class UserController {
 
     async update(req: Request, res: Response, next: Function): Promise<{ user: User, message: string}> {
         try {
-            const user = await this.userService.updatePassword(+req.params.id, req.body)
-            return { user, message:"Le mot de passe a bien été modifié"}
+            const user = await this.userService.update(+req.params.id, req.body)
+            return { user, message:"Modifications effectuées"}
         } catch (error) {
             throw new Error(error.message)
         }
