@@ -1,6 +1,6 @@
-import { DataSource } from "typeorm"
-import dotenv from "dotenv"
-dotenv.config()
+import { DataSource } from "typeorm";
+import dotenv from "dotenv";
+dotenv.config();
 
 export const AppDataSource = new DataSource({
     type: "mysql",
@@ -9,9 +9,14 @@ export const AppDataSource = new DataSource({
     username: "root",
     password: "root",
     database: "parsol_db",
-    synchronize:true,
-    logging:false,
-    entities:["./src/entities/*{.ts,.js}","./src/entities/ads/*{.ts,.js}"],
-    migrations:[],
-    subscribers:[],
-})
+    synchronize: true,
+    logging: false,
+    entities: [
+        "./src/entities/*{.ts,.js}",
+        "./src/entities/*/*{.ts,.js}",
+        "./src/entities/*/*/*{.ts,.js}",
+        "./src/entities/*/*/*/*{.ts,.js}",
+    ],
+    migrations: [],
+    subscribers: [],
+});

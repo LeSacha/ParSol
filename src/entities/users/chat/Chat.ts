@@ -1,6 +1,7 @@
 import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Message } from "./Message";
 import { User } from "../user/User";
+import { UserHasChat } from "./UserHasChat";
 
 @Entity()
 export class Chat {
@@ -8,12 +9,11 @@ export class Chat {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({type:"longtext"})
-    message: string;
-    
-    @ManyToMany(() => User)
-    @JoinTable()
-    users: User[]
+    @Column({type:"varchar",length:75})
+    name: string
+  
+    @OneToMany(() => UserHasChat, (userhaschat) => userhaschat.chat)
+    users: UserHasChat[] 
 
     @OneToMany(() => Message, (message) => message.chat)
     messages: Message[]    
@@ -21,6 +21,6 @@ export class Chat {
     @CreateDateColumn()
     created_at:Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({nullable:true})
     updated_at:Date
 }

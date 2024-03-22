@@ -1,3 +1,5 @@
-import { Doggo } from "./entities/Doggo";
-
-export type PartialDoggo = Pick<Doggo, "name"| "breed" | "id">;
+export interface MessageData {
+    message: string;
+    user: number; 
+    chat: number; 
+}
