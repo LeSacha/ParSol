@@ -10,7 +10,7 @@ export class AssociationService {
     async create(body: any): Promise <Association> {
         try {
             const user = await this.userService.create(body) as unknown as User;
-            const asso =  this.associationRepository.create(body) as unknown as Association;
+            const asso = this.associationRepository.create(body) as unknown as Association;
             asso.user = user
             await this.associationRepository.save(asso);
             return asso;
