@@ -19,4 +19,59 @@ export class SchoolService {
             throw new Error(error.message)
         }
     }
+
+    async getAll(): Promise<School[]> {
+        try {
+            const schools = await this.schoolRepository.find();
+            return schools
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async getById(id: number): Promise<School> {
+        try {
+            return await this.schoolRepository.findOne({
+                where: { id},
+                relations: {asso: true},
+                select: {
+                    id: true,
+                    name: true,
+                    zip_code: true,
+                    city: true,
+                    code: true,
+                }
+            })
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async delete(id: number): Promise<Boolean> {
+        try {
+            await this.schoolRepository.delete( id );
+            return true;
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async update(id: number, body: any): Promise<School> {
+        try {
+            await this.schoolRepository.update(id, body);
+            return this.schoolRepository.findOne({
+                where: { id },
+                relations: { asso: true },
+                select: {
+                    id: true,
+                    name: true,
+                    zip_code: true,
+                    city: true,
+                    code: true,
+                }
+            })
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
 }

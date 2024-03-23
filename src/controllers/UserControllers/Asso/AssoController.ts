@@ -26,7 +26,10 @@ export class AssociationController {
 
     async getById(req: Request, res: Response, next: Function): Promise<{ asso: Association, message: string}> {
         try {
-            const asso = await this.associationService.getById(+req.params.id)
+            const asso = await this.associationService.getById(+req.params.id);
+            if (!asso || asso == undefined) {
+                throw new Error("Pas d'établissement à cet id");
+            }
             return { asso, message: "Voici l'associations" };
         } catch (error) {
             throw new Error(error.message)
