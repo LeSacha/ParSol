@@ -1,7 +1,5 @@
-import { DeepPartial } from "typeorm";
 import { AppDataSource } from "../../../data-source";
 import { Message } from "../../../entities/users/chat/Message";
-import { MessageData } from "../../../type";
 
 
 export class MessageService {

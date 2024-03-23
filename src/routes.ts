@@ -1,4 +1,6 @@
 import { AssociationController } from "./controllers/UserControllers/Asso/AssoController";
+import { ChatController } from "./controllers/UserControllers/Chat/ChatController";
+import { MessageController } from "./controllers/UserControllers/Chat/MessageController";
 import { UserController } from "./controllers/UserControllers/UserController";
 
 
@@ -58,5 +60,32 @@ export const Routes = [
     // school
 
     // grade
-    
+
+    // MESSAGERIE    
+        // chat
+    {
+        method: "post",
+        route: "/chat",
+        controller: ChatController,
+        action: "create",
+    },
+    {
+        method: "get",
+        route: "/chat/:id",
+        controller: ChatController,
+        action: "read",
+    },
+        // message
+    {
+        method: "post",
+        route: "/message",
+        controller: MessageController,
+        action: "create",
+    },
+    {
+        method: "delete",
+        route: "/message/:id",
+        controller: MessageController,
+        action: "delete",
+    },
 ];

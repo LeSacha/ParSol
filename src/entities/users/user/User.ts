@@ -2,6 +2,8 @@ import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, One
 import { School } from "../../others/School";
 import { Association } from "./asso/Association";
 import { Parent } from "./parent/Parent";
+import { Message } from "../chat/Message";
+import { UserHasChat } from "../chat/UserHasChat";
 
 export enum Role {
     PARENT = "parent",
@@ -27,6 +29,12 @@ export class User {
 
     @OneToOne(() => Parent)
     info_parent: Parent; 
+
+    @OneToMany(() => Message, (message) => message.chat)
+    messages: Message[]  
+
+    @OneToMany(() => UserHasChat, (userhaschat) => userhaschat.user)
+    chats: UserHasChat[]  
 
     @CreateDateColumn()
     created_at: Date;

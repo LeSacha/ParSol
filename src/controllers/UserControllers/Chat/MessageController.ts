@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { ChatService } from "../../../services/Users/Chat/ChatService";
 import { MessageService } from "../../../services/Users/Chat/MessageService";
 import { Message } from "../../../entities/users/chat/Message";
-import { MessageData } from "../../../type";
+import { MessageCreationBody } from "./interface";
 
 export class MessageController {
     private messageService = new MessageService();
@@ -15,29 +15,29 @@ export class MessageController {
         //autorisation à publier dans le chat ?
         //******** */
         try {
-            const messageData: MessageData = req.body;
-
+            const requestBody: MessageCreationBody = req.body;
+            
             //les données du body sont valides ?
-            if (messageData === null || messageData === undefined) {
+            if (requestBody === null || requestBody === undefined) {
                 throw new Error("Pas d'objet envoyé");
             }
             if (
-                messageData.message === null ||
-                messageData.message === undefined ||
-                messageData.message === ""
+                requestBody.message === null ||
+                requestBody.message === undefined ||
+                requestBody.message === ""
             ) {
                 throw new Error("Message vide");
             }
-            if (messageData.user === null || messageData.user === undefined) {
+            if (requestBody.userId === null || requestBody.userId === undefined) {
                 throw new Error("Pas de user associé au message");
             }
-            if (messageData.chat === null || messageData.chat === undefined) {
+            if (requestBody.chatId === null || requestBody.chatId === undefined) {
                 throw new Error("Pas de chat associé au message");
             }
 
             //enregistrement du message
             const message: Message[] = await this.messageService.create(
-                messageData
+                requestBody
             );
 
             //envoie message de confirmation

@@ -8,10 +8,16 @@ export class ChatService {
     private chatRepository = AppDataSource.getRepository(Chat);
     private userHasChatRepository = AppDataSource.getRepository(UserHasChat);
 
-    async create(body: any){
+    async create(body: Record<string,any>){
         const chat = this.chatRepository.create(body);
-        await this.chatRepository.save(chat);
+        await this.chatRepository.save(chat);        
         return chat;
+    }
+
+    async createUserHasChat(body:Record<string,any>){
+        const userHasChat = this.userHasChatRepository.create(body);
+        await this.userHasChatRepository.save(userHasChat);
+        return userHasChat;
     }
 
     async getById(id:number){

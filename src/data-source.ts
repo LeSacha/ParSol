@@ -5,7 +5,7 @@ dotenv.config();
 export const AppDataSource = new DataSource({
     type: "mysql",
     host: process.env.DB_HOST,
-    port: 3306,
+    port: +process.env.DB_PORT,
     username: "root",
     password: "root",
     database: "parsol_db",
