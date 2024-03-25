@@ -16,19 +16,20 @@ export class ChatController {
             let createChatDto = new CreateChatDto();
             createChatDto.name=requestBody.name;
             createChatDto.users=requestBody.users;
+            //const body = plainToClass(CreateChatDto, req.body);
             //utilisateur connecté ?
             //******** */
-
-            //est ce que le chat est nouveau ?
-            //comment on check ? avec le name ?
-            //avec le fait qu'il ne peut y avoir qu'un chat liant certains user entre eux ?
 
            // les données du body sont valides ?
            await validateOrReject(createChatDto)
            .catch(errors => {
             throw new Error(JSON.stringify(errors))
             //console.log('Promise rejected (validation failed). Errors: ', errors);
-          });
+            });
+          
+            //est ce que le chat est nouveau ?
+            //comment on check ? avec le name ?
+            //avec le fait qu'il ne peut y avoir qu'un chat liant certains user entre eux ?
 
             //enregistrement du chat dans la bdd
             const chat = await this.chatService.create(
@@ -42,21 +43,6 @@ export class ChatController {
                 });
 
             }))
-            //enregistrement de deux lignes de userHasChat avec les ID des users concernés
-            // const chatUserData_1: ChatUserData = {
-            //     chat: chat.id,
-            //     user:createChatDto.users[0],
-            // };
-            // const chatUserData_2: ChatUserData = {
-            //     chat: chat.id,
-            //     user: createChatDto.users[1],
-            // };
-
-            // const userHasChat_1: UserHasChat[] =
-            //     await this.chatService.createUserHasChat(chatUserData_1);
-            // const userHasChat_2: UserHasChat[] =
-            //     await this.chatService.createUserHasChat(chatUserData_2);
-            // const userHasChat: UserHasChat[] =[...userHasChat_1,...userHasChat_2]
 
             res.status(201).json({
                 message: "Chat créé avec succès",
@@ -95,3 +81,5 @@ export class ChatController {
         }
     }
 }
+
+

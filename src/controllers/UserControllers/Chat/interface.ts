@@ -8,8 +8,8 @@ export interface ChatCreationBody {
 
 export interface MessageCreationBody {
     message: string;
-    chatId: number;
-    userId: number;
+    chat: number;
+    user: number;
 }
 
 //on crée un body "artificlemment" donc les 'id' ont été retiré par rapport à MessageCreationBody par ex

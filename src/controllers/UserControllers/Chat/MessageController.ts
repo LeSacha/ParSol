@@ -3,40 +3,38 @@ import { ChatService } from "../../../services/Users/Chat/ChatService";
 import { MessageService } from "../../../services/Users/Chat/MessageService";
 import { Message } from "../../../entities/users/chat/Message";
 import { MessageCreationBody } from "./interface";
+import { validateOrReject } from "class-validator";
+import { CreateMessageDto } from "./dto/createMessageDto";
 
 export class MessageController {
     private messageService = new MessageService();
 
     async create(req: Request, res: Response, next: Function) {
-        //utilisateur connecté ?
-        //******** */
-        //est ce que le chat existe ?
-        //******** */
-        //autorisation à publier dans le chat ?
-        //******** */
         try {
+            //utilisateur connecté ?
+            //******** */
+            //est ce que le chat existe ?
+            //******** */
+            //autorisation à publier dans le chat ?
+            //******** */
+            //useless mais est ce bien de le mettre pour signaler au user qu'il faut ce type de données ?
             const requestBody: MessageCreationBody = req.body;
-            
-            //les données du body sont valides ?
-            if (requestBody === null || requestBody === undefined) {
-                throw new Error("Pas d'objet envoyé");
-            }
-            if (
-                requestBody.message === null ||
-                requestBody.message === undefined ||
-                requestBody.message === ""
-            ) {
-                throw new Error("Message vide");
-            }
-            if (requestBody.userId === null || requestBody.userId === undefined) {
-                throw new Error("Pas de user associé au message");
-            }
-            if (requestBody.chatId === null || requestBody.chatId === undefined) {
-                throw new Error("Pas de chat associé au message");
-            }
+            let createMessageDto = new CreateMessageDto();
+            createMessageDto.message = requestBody.message;
+            createMessageDto.chat = requestBody.chat;
+            createMessageDto.user = requestBody.user;
+            //const body = plainToClass(CreateChatDto, req.body);
+            //utilisateur connecté ?
+            //******** */
+
+            // les données du body sont valides ?
+            await validateOrReject(createMessageDto).catch((errors) => {
+                throw new Error(JSON.stringify(errors));
+                //console.log('Promise rejected (validation failed). Errors: ', errors);
+            });
 
             //enregistrement du message
-            const message: Message[] = await this.messageService.create(
+            const message: Message = await this.messageService.create(
                 requestBody
             );
 
@@ -51,9 +49,28 @@ export class MessageController {
         }
     }
 
-
-
     async delete(req: Request, res: Response, next: Function) {
+        
+        try {
+        //utilisateur connecté ?
+        //******** */
 
+        //recupération du message dans la bdd
+        //******** */
+        const message: Message = await this.messageService.getById(
+            +req.params.id
+        );
+        //autorisation à supprimer le message ?
+        //******** USER 3 CHECK*/ 
+        if(message.userId!=3){
+        res.status(403).json({ erreur: "Vous n'avez pas l'autorisation de supprimer ce message" });
+        }
+        //suppression et confirmation suppression
+        await this.messageService.delete(+req.params.id)
+        res.status(204).json({ message:"Si le message existait il a été supprimé" });  
+            
+        } catch (err) {
+        res.status(500).json({ erreur: err.message });  
+        }
     }
 }

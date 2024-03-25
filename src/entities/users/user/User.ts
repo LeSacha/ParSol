@@ -27,7 +27,7 @@ export class User {
     @OneToOne(() => Association)
     info_asso: Association;   
 
-    @OneToOne(() => Parent)
+    @OneToOne(() => Parent, {onDelete: 'CASCADE',})
     info_parent: Parent; 
 
     @OneToMany(() => Message, (message) => message.chat)

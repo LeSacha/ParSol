@@ -17,6 +17,9 @@ export class Message {
     @ManyToOne(() => User, (user) => user.messages)
     user: User
 
+    @Column()
+    userId:number;
+
     @CreateDateColumn()
     created_at:Date;
 
