@@ -65,10 +65,9 @@ export class GradeService {
         }
     }
 
-    async delete(id: number): Promise<boolean> {
+    async delete(id: number): Promise<void> {
         try {
             await this.gradeRepository.delete(id);
-            return true
         } catch (error) {
             throw new Error(error.message)
         }

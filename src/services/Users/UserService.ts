@@ -1,9 +1,12 @@
 import { AppDataSource } from "../../data-source";
 import { User } from "../../entities/users/user/User";
+import { Association } from "../../entities/users/user/asso/Association";
+import { AssociationService } from "./Asso/AssoService";
 
 
 export class UserService {
     private userRepository = AppDataSource.getRepository(User);
+    private associationRepository = AppDataSource.getRepository(Association);
 
     async create(body:any): Promise<User[]> {
         try {
@@ -39,11 +42,10 @@ export class UserService {
         }
     }
 
-    async delete(id: number): Promise<boolean> {
+    async delete(id: number): Promise<void> {
         try {
+            await this.associationRepository.delete({ user: { id } });
             await this.userRepository.delete( id );
-            return true;
-            
         } catch (error) {
             throw new Error(error.message)
         }

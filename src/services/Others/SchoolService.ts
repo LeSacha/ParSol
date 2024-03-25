@@ -47,10 +47,9 @@ export class SchoolService {
         }
     }
 
-    async delete(id: number): Promise<Boolean> {
+    async delete(id: number): Promise<void> {
         try {
             await this.schoolRepository.delete( id );
-            return true;
         } catch (error) {
             throw new Error(error.message)
         }

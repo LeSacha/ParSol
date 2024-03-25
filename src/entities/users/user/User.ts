@@ -22,8 +22,9 @@ export class User {
     @Column({type: "enum", enum: Role})
     role: Role; 
 
-    @OneToOne(() => Association)
-    info_asso: Association;   
+    @OneToOne(() => Association, (asso) => asso.user)
+    info_asso: Association; 
+    
 
     @OneToOne(() => Parent)
     info_parent: Parent; 

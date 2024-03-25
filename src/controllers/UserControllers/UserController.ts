@@ -25,9 +25,12 @@ export class UserController {
 
     async delete(req: Request, res: Response, next: Function): Promise<{ message: string }> {
         try {
+            const user = await this.userService.getById(+req.params.id);
+            if (!user || user === undefined) {
+                throw new Error("Pas de compte à cet id");
+            }
             await this.userService.delete(+req.params.id);
             return { message: "Votre compte a bien été supprimé " };
-            
         } catch (error) {
             throw new Error(error.message)
         }

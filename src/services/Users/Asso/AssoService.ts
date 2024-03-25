@@ -56,26 +56,9 @@ export class AssociationService {
         }
     }
 
-    /*async update2(id: number, body: any): Promise <Association> {
-        try {
-            const user = await this.userService.update(id, body) as unknown as User;
-            const asso = await this.associationRepository.update(id, body) as unknown as Association;
-            asso.user = user
-            return this.associationRepository.findOne({
-                where: { id },
-                relations: { user: true },
-                select: {
-                    user: { id: true, email: true, role: true },
-                }
-            });
-        } catch (error) {
-            throw new Error(error.message)
-        }
-    }*/
-    async delete(id: number): Promise<boolean> {
+    async delete(id: number): Promise<void> {
         try {
             const asso = await this.associationRepository.delete( id );
-            return true;
         } catch (error) {
             throw new Error(error.message)
         }
