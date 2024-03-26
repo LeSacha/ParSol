@@ -58,7 +58,7 @@ export class AssociationService {
 
     async delete(id: number): Promise<void> {
         try {
-            const asso = await this.associationRepository.delete( id );
+            await this.associationRepository.delete( id );
         } catch (error) {
             throw new Error(error.message)
         }
