@@ -21,7 +21,8 @@ export default function Nav() {
         <Navbar.Toggle className="bg-fauxBlanc" onClick={toggleMenu}>
         </Navbar.Toggle>
         <HiOutlineBell className="cursor-pointer text-3xl text-white" />
-        <HiEnvelope className="cursor-pointer text-3xl text-white" />
+        <HiEnvelope className="cursor-pointer text-3xl text-white" 
+         onClick={() => { navigate("/mailbox"); closeMenu(); }}/>
         <Dropdown
           arrowIcon={false}
           inline

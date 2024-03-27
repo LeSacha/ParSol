@@ -28,6 +28,7 @@ import FirstPage from './Pages/Authentication/FirstPage'
 import ParentCreation from './Pages/Authentication/ParentCreation'
 import MyOutings from './Pages/Outings/MyOutings';
 import MyOutingsModify from './Pages/Outings/MyOutingsModify';
+import Mailbox from './Pages/messaging/Mailbox';
 
 
 
@@ -64,6 +65,7 @@ function App() {
         <Route path='/authentication/AssoCreation' element={<AssoCreation />} />
         <Route path='/authentication/AssoConnection' element={<AssoConnection />} />
         <Route path='/authentication/ParentConnection' element={<ParentConnection />} />
+        <Route path='/mailbox' element={<Mailbox />} />
       </Routes>
       <FooterComponent />
       <ReactQueryDevtools initialIsOpen={false} />
