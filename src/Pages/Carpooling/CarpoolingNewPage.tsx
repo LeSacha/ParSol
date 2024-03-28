@@ -33,8 +33,7 @@ export default function CarpoolingNewPage() {
 
   const onSubmit = (data: CarpoolingInfoForm) => {
     console.log(data);
-    // POST
-    // à ajouter un useMutation
+
   };
 
   // --------------------------------------------------------------
