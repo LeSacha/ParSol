@@ -37,7 +37,8 @@ import Chat from './Pages/messaging/Chat';
 function App() {
 
   return (
-    <>
+    <div className='h-screen flex flex-col'>
+
       <NavBar />
       <Routes>
         <Route path='/' element={<HomePage />} />
@@ -71,7 +72,7 @@ function App() {
       </Routes>
       <FooterComponent />
       <ReactQueryDevtools initialIsOpen={false} />
-    </>
+    </div>
   );
 }
 
