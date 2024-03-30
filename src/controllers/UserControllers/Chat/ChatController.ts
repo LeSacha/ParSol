@@ -5,20 +5,17 @@ import { UserHasChat } from "../../../entities/users/chat/UserHasChat";
 import { ChatCreationBody, ChatUserData } from "./interface";
 import { CreateChatDto } from "./dto/createChatDto";
 import { validateOrReject } from "class-validator";
+import { plainToClass } from "class-transformer";
+
 
 export class ChatController {
     private chatService = new ChatService();
 
     async create(req: Request, res: Response, next: Function) {
         try {
-            //useless mais est ce bien de le mettre pour signaler au user qu'il faut ce type de données ?
-            const requestBody: ChatCreationBody = req.body;
-            let createChatDto = new CreateChatDto();
-            createChatDto.name=requestBody.name;
-            createChatDto.users=requestBody.users;
-            //const body = plainToClass(CreateChatDto, req.body);
+            const createChatDto = plainToClass(CreateChatDto, req.body);
             //utilisateur connecté ?
-            //******** */
+            //******* */
 
            // les données du body sont valides ?
            await validateOrReject(createChatDto)
@@ -33,7 +30,7 @@ export class ChatController {
 
             //enregistrement du chat dans la bdd
             const chat = await this.chatService.create(
-                {name:createChatDto.name}
+                createChatDto
             );
             
             const userHasChat = Promise.all(createChatDto.users.map((user)=>{

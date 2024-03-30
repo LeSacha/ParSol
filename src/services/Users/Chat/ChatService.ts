@@ -1,15 +1,19 @@
+import { DeepPartial } from "typeorm";
+import { CreateChatDto } from "../../../controllers/UserControllers/Chat/dto/createChatDto";
 import { AppDataSource } from "../../../data-source";
 import { Chat } from "../../../entities/users/chat/Chat";
 import { Message } from "../../../entities/users/chat/Message";
 import { UserHasChat } from "../../../entities/users/chat/UserHasChat";
 
 
+
+
 export class ChatService {
     private chatRepository = AppDataSource.getRepository(Chat);
     private userHasChatRepository = AppDataSource.getRepository(UserHasChat);
 
-    async create(body: Record<string,any>){
-        const chat = this.chatRepository.create(body);
+    async create({name}: CreateChatDto){
+        const chat = this.chatRepository.create({name});
         await this.chatRepository.save(chat);        
         return chat;
     }
