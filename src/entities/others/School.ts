@@ -23,10 +23,7 @@ export class School {
 
     @OneToOne(() => Association , { cascade: true,})
     @JoinColumn()
-    asso: Association;
-
-    // @OneToMany(() => Grade, (grade) => grade.school)
-    // grade: Grade
+    asso: Association;  
 
     @OneToMany(() => Grade, (grade) => grade.school, {
         cascade: true,

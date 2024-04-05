@@ -1,16 +1,20 @@
 import { School } from "../../entities/others/School";
 import { SchoolService } from "../../services/Others/SchoolService";
 import { Request, Response } from "express"
+import { AssociationService } from "../../services/Users/Asso/AssoService";
 
 export class SchoolController {
     private schoolService = new SchoolService();
+    private assoService = new AssociationService()
 
     async create(req: Request, res: Response, next: Function): Promise<{ data: {school: School}, date: Date, message: string }> {
         try {
-            const school: School = await this.schoolService.create(req.body)
+            await this.assoService.getById(req.body.assoId);
+            // console.log(asso);
+            const school = await this.schoolService.create(req.body)
             return { data: {school}, date: new Date(), message: "Etablissement créé" };
         } catch (error) {
-            throw new Error("Erreur lors de la creation");
+            throw new Error(error.message);
         }
     }
 

@@ -19,6 +19,18 @@ export const Routes = [
         action: "getById",
     },
     {
+        method: "get",
+        route: "/user/:email",
+        controller: UserController,
+        action: "getByEmail",
+    },
+    {
+        method: "get",
+        route: "/user",
+        controller: UserController,
+        action: "getAllUsers",
+    },
+    {
         method: "patch",
         route: "/user/:id",
         controller: UserController,
@@ -30,7 +42,6 @@ export const Routes = [
         controller: UserController,
         action: "delete"
     },
-
     // association
     {
         method: "post",

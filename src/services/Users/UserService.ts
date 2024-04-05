@@ -32,6 +32,21 @@ export class UserService {
         }
     }
 
+    async getByEmail(email: string): Promise <User> {
+        try {
+            return  this.userRepository.findOne({where: { email }})
+        } catch (error) {
+            throw new Error(error)
+        }
+    }
+    async getAll(): Promise<User[]> {
+        try {
+            return this.userRepository.find()
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
     async update(id: number, body: {email: string, password: string}): Promise<User>{
         try {
             await this.userRepository.update(id, body);

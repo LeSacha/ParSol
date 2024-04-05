@@ -7,7 +7,8 @@ export class AssociationService {
     private associationRepository = AppDataSource.getRepository(Association)
     private userService = new UserService();
     
-    async create(body: any): Promise <Association> {
+    // fonction create qui crée le user et l'asso en même temps (userId ok)
+    /*async create(body: any): Promise <Association> {
         try {
             const user = await this.userService.create(body) as unknown as User;
             const asso = this.associationRepository.create(body) as unknown as Association;
@@ -16,6 +17,17 @@ export class AssociationService {
             return asso;
         } catch (error) {
             throw new Error(error.message)
+        }
+    }*/
+
+    // fonction create qui crée l'asso (userId = null)      
+    async create(body:{name: string, picture: string}): Promise<Association> {
+        try {
+            const asso = this.associationRepository.create(body);          
+            await this.associationRepository.save(asso);
+            return asso;
+        } catch (error) {
+            throw new Error ('erreur creation user');
         }
     }
 

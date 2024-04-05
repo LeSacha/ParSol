@@ -10,8 +10,9 @@ export class SchoolService {
     async create(body: any): Promise<School> {
         try {
             const asso = await this.assoService.getById(body.assoId);
+            // console.log(asso);
             const school = this.schoolRepository.create(body) as unknown as School;
-            console.log(school);
+            // console.log(school);
             this.schoolRepository.merge(school, {asso: asso});
             await this.schoolRepository.save(school);
             return school
