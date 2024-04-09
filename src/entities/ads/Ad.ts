@@ -9,7 +9,7 @@ export enum adType {
     miscellaneous="miscellaneous"
 }
 
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Carpooling } from "./Carpooling";
 import { Outing } from "./Outing";
 import { Tutoring } from "./Tutoring";

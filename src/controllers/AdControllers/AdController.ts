@@ -32,4 +32,13 @@ export class AdController {
         res.send(err.message);
       }
     }
+
+  async deleteAdComment (req: Request, res: Response, next: Function): Promise<{message:string}>{
+    try {
+      await this.AdRepository.deleteById(+req.params.id);
+      return {message: "l'annonce a bien été supprimé avec le commentaire"}
+    } catch (error) {
+      res.send(error.message);
+    }
+  }
 }

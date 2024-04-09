@@ -16,12 +16,12 @@ services:
     volumes:
       - ./my-db-mysql:/var/lib/mysql
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    links:
-      - db
-    environment:
-      PMA_HOST: db
-      PMA_PORT: 3306
+    image: phpmyadmin:latest
+    # links:
+    #   - db
+    # environment:
+    #   PMA_HOST: db
+    #   PMA_PORT: 3306
     restart: always
     ports:
       - 8081:80

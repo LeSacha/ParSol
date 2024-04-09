@@ -1,28 +1,27 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { User } from "../User";
 
 @Entity()
-export class User {
+export class Parent {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({type:"varchar",length:75,default:"toto"})
-    nickname: string;
-
-    @Column({type:"varchar",length:75})
+    @Column({type: "varchar", length: 90})
     firstname: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({type: "varchar", length: 90})
     lastname: string;
 
-    @Column({type:"varchar",length:75, unique:true})
-    email: string;
+    @Column({type: "varchar", length: 90})
+    picture: string;
 
-    @Column({type:"varchar",length:75})
-    password: string;
+    @OneToOne(() => User)
+    @JoinColumn()
+    user: User;
 
     @CreateDateColumn()
     created_at:Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({ nullable: true })
     updated_at:Date
 }
