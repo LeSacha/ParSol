@@ -5,9 +5,9 @@ import { Request, Response } from "express"
 export class UserController {
     private userService = new UserService();
 
-    async create(req: Request, res: Response, next: Function): Promise<{ user: User[], message: string }> {
+    async create(req: Request, res: Response, next: Function): Promise<{ user: User, message: string }> {
         try {
-            const user: User[] = await this.userService.create(req.body)
+            const user: User = await this.userService.create(req.body)
             return { user, message: "Utilisateur créé" };
         } catch (error) {
             throw new Error("Erreur lors de la creation");

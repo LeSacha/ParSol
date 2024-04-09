@@ -4,10 +4,14 @@ import dotenv from "dotenv"
 import { Routes } from "./routes";
 import {AppDataSource} from "./data-source"
 import * as bodyParser from "body-parser";
+import { jwtCheck } from "./middleware/jwtCheck";
+import { jwtCheckRefresh } from "./middleware/jwtCheckRefresh";
 
 const app = express()
 dotenv.config()
 app.use(bodyParser.json())
+// app.use("/auth/signin",jwtCheck);
+// app.use("/auth/refreshToken",jwtCheckRefresh)
 
 AppDataSource.initialize()
     .then(() => {        

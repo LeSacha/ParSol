@@ -1,4 +1,5 @@
 import { AdController } from "./controllers/AdControllers/AdController";
+import { AuthController } from "./controllers/AuthController.ts/AuthController";
 import { AssociationController } from "./controllers/UserControllers/Asso/AssoController";
 import { CommentController } from "./controllers/UserControllers/CommentController";
 import { UserController } from "./controllers/UserControllers/UserController";
@@ -92,5 +93,21 @@ export const Routes = [
     route: "/asso/:id",
     controller: AssociationController,
     action: "delete",
+  },
+
+  //Auth
+
+  {
+    method: "post",
+    route: "/auth/signin",
+    controller: AuthController,
+    action: "login",
+  },
+
+  {
+    method: "post",
+    route: "/auth/signup",
+    controller: AuthController,
+    action: "register",
   },
 ];
