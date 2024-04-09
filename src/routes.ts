@@ -9,13 +9,13 @@ export const Routes = [
 
   {
     method: "post",
-    route: "/comment/:adId",
+    route: "/api/comment/:adId",
     controller: CommentController,
     action: "create",
   },
   {
     method: "get",
-    route: "/comment/:adId",
+    route: "/api/comment/:adId",
     controller: CommentController,
     action: "findById",
   },
@@ -24,21 +24,21 @@ export const Routes = [
 
   {
     method: "post",
-    route: "/ad",
+    route: "/api/ad",
     controller: AdController,
     action: "create",
   },
 
   {
     method: "get",
-    route: "/ad/:adId",
+    route: "/api/ad/:adId",
     controller: AdController,
     action: "findById",
   },
 
   {
     method: "delete",
-    route: "/ad/:id",
+    route: "/api/ad/:id",
     controller: AdController,
     action: "deleteAdComment",
   },
@@ -110,4 +110,13 @@ export const Routes = [
     controller: AuthController,
     action: "register",
   },
+
+  {
+    method: "get",
+    route: "/auth/refreshToken",
+    controller: AuthController,
+    action: "refreshToken",
+  },
+
+
 ];

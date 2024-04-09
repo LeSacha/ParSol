@@ -2,6 +2,10 @@ import { User } from "../../entities/users/user/User";
 import { UserService } from "../../services/Users/UserService";
 import { Request, Response } from "express"
 
+export interface interfaceForRefresh extends Request {
+    user : {id: number, email: string, role: string}
+}
+
 export class UserController {
     private userService = new UserService();
 

@@ -1,11 +1,46 @@
 import { Request, Response } from "express";
 import { UserService } from "../../services/Users/UserService";
 import { AuthService } from "../../services/AuthServices/AuthService";
+import { interfaceForRefresh } from "../UserControllers/UserController";
 const bcrypt = require("bcrypt");
+
+
 
 export class AuthController {
   private userService = new UserService();
   private authService = new AuthService();
+
+  //reset token with refreshtoken
+
+  async refreshToken(req: interfaceForRefresh, res: Response, next: Function) {
+
+    try {
+      const user = await this.userService.getById(req.user.id)
+
+      const token = this.authService.createToken(
+        {
+          id: user.id,
+          email: user.email,
+          role: user.role
+        },
+        process.env.SECRET_KEY,
+        process.env.DURATION_TOKEN
+      );
+
+      const refreshToken = this.authService.createToken(
+        {
+          id: user.id,
+          email: user.email,
+          role: user.role
+        },
+        process.env.REFRESH_SECRET_KEY,
+        process.env.DURATION_REFRESH_TOKEN
+      );
+      return {user, token, refreshToken}
+    } catch (error) {
+      
+    }
+  }
 
   //register // signup
   async register(req: Request, res: Response, next: Function) {

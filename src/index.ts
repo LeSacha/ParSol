@@ -10,8 +10,8 @@ import { jwtCheckRefresh } from "./middleware/jwtCheckRefresh";
 const app = express()
 dotenv.config()
 app.use(bodyParser.json())
-// app.use("/auth/signin",jwtCheck);
-// app.use("/auth/refreshToken",jwtCheckRefresh)
+app.use("/api/",jwtCheck);
+app.use("/auth/refreshToken",jwtCheckRefresh)
 
 AppDataSource.initialize()
     .then(() => {        
