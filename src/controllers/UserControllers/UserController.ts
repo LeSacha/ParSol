@@ -2,12 +2,16 @@ import { User } from "../../entities/users/user/User";
 import { UserService } from "../../services/Users/UserService";
 import { Request, Response } from "express"
 
+export interface interfaceForRefresh extends Request {
+    user : {id: number, email: string, role: string}
+}
+
 export class UserController {
     private userService = new UserService();
 
-    async create(req: Request, res: Response, next: Function): Promise<{ user: User[], message: string }> {
+    async create(req: Request, res: Response, next: Function): Promise<{ user: User, message: string }> {
         try {
-            const user: User[] = await this.userService.create(req.body)
+            const user: User = await this.userService.create(req.body)
             return { user, message: "Utilisateur créé" };
         } catch (error) {
             throw new Error("Erreur lors de la creation");

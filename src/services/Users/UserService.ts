@@ -5,7 +5,7 @@ import { User } from "../../entities/users/user/User";
 export class UserService {
     private userRepository = AppDataSource.getRepository(User);
 
-    async create(body:any): Promise<User[]> {
+    async create(body:Record<string, any>): Promise<User> {
         try {
             const user = this.userRepository.create(body);
             await this.userRepository.save(user);
@@ -22,6 +22,21 @@ export class UserService {
                 select: {
                     email: true,
                     role: true
+                }
+            })
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async getByEmail(email: string): Promise <User> {
+        try {
+            return await this.userRepository.findOne({
+                where: { email },
+                select: {
+                    email: true,
+                    role: true,
+                    password: true
                 }
             })
         } catch (error) {

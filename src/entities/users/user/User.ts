@@ -4,6 +4,7 @@ import { Association } from "./asso/Association";
 import { Parent } from "./parent/Parent";
 import { Message } from "../chat/Message";
 import { UserHasChat } from "../chat/UserHasChat";
+import { Comment } from "../../others/Comment";
 
 export enum Role {
     PARENT = "parent",
@@ -33,8 +34,8 @@ export class User {
     @OneToMany(() => Message, (message) => message.chat)
     messages: Message[]  
 
-    @OneToMany(() => UserHasChat, (userhaschat) => userhaschat.user)
-    chats: UserHasChat[]  
+    @OneToMany(()=> Comment, (comment)=> comment.user)
+    comments: Comment[];
 
     @CreateDateColumn()
     created_at: Date;
