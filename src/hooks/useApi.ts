@@ -13,6 +13,8 @@ export function useApi() {
     api.interceptors.request.use((config) => {
         //Ajouter le Token dans le header
         const token = localStorage.getItem("accessToken");
+        console.log("🚀 ~ api.interceptors.request.use ~ token:", token)
+        //const token = "coucou"
         token ? config.headers['Authorization'] = "Bearer " + token : ''
         return config;
     })
