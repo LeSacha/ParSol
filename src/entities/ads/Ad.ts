@@ -1,4 +1,4 @@
-enum adType {
+export enum adType {
     ad = "ad",
     carpooling = "carpooling",
     outing = "outing",
@@ -45,24 +45,22 @@ export class Ad {
     @Column({ type: "varchar", length: 75 })
     picture: string;
 
-    @ManyToOne(() => User)
-    @JoinColumn()
-    userId: User
+    //@ManyToOne(() => User)
+    // @JoinColumn()
+    //userId: User
 
     /*@OneToMany(() => Comment, (comment => comment.ad) ) 
     @JoinColumn()
     comments: Comment[];*/
 
-    @OneToOne(() => Carpooling)
-    @JoinColumn()
+    @OneToOne(() => Carpooling, (carpooling) => (carpooling.info_ad))
     info_carpooling: Carpooling;
 
-    @OneToOne(() => Outing)
-    @JoinColumn()
+    @OneToOne(() => Outing, (outing) => (outing.info_ad))
     info_outing: Outing
 
-    @OneToOne(() => Tutoring)
-    @JoinColumn()
+    @OneToOne(() => Tutoring, (tutoring) => (tutoring.info_ad))
+    //@JoinColumn()
     info_tutoring: Tutoring
 
     @CreateDateColumn()

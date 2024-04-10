@@ -6,6 +6,7 @@ import { TutoringController } from "./controllers/AdControllers/TutoringControll
 
 export const Routes = [
 
+    //////////////////////////////AD///////////////////////////////
     {
         method: "post",
         route: "/ad",
@@ -24,12 +25,11 @@ export const Routes = [
         controller: AdController,
         action: "findAdById"
     },
-
     {
         method: "delete",
         route: "/ad/:id",
         controller: AdController,
-        action: "adDelete"
+        action: "adDelete",
     },
     {
         method: "put",
@@ -42,105 +42,105 @@ export const Routes = [
 
     {
         method: "post",
-        route: "/ad",
+        route: "/carpooling",
         controller: CarpoolingController,
         action: "createCarpooling"
     },
     {
         method: "get",
-        route: "/ad",
+        route: "/carpooling",
         controller: CarpoolingController,
         action: "getAllCarpoolings"
+    },
+    {
+        method: "delete",
+        route: "/ad/carpooling/:id",
+        controller: AdController,
+        action: "carpoolingAdDelete",
     },
 
     {
         method: "get",
-        route: "/ad/:id",
+        route: "/carpooling/:id",
         controller: CarpoolingController,
         action: "findCarpoolingById"
     },
 
     {
-        method: "delete",
-        route: "/ad/:id",
-        controller: CarpoolingController,
-        action: "CarpoolingDelete"
-    },
-    {
         method: "put",
-        route: "/ad/:id",
+        route: "/carpooling/:id",
         controller: CarpoolingController,
-        action: "CarpoolingUpdate"
+        action: "carpoolingUpdate"
     },
 
     //////////////////////////////////////////////////////////////////OUTING//////////////////////////////////////////////
 
     {
         method: "post",
-        route: "/ad",
+        route: "/outing",
         controller: OutingController,
         action: "createOuting"
     },
 
     {
         method: "get",
-        route: "/ad",
+        route: "/outing",
         controller: OutingController,
         action: "getAllOutings"
     },
 
     {
         method: "get",
-        route: "/ad/:id",
+        route: "/outing/:id",
         controller: OutingController,
         action: "findOutingById"
     },
 
     {
         method: "delete",
-        route: "/ad/:id",
-        controller: OutingController,
-        action: "OutingDelete"
+        route: "/ad/outing/:id",
+        controller: AdController,
+        action: "outingAdDelete",
     },
     {
         method: "put",
-        route: "/ad/:id",
+        route: "/outing/:id",
         controller: OutingController,
         action: "OutingUpdate"
     },
 
-    //////////////////////////////////////////TUTOTING/////////////////////////////////////////////
+    //////////////////////////////////////////TUTORING/////////////////////////////////////////////
 
     {
         method: "post",
-        route: "/ad",
+        route: "/tutoring",
         controller: TutoringController,
         action: "createTutoring"
     },
 
     {
         method: "get",
-        route: "/ad",
+        route: "/tutoring",
         controller: TutoringController,
         action: "getAllTutorings"
     },
 
     {
         method: "get",
-        route: "/ad/:id",
+        route: "/tutoring/:id",
         controller: TutoringController,
         action: "findTutoringById"
     },
 
     {
         method: "delete",
-        route: "/ad/:id",
-        controller: TutoringController,
-        action: "TutoringDelete"
+        route: "/ad/tutoring/:id",
+        controller: AdController,
+        action: "tutoringAdDelete"
     },
     {
         method: "put",
-        route: "/ad/:id",
+        route: "/tutoring/:id",
         controller: TutoringController,
         action: "TutoringUpdate"
     },

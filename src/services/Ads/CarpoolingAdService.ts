@@ -1,14 +1,19 @@
 import { AppDataSource } from "../../data-source";
+import { Ad } from "../../entities/ads/Ad";
 import { Carpooling } from "../../entities/ads/Carpooling";
+import { AdService } from "./AdService";
 
 
 export class CapoolingAdService {
 
     private carpoolingRepository = AppDataSource.getRepository(Carpooling)
+    private adService = new AdService();
 
-    async create(body: any): Promise<Carpooling[]> {
+    async create(body: any): Promise<Carpooling> {
 
-        const carpooling = this.carpoolingRepository.create(body)
+        const ad = await this.adService.create(body) as unknown as Ad
+        const carpooling = await this.carpoolingRepository.create(body) as unknown as Carpooling
+        carpooling.info_ad = ad
         await this.carpoolingRepository.save(carpooling)
         return carpooling;
     }
@@ -38,20 +43,33 @@ export class CapoolingAdService {
     }
 
     async delete(id: number): Promise<void> {
-
-        await this.carpoolingRepository.delete(id)
+        try {
+            await this.carpoolingRepository.delete(id)
+        } catch (err) {
+            const message = err.message ? err.message : err;
+            throw new Error(message)
+        }
 
     }
 
-    async update(id: number, body: any): Promise<void> {
+    async update(id: number, body: Partial<Carpooling>): Promise<Carpooling> {
 
         try {
-            await this.carpoolingRepository.findOneOrFail({
+            await this.carpoolingRepository.update(id, body);
+            return this.carpoolingRepository.findOne({
+
                 where: {
                     id,
                 },
+                select: {
+                    id: true,
+                },
+                relations: {
+                    info_ad: true,
+                }
+
             })
-            await this.carpoolingRepository.update(id, body)
+
         } catch (err) {
             const message = err.message ? err.message : err;
             throw new Error(message)

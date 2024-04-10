@@ -1,14 +1,25 @@
 import { Carpooling } from "../../entities/ads/Carpooling";
 import { Request, Response } from "express";
 import { CapoolingAdService } from "../../services/Ads/CarpoolingAdService";
+import { plainToClass } from "class-transformer";
+import { validateOrReject } from "class-validator";
+import { CreateCarpoolingDto } from "../DTO/createAdDto";
 
 export class CarpoolingController {
 
+
     private carpoolingadService = new CapoolingAdService();
 
-    async createCarpooling(req: Request, res: Response, next: Function): Promise<{ ad: Carpooling[], message: string }> {
+    async createCarpooling(req: Request, res: Response, next: Function): Promise<{ ad: Carpooling, message: string }> {
 
-        const ad: Carpooling[] = await this.carpoolingadService.create(req.body);
+        const createCarpoolingDTO = plainToClass(CreateCarpoolingDto, req.body);
+
+        await validateOrReject(createCarpoolingDTO).catch((errors) => {
+            console.log("Promise rejected (validation failed). Errors: ", errors);
+            throw new Error(JSON.stringify(errors));
+        });
+
+        const ad: Carpooling = await this.carpoolingadService.create(createCarpoolingDTO);
 
         return { ad, message: "nouveau annonce ajoutée" };
     }
@@ -50,7 +61,7 @@ export class CarpoolingController {
         try {
             const id = +req.params.id; // ID => nombre
             await this.carpoolingadService.update(id, req.body);
-            const ad = await this.carpoolingadService.findCarpoolingById(id); // Récupérer le chien mis à jour
+            const ad = await this.carpoolingadService.findCarpoolingById(id);
             return { data: { ad }, message: "l'annonce a été modifiée" };
         } catch (err) {
             res.send(err.message);

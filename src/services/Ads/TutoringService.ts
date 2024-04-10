@@ -1,13 +1,18 @@
 import { AppDataSource } from "../../data-source";
+import { Ad } from "../../entities/ads/Ad";
 import { Tutoring } from "../../entities/ads/Tutoring";
+import { AdService } from "./AdService";
 
 export class TutoringAdService {
 
     private tutoringRepository = AppDataSource.getRepository(Tutoring)
+    private adService = new AdService();
 
-    async create(body: any): Promise<Tutoring[]> {
+    async create(body: any): Promise<Tutoring> {
 
-        const tutoring = this.tutoringRepository.create(body)
+        const ad = await this.adService.create(body) as unknown as Ad
+        const tutoring = await this.tutoringRepository.create(body) as unknown as Tutoring
+        tutoring.info_ad = ad
         await this.tutoringRepository.save(tutoring)
         return tutoring;
     }
@@ -39,19 +44,28 @@ export class TutoringAdService {
 
     async delete(id: number): Promise<void> {
 
-        await this.tutoringRepository.delete(id)
+        const tutoring = await this.tutoringRepository.delete(id)
 
     }
 
-    async update(id: number, body: any): Promise<void> {
+    async update(id: number, body: Partial<Tutoring>): Promise<Tutoring> {
 
         try {
-            await this.tutoringRepository.findOneOrFail({
+            await this.tutoringRepository.update(id, body);
+            return this.tutoringRepository.findOne({
+
                 where: {
                     id,
                 },
+                select: {
+                    id: true,
+                },
+                relations: {
+                    info_ad: true,
+                }
+
             })
-            await this.tutoringRepository.update(id, body)
+
         } catch (err) {
             const message = err.message ? err.message : err;
             throw new Error(message)
