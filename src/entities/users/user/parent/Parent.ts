@@ -1,28 +1,37 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { User } from "../User";
+
+import { Parenthaschild } from "../Parenthaschild";
+
 
 @Entity()
-export class User {
+export class Parent {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({type:"varchar",length:75,default:"toto"})
-    nickname: string;
-
-    @Column({type:"varchar",length:75})
+    @Column({type: "varchar", length: 90})
     firstname: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({type: "varchar", length: 90})
     lastname: string;
-
-    @Column({type:"varchar",length:75, unique:true})
-    email: string;
-
-    @Column({type:"varchar",length:75})
-    password: string;
 
     @CreateDateColumn()
     created_at:Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({nullable : true})
     updated_at:Date
+
+  /*@ManyToMany(()=>Child, (child) => child.parent)
+   @JoinTable()
+   child: Child[]*/
+
+   @OneToMany(()=>Parenthaschild, (parenthaschild) => parenthaschild.parent )
+   parenthaschild:Parenthaschild
+
+    @OneToOne(() => User,(user) => user.info_parent)
+    @JoinColumn()
+    user : User;
+
+    @Column()
+    userId : number
 }

@@ -11,7 +11,12 @@ export const AppDataSource = new DataSource({
     database: "parsol_db",
     synchronize:true,
     logging:false,
-    entities:["./src/entities/*{.ts,.js}","./src/entities/ads/*{.ts,.js}"],
+    entities: [
+        "./src/entities/*{.ts,.js}",
+        "./src/entities/*/*{.ts,.js}",
+        "./src/entities/*/*/*{.ts,.js}",
+        "./src/entities/*/*/*/*{.ts,.js}",
+    ],
     migrations:[],
     subscribers:[],
 })
