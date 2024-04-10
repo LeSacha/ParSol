@@ -8,68 +8,68 @@ export const Routes = [
     //  user 
     {
         method: "post",
-        route: "/user",
+        route: "/api/user",
         controller: UserController,
         action: "create",
     },
     {
         method: "get",
-        route: "/user/:id",
+        route: "/api/user/:id",
         controller: UserController,
         action: "getById",
     },
     {
         method: "get",
-        route: "/user/:email",
+        route: "/api/user/:email",
         controller: UserController,
         action: "getByEmail",
     },
     {
         method: "get",
-        route: "/user",
+        route: "/api/user",
         controller: UserController,
         action: "getAllUsers",
     },
     {
         method: "patch",
-        route: "/user/:id",
+        route: "/api/user/:id",
         controller: UserController,
         action: "update",
     },
     {
         method: "delete",
-        route: "/user/:id",
+        route: "/api/user/:id",
         controller: UserController,
         action: "delete"
     },
     // association
     {
         method: "post",
-        route: "/asso",
+        route: "/api/asso",
         controller: AssociationController,
         action: "create",
     },
     {
         method: "get",
-        route: "/asso",
+        route: "/api/asso",
         controller: AssociationController,
         action: "getAll",
     },
     {
         method: "get",
-        route: "/asso/:id",
+        route: "/api/asso/:id",
         controller: AssociationController,
         action: "getById",
     },
     {
         method: "put",
-        route: "/asso/:id",
+        route: "/api/asso/:id",
         controller: AssociationController,
         action: "update",
     },
     {
         method: "delete",
-        route: "/asso/:id",
+        route: "/api/asso/:id",
         controller: AssociationController,
         action: "delete"
     },
@@ -77,31 +77,31 @@ export const Routes = [
     // school
     {
         method: "post",
-        route: "/school",
+        route: "/api/school",
         controller: SchoolController,
         action: "create"
     },
     {
         method: "get",
-        route: "/school",
+        route: "/api/school",
         controller: SchoolController,
         action: "getAll",
     },
     {
         method: "put",
-        route: "/school/:id",
+        route: "/api/school/:id",
         controller: SchoolController,
         action: "update",
     },
     {
         method: "delete",
-        route: "/school/:id",
+        route: "/api/school/:id",
         controller: SchoolController,
         action: "delete"
     },
     {
         method: "get",
-        route: "/school/:id",
+        route: "/api/school/:id",
         controller: SchoolController,
         action: "getById",
     },
@@ -109,31 +109,31 @@ export const Routes = [
     // grade
     {
         method: "post",
-        route: "/grade",
+        route: "/api/grade",
         controller: GradeController,
         action: "create"
     },
     {
         method: "get",
-        route: "/grade",
+        route: "/api/grade",
         controller: GradeController,
         action: "getAll",
     },
     {
         method: "put",
-        route: "/grade/:id",
+        route: "/api/grade/:id",
         controller: GradeController,
         action: "update",
     },
     {
         method: "delete",
-        route: "/grade/:id",
+        route: "/api/grade/:id",
         controller: GradeController,
         action: "delete"
     },
     {
         method: "get",
-        route: "/grade/:id",
+        route: "/api/grade/:id",
         controller: GradeController,
         action: "getById",
     }

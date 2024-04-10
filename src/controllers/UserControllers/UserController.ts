@@ -3,7 +3,7 @@ import { UserService } from "../../services/Users/UserService";
 import { Request, Response } from "express";
 import { validateOrReject } from "class-validator";
 import { plainToClass } from "class-transformer";
-import { CreateUserDto } from "./Asso/dto/createAssoDto";
+import { CreateUserDto } from "./dto/createUserDto";
 
 interface RequestwithUser extends Request{
     user: { id: number, email: string, role: Role }

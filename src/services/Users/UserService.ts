@@ -1,8 +1,6 @@
 import { AppDataSource } from "../../data-source";
 import { User } from "../../entities/users/user/User";
 import { Association } from "../../entities/users/user/asso/Association";
-import { AssociationService } from "./Asso/AssoService";
-
 
 export class UserService {
     private userRepository = AppDataSource.getRepository(User);
