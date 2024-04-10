@@ -14,7 +14,7 @@ interface RequestwithUser extends Request{
 export class AssociationController {
     private associationService = new AssociationService();
     private userService = new UserService();
-    async create(req: Request, res: Response, next: Function): Promise <{ data: {asso: Association}, date: Date, message: string}> {
+    async create(req: Request, res: Response, next: Function) {
         try {
             const createAssoDto = plainToClass(CreateAssoDto, req.body);
 
@@ -22,6 +22,13 @@ export class AssociationController {
                 console.log("Promise rejected (validation failed). Errors: ", errors);
                 throw new Error(JSON.stringify(errors));
               });
+
+            const assoExist =  await this.associationService.getById(createAssoDto.userId);
+            console.log(assoExist)
+            if(assoExist) {
+                res.status(400).json({message : "Asso déjà existante"})
+                return
+            }
             const asso = await this.associationService.create(createAssoDto)
             return ({ data: {asso}, date: new Date(), message : "Votre compte a bien ete créé" })
         } catch (error) {

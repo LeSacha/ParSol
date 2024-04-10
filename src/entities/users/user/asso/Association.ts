@@ -27,4 +27,7 @@ export class Association {
 
     @UpdateDateColumn({nullable: true})
     updated_at:Date
+
+    @Column()
+    userId: number
 }

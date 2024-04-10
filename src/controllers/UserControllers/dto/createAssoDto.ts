@@ -1,4 +1,4 @@
-import {IsString, MinLength, IsNotEmpty, MaxLength} from "class-validator"
+import {IsString, MinLength, IsNotEmpty, MaxLength, IsNumber, IsInt} from "class-validator"
 
 export class CreateAssoDto {
     @IsString()
@@ -9,4 +9,8 @@ export class CreateAssoDto {
 
     @IsString()
     picture: string  
+
+    @IsNumber()
+    @IsInt()
+    userId: number
 }
