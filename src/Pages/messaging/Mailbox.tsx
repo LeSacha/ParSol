@@ -125,6 +125,7 @@ export default function Mailbox() {
                                     </a>
                                 </Link>
                             </li>
+
                             <li className="py-3 sm:py-4">
                                 <Link to={"/mailbox/chat"} >
                                     <a className="flex items-center space-x-4">
@@ -163,7 +164,6 @@ export default function Mailbox() {
                                     </a>
                                 </Link>
                             </li>
-                            
                         </ul>
                     </div>
                 </Card>

@@ -70,7 +70,7 @@ function App() {
         <Route path='/mailbox' element={<Mailbox />} />
         <Route path='/mailbox/chat' element={ <Chat /> } />
       </Routes>
-      <FooterComponent />
+      <FooterComponent/>
       <ReactQueryDevtools initialIsOpen={false} />
     </div>
   );
