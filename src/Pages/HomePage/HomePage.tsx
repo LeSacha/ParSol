@@ -9,6 +9,7 @@ import {
 import { useEffect, useState } from "react";
 import { HiX } from "react-icons/hi";
 import { getTodos } from "../../services/api/todo";
+import NavBar from "../../components/NavBar/NavBar";
 export default function HomePage() {
     const [todoList, setTodoList] = useState<any>([]);
 
