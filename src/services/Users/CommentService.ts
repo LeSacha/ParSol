@@ -9,7 +9,7 @@ export class CommentService {
   private AdRepository = AppDataSource.getRepository(Ad);
   // private commentDto = AppDataSource.getRepository(CommentDTO);
 
-  async create(body: any, adId: number): Promise<Comment> {
+  async create(body: CreateCommentDTO, adId: number): Promise<Comment> {
     try {
       console.log(body);
       const comment = this.CommentRepository.create(body) as unknown as Comment;
@@ -27,8 +27,6 @@ export class CommentService {
       throw new Error(message);
     }
 
-    // await this.CommentRepository.save(comment);
-    // return comment;
   }
 
   async findById(adId: number): Promise<Comment> {
