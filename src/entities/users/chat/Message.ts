@@ -14,6 +14,9 @@ export class Message {
     @ManyToOne(() => Chat, (chat) => chat.messages)
     chat: Chat
 
+    @Column()
+    chatId:number;
+
     @ManyToOne(() => User, (user) => user.messages)
     user: User
 

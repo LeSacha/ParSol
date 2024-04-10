@@ -13,9 +13,10 @@ export class ChatController {
 
     async create(req: Request, res: Response, next: Function) {
         try {
+            
             const createChatDto = plainToClass(CreateChatDto, req.body);
             //utilisateur connecté ?
-            //******* */
+            //******* middleware */
 
            // les données du body sont valides ?
            await validateOrReject(createChatDto)

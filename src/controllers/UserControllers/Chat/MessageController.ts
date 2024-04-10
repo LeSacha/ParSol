@@ -5,6 +5,8 @@ import { Message } from "../../../entities/users/chat/Message";
 import { MessageCreationBody } from "./interface";
 import { validateOrReject } from "class-validator";
 import { CreateMessageDto } from "./dto/createMessageDto";
+import { plainToClass } from "class-transformer";
+import { CreateChatDto } from "./dto/createChatDto";
 
 export class MessageController {
     private messageService = new MessageService();
@@ -12,21 +14,18 @@ export class MessageController {
     async create(req: Request, res: Response, next: Function) {
         try {
             //utilisateur connecté ?
-            //******** */
+            //******** middleware */
+
             //est ce que le chat existe ?
             //******** */
+
             //autorisation à publier dans le chat ?
             //******** */
-            //useless mais est ce bien de le mettre pour signaler au user qu'il faut ce type de données ?
-            const requestBody: MessageCreationBody = req.body;
-            let createMessageDto = new CreateMessageDto();
-            createMessageDto.message = requestBody.message;
-            createMessageDto.chat = requestBody.chat;
-            createMessageDto.user = requestBody.user;
-            //const body = plainToClass(CreateChatDto, req.body);
+
+            const createMessageDto = plainToClass(CreateMessageDto,req.body);
             //utilisateur connecté ?
             //******** */
-
+            
             // les données du body sont valides ?
             await validateOrReject(createMessageDto).catch((errors) => {
                 throw new Error(JSON.stringify(errors));
@@ -35,7 +34,7 @@ export class MessageController {
 
             //enregistrement du message
             const message: Message = await this.messageService.create(
-                requestBody
+                createMessageDto
             );
 
             //envoie message de confirmation

@@ -1,4 +1,4 @@
-import { IsString, IsNumber, IsInt, IsNotEmpty } from "class-validator";
+import { IsString, IsNumber, IsInt, IsNotEmpty, IsNumberString } from "class-validator";
 
 export class CreateMessageDto {
     
@@ -6,11 +6,9 @@ export class CreateMessageDto {
         @IsNotEmpty()
         message: string;
       
-        @IsNumber()
         @IsInt()
-        chat: number;
+        chatId: number;
 
-        @IsNumber()
         @IsInt()
-        user: number;
+        userId: number;
     }

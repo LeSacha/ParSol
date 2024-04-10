@@ -34,6 +34,9 @@ export class User {
     @OneToMany(() => Message, (message) => message.chat)
     messages: Message[]  
 
+    @OneToMany(() => UserHasChat, (userhaschat) => userhaschat.user)
+    chats: UserHasChat[]  
+
     @OneToMany(()=> Comment, (comment)=> comment.user)
     comments: Comment[];
 
