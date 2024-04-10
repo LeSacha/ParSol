@@ -1,14 +1,12 @@
 import { CreateAssoDto } from "../../../controllers/UserControllers/dto/createAssoDto";
 import { AppDataSource } from "../../../data-source";
-import { User } from "../../../entities/users/user/User";
 import { Association } from "../../../entities/users/user/asso/Association";
 import { UserService } from "../UserService";
 
 export class AssociationService {
     private associationRepository = AppDataSource.getRepository(Association)
     private userService = new UserService();
-    
-    // fonction create qui crée l'asso (userId = null)      
+       
     async create(body:CreateAssoDto): Promise<Association> {
         try {
             const asso = this.associationRepository.create(body);          
