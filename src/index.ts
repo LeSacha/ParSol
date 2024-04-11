@@ -12,9 +12,8 @@ const app = express()
 app.use(cors())
 dotenv.config()
 app.use(bodyParser.json())
-// app.use("/api/",jwtCheck);
+app.use("/api/*",jwtCheck);
 app.use("/auth/refreshToken",jwtCheckRefresh)
-app.use("/api/*",jwtCheckRefresh)
 
 AppDataSource.initialize()
     .then(() => {        
