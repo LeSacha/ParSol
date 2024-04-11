@@ -12,8 +12,11 @@ export function useApi() {
     //Passe ici juste avant l'envoi de la requête
     api.interceptors.request.use((config) => {
         //Ajouter le Token dans le header
-        const token = localStorage.getItem("accessToken");
-        token ? config.headers['Authorization'] = "Bearer " + token : ''
+        // const token = localStorage.getItem("accessToken");
+        const token =  import.meta.env.VITE_TOKEN
+        console.log("🚀 ~ api.interceptors.request.use ~ token:", token)
+        //const token = "coucou"
+        token ? config.headers['Authorization'] = "Bearer "+ token : ''
         return config;
     })
     

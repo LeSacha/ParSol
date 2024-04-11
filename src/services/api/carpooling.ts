@@ -6,7 +6,8 @@ import {
     Filter,
 } from "../../Pages/Carpooling/types";
 import { useAdressApi } from "../../hooks/useAdressApi";
-//const api= useApi();
+import { useApi } from "../../hooks/useApi";
+const api= useApi();
 const adressApi = useAdressApi();
 
 function dateCarpoolingAds(ads: Ads): AdsWithDates {
@@ -141,3 +142,14 @@ export const postComment = async (
 //         console.log(error);
 //     }
 // }
+export const getComments = async (id:number) => {
+    try {
+        const {data} = await api.get(`/api/ad/${id}`);
+     
+        console.log("🚀 ~ getComments ~ data:", data);
+        return data
+        
+    } catch (error) {
+        console.error("Une erreur s'est produite : ", error);
+    }
+};
