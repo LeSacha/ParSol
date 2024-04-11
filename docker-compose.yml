@@ -1,7 +1,7 @@
-version: "3.3"
+version: "3"
 services:
   db:
-    image: mysql:5.7
+    image: mysql:8.3.0
     restart: always
     environment:
       MYSQL_DATABASE: "parsol_db"
@@ -14,7 +14,7 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ./my-db-mysql:/var/lib/mysql
+      - my-db-mysql2:/var/lib/mysql
   phpmyadmin:
     image: phpmyadmin:latest
     # links:
@@ -26,4 +26,4 @@ services:
     ports:
       - 8081:80
 volumes:
-  my-db-mysql:
+  my-db-mysql2:

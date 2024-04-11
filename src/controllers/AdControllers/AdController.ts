@@ -1,44 +1,113 @@
 import { Ad } from "../../entities/ads/Ad";
-import { AdService } from "../../services/Ads/AdService";
 import { Request, Response } from "express";
+import { AdService } from "../../services/Ads/AdService";
+import { plainToClass } from "class-transformer";
+import { CreateAdDto } from "../DTO/createAdDto";
+import { validateOrReject } from "class-validator";
 
 export class AdController {
-  private AdRepository = new AdService();
 
-  async create(
-    req: Request,
-    res: Response,
-    next: Function
-  ): Promise<{ ad: Ad[]; message: string }> {
-    try {
-      const ad: Ad[] = await this.AdRepository.create(req.body);
-      return {
-        ad,
-        message: "L'annonce a été créé",
-      };
-    } catch (error) {
-      res.send(error.message);
+    private adService = new AdService();
+
+
+    async createAd(req: Request, res: Response, next: Function): Promise<{ ad: Ad[], message: string }> {
+
+        const createAdDTO = plainToClass(CreateAdDto, req.body);
+
+        await validateOrReject(createAdDTO).catch((errors) => {
+            console.log("Promise rejected (validation failed). Errors: ", errors);
+            throw new Error(JSON.stringify(errors));
+        });
+
+        const ad: Ad[] = await this.adService.create(createAdDTO);
+
+        return { ad, message: "nouveau annonce ajoutée" };
     }
-  }
 
-  async findById(req: Request, res: Response, next: Function): Promise<{data:{ad:Ad[]}, date:Date, message: string}>{
-    try {
-        const ad = await this.AdRepository.findById(+req.params.adId);
-        if (!ad || ad === undefined) {
-          throw new Error("Pas de commentaire à cette id");
+
+
+
+    async getAllAds(req: Request, res: Response, next: Function): Promise<{ ad: Ad[], message: string }> {
+
+        const ad: Ad[] = await this.adService.getAllAds(req.body);
+
+        return { ad, message: "Les annonces sont récupérées" };
+    }
+
+
+    async findAdById(req: Request, res: Response, next: Function): Promise<{ data: { ad: Partial<Ad[]> }, date: Date, message: string }> {
+        try {
+            const ad = await this.adService.findAdById(+req.params.id);
+            if (!ad || ad === undefined) {
+                throw new Error("Pas d'annonce à cet id");
+            }
+            return { data: { ad }, date: new Date(), message: "l'annonce' a été trouvée" }
+        } catch (err) {
+            res.send(err.message);
         }
-        return {data:{ad}, date:new Date(), message: "voici le commentaire"};
-      } catch (err) {
-        res.send(err.message);
-      }
     }
 
-  async deleteAdComment (req: Request, res: Response, next: Function): Promise<{message:string}>{
-    try {
-      await this.AdRepository.deleteById(+req.params.id);
-      return {message: "l'annonce a bien été supprimé avec le commentaire"}
-    } catch (error) {
-      res.send(error.message);
+    async adDelete(req: Request, res: Response, next: Function): Promise<{ message: string }> {
+
+        let ad = await this.adService.findAdById(+req.params.id)
+
+        if (!ad && ad === undefined) {
+            return { message: "pas d'annonce avec l'id " + req.params.id }
+        }
+
+        await this.adService.adDelete(+req.params.id);
+
+        return { message: "l'annonce a été supprimée" }
     }
-  }
+
+    async outingAdDelete(req: Request, res: Response, next: Function): Promise<{ message: string }> {
+
+        let ad = await this.adService.findAdById(+req.params.id)
+
+        if (!ad && ad === undefined) {
+            return { message: "pas d'annonce avec l'id " + req.params.id }
+        }
+
+        await this.adService.outingAdDelete(+req.params.id);
+
+        return { message: "l'annonce a été supprimée" }
+    }
+
+    async carpoolingAdDelete(req: Request, res: Response, next: Function): Promise<{ message: string }> {
+
+        let ad = await this.adService.findAdById(+req.params.id)
+
+        if (!ad && ad === undefined) {
+            return { message: "pas d'annonce avec l'id " + req.params.id }
+        }
+
+        await this.adService.carpoolingAdDelete(+req.params.id);
+
+        return { message: "l'annonce a été supprimée" }
+    }
+
+    async tutoringAdDelete(req: Request, res: Response, next: Function): Promise<{ message: string }> {
+
+        let ad = await this.adService.findAdById(+req.params.id)
+
+        if (!ad && ad === undefined) {
+            return { message: "pas d'annonce avec l'id " + req.params.id }
+        }
+
+        await this.adService.tutoringAdDelete(+req.params.id);
+
+        return { message: "l'annonce a été supprimée" }
+    }
+
+
+    async adUpdate(req: Request, res: Response, next: Function): Promise<{ data: { ad: Partial<Ad[]> }, message: string }> {
+        try {
+            const id = +req.params.id; // ID => nombre
+            await this.adService.update(id, req.body);
+            const ad = await this.adService.findAdById(id);
+            return { data: { ad }, message: "l'annonce a été modifiée" };
+        } catch (err) {
+            res.send(err.message);
+        }
+    }
 }

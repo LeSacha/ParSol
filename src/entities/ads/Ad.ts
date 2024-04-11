@@ -1,19 +1,20 @@
 export enum adType {
-    ad="ad",
-    carpooling="carpooling",
-    outing="outing",
-    tutoring="tutoring",
-    lostItem="lostItem",
-    findItem="findItem",
-    donatation="donatation",
-    miscellaneous="miscellaneous"
+    ad = "ad",
+    carpooling = "carpooling",
+    outing = "outing",
+    tutoring = "tutoring",
+    lostItem = "lostItem",
+    findItem = "findItem",
+    donatation = "donatation",
+    miscellaneous = "miscellaneous"
 }
 
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Carpooling } from "./Carpooling";
 import { Outing } from "./Outing";
 import { Tutoring } from "./Tutoring";
 import { Comment } from "../others/Comment";
+// import { User } from "../users/user/parent/Parent";
 
 @Entity()
 export class Ad {
@@ -21,48 +22,50 @@ export class Ad {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({type:"varchar",length:75})
+    @Column({ type: "varchar", length: 75 })
     title: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({ type: "varchar", length: 75 })
     type: adType;
 
-    @Column({type:"boolean"})
+    @Column({ type: "boolean" })
     is_available: boolean;
 
-    @Column({type:"float"})
+    @Column({ type: "float" })
     longitude: number;
 
-    @Column({type:"float"})
+    @Column({ type: "float" })
     latitude: number;
 
-    @Column({type:"varchar",length:75})
+    @Column({ type: "varchar", length: 75 })
     city: string;
 
-    @Column({type:"longtext"})
+    @Column({ type: "longtext" })
     description: string;
 
-    @Column({type:"varchar",length:75})
+    @Column({ type: "varchar", length: 75 })
     picture: string;
 
-    @OneToOne(() => Carpooling)  // à vérifier que 3 @oneToOne ne pose pas de pb 
-    @JoinColumn()
-    info_carpooling: Carpooling
+    //@ManyToOne(() => User)
+    // @JoinColumn()
+    //userId: User
 
-    @OneToOne(() => Outing)
-    @JoinColumn()
+    @OneToOne(() => Carpooling, (carpooling) => (carpooling.info_ad))
+    info_carpooling: Carpooling;
+
+    @OneToOne(() => Outing, (outing) => (outing.info_ad))
     info_outing: Outing
 
-    @OneToOne(() => Tutoring)
-    @JoinColumn()
+    @OneToOne(() => Tutoring, (tutoring) => (tutoring.info_ad))
+    //@JoinColumn()
     info_tutoring: Tutoring
 
     @OneToMany(()=> Comment, (comment)=>comment.ad)
     comments: Comment[]
 
     @CreateDateColumn()
-    created_at:Date;
+    created_at: Date;
 
     @UpdateDateColumn()
-    updated_at:Date
+    updated_at: Date
 }
