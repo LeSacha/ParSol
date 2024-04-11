@@ -15,12 +15,12 @@ import { GradeController } from "./controllers/OtherControllers/GradeController"
 
 export const Routes = [
   ////////////// USER
-  {
-      method: "post",
-      route: "/api/user",
-      controller: UserController,
-      action: "create",
-  },
+//   {
+//       method: "post",
+//       route: "/user",
+//       controller: UserController,
+//       action: "create",
+//   },
   {
       method: "get",
       route: "/api/user/:id",
@@ -348,4 +348,68 @@ export const Routes = [
       controller: AuthController,
       action: "refreshToken",
   },
+  //PREMIER FORMULAIRE PARENT
+
+  {
+    method:"post",
+    route:"/api/user/parent",
+    controller: ParentController,
+    action:"create"
+
+},
+
+//MODIFICATION FORMULAIRE PARENT
+
+{
+    method:"put",
+    route:"/api/user/parent/:id", 
+    controller: ParentController,
+    action:"update"
+},
+
+{
+    method: "get",
+    route:"/api/user/parent/:id",
+    controller: ParentController,
+    action:"getById"
+},
+
+{
+    method:"delete",
+    route:"/api/user/parent/:id",
+    controller: ParentController,
+    action:"delete"
+},
+
+
+//CHILD 
+
+
+{
+    method:"post",
+    route:"/api/user/parent/child",
+    controller: ChildController,
+    action:"create"
+},
+
+{
+    method:"get",
+    route:"/api/user/parent/child/:id",
+    controller: ChildController,
+    action:"getAll"
+},
+{
+    method:"put",
+    route:"/api/user/parent/child/:id",
+    controller: ChildController,
+    action:"update"
+},
+
+{
+    method:"delete",
+    route:"/api/user/parent/child/:id",
+    controller:ChildController,
+    action:"delete"
+}
+
 ];
