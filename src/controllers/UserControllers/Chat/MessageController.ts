@@ -10,21 +10,24 @@ import { CreateChatDto } from "./dto/createChatDto";
 
 export class MessageController {
     private messageService = new MessageService();
+    private chatService = new ChatService();
 
     async create(req: Request, res: Response, next: Function) {
         try {
+            
             //utilisateur connecté ?
             //******** middleware */
 
-            //est ce que le chat existe ?
-            //******** */
-
-            //autorisation à publier dans le chat ?
-            //******** */
+            //on prend l'id du user 
+            const userId = req.body.user.id
 
             const createMessageDto = plainToClass(CreateMessageDto,req.body);
-            //utilisateur connecté ?
-            //******** */
+
+            //est ce que le chat existe ?
+            await this.chatService.getById(createMessageDto.chatId)
+
+            //autorisation à publier dans le chat ?
+            await this.chatService.isUserInChat(userId,createMessageDto.chatId)
             
             // les données du body sont valides ?
             await validateOrReject(createMessageDto).catch((errors) => {
