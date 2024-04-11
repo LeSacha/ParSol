@@ -7,42 +7,40 @@ import { CreateChatDto } from "./dto/createChatDto";
 import { validateOrReject } from "class-validator";
 import { plainToClass } from "class-transformer";
 
-
 export class ChatController {
     private chatService = new ChatService();
 
     async create(req: Request, res: Response, next: Function) {
         try {
-            
-            const createChatDto = plainToClass(CreateChatDto, req.body);
             //utilisateur connecté ?
             //******* middleware */
 
-           // les données du body sont valides ?
-           await validateOrReject(createChatDto)
-           .catch(errors => {
-            throw new Error(JSON.stringify(errors))
-            //console.log('Promise rejected (validation failed). Errors: ', errors);
+            //création d'un CreateChatDto
+            const createChatDto = plainToClass(CreateChatDto, req.body);
+
+            // les données du body sont valides ?
+            await validateOrReject(createChatDto).catch((errors) => {
+                throw new Error(JSON.stringify(errors));
+                //console.log('Promise rejected (validation failed). Errors: ', errors);
             });
-          
+
             //est ce que le chat est nouveau ?
             //comment on check ? avec le name ?
             //avec le fait qu'il ne peut y avoir qu'un chat liant certains user entre eux ?
 
             //enregistrement du chat dans la bdd
-            const chat = await this.chatService.create(
-                createChatDto
+            const chat = await this.chatService.create(createChatDto);
+
+            const userHasChat:Promise<UserHasChat[]> = Promise.all(
+                createChatDto.users.map((user) => {
+                    return this.chatService.createUserHasChat({
+                        chat: chat.id,
+                        user,
+                    });
+                })
             );
-            
-            const userHasChat = Promise.all(createChatDto.users.map((user)=>{
-                return this.chatService.createUserHasChat({
-                    chat: chat.id,
-                    user,
-                });
 
-            }))
-
-            res.status(201).json({
+            return res.status(201).json({
                 message: "Chat créé avec succès",
                 data: { chat, userHasChat },
                 date: new Date(),
@@ -57,19 +55,30 @@ export class ChatController {
     async read(req: Request, res: Response, next: Function) {
         try {
             //utilisateur connecté ?
-            //******** */
+            //******** middleware */
+
+            //récupération de l'id du user dans le payload
+            const userId: number = req.body.user.id;
 
             //est ce que le chat existe ?
             const isChat = await this.chatService.isChat(+req.params.id);
             if (!isChat) {
-                return res.status(404).json({ erreur: "Chat non trouvé" });
+                res.status(404).json({ erreur: "Le chat n'existe pas" });
+                return;
             }
+
             //le user a il l'autorisation de voir les messages du chat ?
-            //ATTENTE PARTIE AUTHENTICATION
-            // const hasAccess: boolean = await this.chatService.isUserInChat(user.id, +req.params.id);
-            // if (!hasAccess) {
-            //     return res.status(403).json({ erreur: "Vous n'avez pas l'autorisation d'accéder à ce chat" });
-            // }
+            const isAuthorised: boolean = await this.chatService.isUserInChat(
+                userId,
+                +req.params.id
+            );
+            if (!isAuthorised) {
+                return res
+                    .status(403)
+                    .json({
+                        erreur: "Vous n'avez pas l'autorisation d'accéder à ce chat",
+                    });
+            }
 
             // Récupéreration du  chat par ID dans la bdd
             const chat: Chat = await this.chatService.getById(+req.params.id);
@@ -79,5 +88,3 @@ export class ChatController {
         }
     }
 }
-
-

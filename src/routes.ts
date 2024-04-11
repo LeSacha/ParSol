@@ -82,31 +82,31 @@ export const Routes = [
   {
       method: "post",
       route: "/api/school",
-      controller: SchoolController,
+      //controller: SchoolController,
       action: "create"
   },
   {
       method: "get",
       route: "/api/school",
-      controller: SchoolController,
+      //controller: SchoolController,
       action: "getAll",
   },
   {
       method: "put",
       route: "/api/school/:id",
-      controller: SchoolController,
+      //controller: SchoolController,
       action: "update",
   },
   {
       method: "delete",
       route: "/api/school/:id",
-      controller: SchoolController,
+      //controller: SchoolController,
       action: "delete"
   },
   {
       method: "get",
       route: "/api/school/:id",
-      controller: SchoolController,
+      //controller: SchoolController,
       action: "getById",
   },
 
@@ -114,31 +114,31 @@ export const Routes = [
   {
       method: "post",
       route: "/api/grade",
-      controller: GradeController,
+      //controller: GradeController,
       action: "create"
   },
   {
       method: "get",
       route: "/api/grade",
-      controller: GradeController,
+      //controller: GradeController,
       action: "getAll",
   },
   {
       method: "put",
       route: "/api/grade/:id",
-      controller: GradeController,
+      //controller: GradeController,
       action: "update",
   },
   {
       method: "delete",
       route: "/api/grade/:id",
-      controller: GradeController,
+      //controller: GradeController,
       action: "delete"
   },
   {
       method: "get",
       route: "/api/grade/:id",
-      controller: GradeController,
+      //controller: GradeController,
       action: "getById",
   },
 

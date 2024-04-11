@@ -14,21 +14,36 @@ export class MessageController {
 
     async create(req: Request, res: Response, next: Function) {
         try {
-            
             //utilisateur connecté ?
             //******** middleware */
 
-            //on prend l'id du user 
-            const userId = req.body.user.id
+            //récupération de l'id du user dans le payload
+            const userId:number = req.body.user.id;
 
-            const createMessageDto = plainToClass(CreateMessageDto,req.body);
+            //création d'un CreateMessageDto
+            const createMessageDto = plainToClass(CreateMessageDto, req.body);
 
             //est ce que le chat existe ?
-            await this.chatService.getById(createMessageDto.chatId)
+            const isChat:boolean = await this.chatService.isChat(
+                createMessageDto.chatId
+            );
+            if (!isChat) {
+                res.status(404).json({ erreur: "Le chat n'existe pas" });
+                return;
+            }
 
             //autorisation à publier dans le chat ?
-            await this.chatService.isUserInChat(userId,createMessageDto.chatId)
-            
+            const isAuthorised:boolean = await this.chatService.isUserInChat(
+                userId,
+                createMessageDto.chatId
+            );
+            if (!isAuthorised) {
+                res.status(403).json({
+                    erreur: "Vous n'avez pas l'autorisation de supprimer ce message",
+                });
+                return;
+            }
+
             // les données du body sont valides ?
             await validateOrReject(createMessageDto).catch((errors) => {
                 throw new Error(JSON.stringify(errors));
@@ -41,38 +56,44 @@ export class MessageController {
             );
 
             //envoie message de confirmation
-            return {
+            return res.status(201).json({
                 data: { message },
                 date: new Date(),
                 message: "le message a bien été envoyé",
-            };
+            });
         } catch (err) {
             res.send(err.message);
         }
     }
 
     async delete(req: Request, res: Response, next: Function) {
-        
         try {
-        //utilisateur connecté ?
-        //******** */
+            //utilisateur connecté ?
+            //******** middleware */
 
-        //recupération du message dans la bdd
-        //******** */
-        const message: Message = await this.messageService.getById(
-            +req.params.id
-        );
-        //autorisation à supprimer le message ?
-        //******** USER 3 CHECK*/ 
-        if(message.userId!=3){
-        res.status(403).json({ erreur: "Vous n'avez pas l'autorisation de supprimer ce message" });
-        }
-        //suppression et confirmation suppression
-        await this.messageService.delete(+req.params.id)
-        res.status(204).json({ message:"Si le message existait il a été supprimé" });  
-            
+            //récupération de l'id du user dans le payload
+            const userId = req.body.user.id;
+
+            //recupération du message dans la bdd
+            const message: Message = await this.messageService.getById(
+                +req.params.id
+            );
+
+            //autorisation à supprimer le message ?
+            if (message.userId != userId) {
+                res.status(403).json({
+                    erreur: "Vous n'avez pas l'autorisation de supprimer ce message",
+                });
+                return;
+            }
+
+            //suppression et confirmation suppression
+            await this.messageService.delete(+req.params.id);
+            res.status(204).json({
+                message: "Si le message existait il a été supprimé",
+            });
         } catch (err) {
-        res.status(500).json({ erreur: err.message });  
+            res.status(500).json({ erreur: err.message });
         }
     }
 }

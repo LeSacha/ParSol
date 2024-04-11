@@ -46,6 +46,18 @@ export class ChatService {
         }
     }
 
+    async twoUsersInChat(userId1: number, userId2: number){
+        try {
+        const chatsOfUser1:UserHasChat[] = await this.userHasChatRepository.find({
+            where:{userId:userId1},
+        });
+         
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
     async isChat(chatId: number){
         try {
             await this.userHasChatRepository.findOneOrFail({

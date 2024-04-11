@@ -12,8 +12,14 @@ export class UserHasChat {
     @ManyToOne(() => User, (user) => user.chats)
     user: User;
 
+    @Column()
+    userId:number
+
     @ManyToOne(() => Chat, (chat) => chat.users)
     chat: Chat;
+
+    @Column()
+    chatId:number
 
     @CreateDateColumn()
     created_at:Date;
