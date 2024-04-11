@@ -1,5 +1,8 @@
-import { Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { User } from "../User";
+
+import { Parenthaschild } from "../Parenthaschild";
+
 
 @Entity()
 export class Parent {
@@ -24,4 +27,18 @@ export class Parent {
 
     @UpdateDateColumn({ nullable: true })
     updated_at:Date
+
+  /*@ManyToMany(()=>Child, (child) => child.parent)
+   @JoinTable()
+   child: Child[]*/
+
+   @OneToMany(()=>Parenthaschild, (parenthaschild) => parenthaschild.parent )
+   parenthaschild:Parenthaschild
+
+    @OneToOne(() => User,(user) => user.info_parent)
+    @JoinColumn()
+    user : User;
+
+    @Column()
+    userId : number
 }
