@@ -1,19 +1,66 @@
+import { CreateAssoDto } from "../../../controllers/UserControllers/dto/createAssoDto";
 import { AppDataSource } from "../../../data-source";
 import { Association } from "../../../entities/users/user/asso/Association";
+import { UserService } from "../UserService";
 
 
 
 export class AssociationService {
     private associationRepository = AppDataSource.getRepository(Association)
-
-    async create(body: any): Promise <Association[]> {
+    private userService = new UserService();
+       
+    async create(body:CreateAssoDto): Promise<Association> {
         try {
-            const asso = this.associationRepository.create(body);
+            const asso = this.associationRepository.create(body);          
             await this.associationRepository.save(asso);
             return asso;
         } catch (error) {
-            throw new Error ('erreur création association')
+            throw new Error ('erreur creation user');
         }
     }
 
+    async getAll(): Promise<Association[]> {
+        try {
+            return await this.associationRepository.find({
+                relations: { user: true },
+                select: {
+                    user: { id: true, email: true, role: true }
+                }
+            })
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async getById(id: number): Promise<Association> {
+        try {
+            return await this.associationRepository.findOne({
+                where: { userId: id },
+                relations: { user: true },
+                select: { 
+                    user: { id: true, email: true, role: true } }
+            })
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async update(id: number, body: any): Promise<Association> {
+        try {
+            await this.associationRepository.update(id, body);
+            return this.associationRepository.findOne({
+                where: { id },
+            })
+    }   catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async delete(id: number): Promise<void> {
+        try {
+            await this.associationRepository.delete( id );
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
 }

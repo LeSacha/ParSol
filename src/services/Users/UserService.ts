@@ -1,11 +1,13 @@
+import { CreateUserDto } from "../../controllers/UserControllers/dto/createUserDto";
 import { AppDataSource } from "../../data-source";
 import { User } from "../../entities/users/user/User";
-
+import { Association } from "../../entities/users/user/asso/Association";
 
 export class UserService {
     private userRepository = AppDataSource.getRepository(User);
+    private associationRepository = AppDataSource.getRepository(Association);
 
-    async create(body:Record<string, any>): Promise<User> {
+    async create(body:CreateUserDto): Promise<User> {
         try {
             const user = this.userRepository.create(body);
             await this.userRepository.save(user);
@@ -44,9 +46,17 @@ export class UserService {
         }
     }
 
-    async updatePassword(id: number, data: {password: string}): Promise<User>{
+    async getAll(): Promise<User[]> {
         try {
-            await this.userRepository.update(id, data);
+            return this.userRepository.find()
+        } catch (error) {
+            throw new Error(error.message)
+        }
+    }
+
+    async update(id: number, body: {email: string, password: string}): Promise<User>{
+        try {
+            await this.userRepository.update(id, body);
             return this.userRepository.findOne({where: { id }})
             
         } catch (error) {
@@ -54,13 +64,25 @@ export class UserService {
         }
     }
 
-    async delete(id: number): Promise<boolean> {
+    async delete(id: number): Promise<void> {
         try {
+            await this.associationRepository.delete({ user: { id } });
             await this.userRepository.delete( id );
-            return true;
-            
         } catch (error) {
             throw new Error(error.message)
         }
     }
+
+    async updatePassword(id:number, data : { password?: string}) : Promise<User> {
+        try{
+            await this.userRepository.update(id,data)
+            return this.userRepository.findOne({where: {id}})
+
+        } catch (error) {
+            throw new Error(error.message)
+
+        }
+
+    }
+
 }

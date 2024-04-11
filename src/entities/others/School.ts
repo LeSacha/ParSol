@@ -21,11 +21,14 @@ export class School {
     @Column({type: "varchar", length: 90})
     code: string;
 
-    @OneToOne(() => Association)
+    @OneToOne(() => Association , { cascade: true,})
     @JoinColumn()
-    asso: Association;
+    asso: Association;  
 
-    @OneToMany(() => Grade, (grade) => grade.school)
+    @OneToMany(() => Grade, (grade) => grade.school, {
+        cascade: true,
+    })
+    @JoinTable()
     grade: Grade
     
     @CreateDateColumn()

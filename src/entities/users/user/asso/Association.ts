@@ -1,5 +1,6 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { User } from "../User";
+import { School } from "../../../others/School";
 
 
 
@@ -18,9 +19,15 @@ export class Association {
     @JoinColumn()
     user: User;
 
+    @OneToOne(() => School)
+    school: School;
+    
     @CreateDateColumn()
     created_at:Date;
 
     @UpdateDateColumn({nullable: true})
     updated_at:Date
+
+    @Column()
+    userId: number
 }
