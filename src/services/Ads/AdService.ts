@@ -23,6 +23,7 @@ export class AdService {
           id: true,
           comments: {
             message: true,
+            id: true
           },
         },
       });

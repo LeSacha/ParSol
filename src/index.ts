@@ -6,8 +6,10 @@ import {AppDataSource} from "./data-source"
 import * as bodyParser from "body-parser";
 import { jwtCheck } from "./middleware/jwtCheck";
 import { jwtCheckRefresh } from "./middleware/jwtCheckRefresh";
+import cors from "cors";
 
 const app = express()
+app.use(cors())
 dotenv.config()
 app.use(bodyParser.json())
 app.use("/api/",jwtCheck);
