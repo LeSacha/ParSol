@@ -6,6 +6,7 @@ import { ChatCreationBody, ChatUserData } from "./interface";
 import { CreateChatDto } from "./dto/createChatDto";
 import { validateOrReject } from "class-validator";
 import { plainToClass } from "class-transformer";
+import { RequestwithUser } from "../../../type";
 
 export class ChatController {
     private chatService = new ChatService();
@@ -52,13 +53,13 @@ export class ChatController {
         }
     }
 
-    async read(req: Request, res: Response, next: Function) {
+    async read(req: RequestwithUser, res: Response, next: Function) {
         try {
             //utilisateur connecté ?
             //******** middleware */
 
             //récupération de l'id du user dans le payload
-            const userId: number = req.body.user.id;
+            const userId:number = req.user.id;
 
             //est ce que le chat existe ?
             const isChat = await this.chatService.isChat(+req.params.id);

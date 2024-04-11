@@ -4,14 +4,7 @@ import { Request, Response } from "express";
 import { validateOrReject } from "class-validator";
 import { plainToClass } from "class-transformer";
 import { CreateUserDto } from "./dto/createUserDto";
-
-interface RequestwithUser extends Request{
-    user: { id: number, email: string, role: Role }
-}
-
-export interface interfaceForRefresh extends Request {
-    user : {id: number, email: string, role: string}
-}
+import { RequestwithUser } from "../../type";
 
 export class UserController {
     private userService = new UserService();

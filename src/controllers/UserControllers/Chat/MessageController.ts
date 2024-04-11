@@ -7,18 +7,19 @@ import { validateOrReject } from "class-validator";
 import { CreateMessageDto } from "./dto/createMessageDto";
 import { plainToClass } from "class-transformer";
 import { CreateChatDto } from "./dto/createChatDto";
+import { RequestwithUser } from "../../../type";
 
 export class MessageController {
     private messageService = new MessageService();
     private chatService = new ChatService();
 
-    async create(req: Request, res: Response, next: Function) {
+    async create(req: RequestwithUser, res: Response, next: Function) {
         try {
             //utilisateur connecté ?
             //******** middleware */
 
             //récupération de l'id du user dans le payload
-            const userId:number = req.body.user.id;
+            const userId:number = req.user.id;
 
             //création d'un CreateMessageDto
             const createMessageDto = plainToClass(CreateMessageDto, req.body);
@@ -46,7 +47,7 @@ export class MessageController {
 
             // les données du body sont valides ?
             await validateOrReject(createMessageDto).catch((errors) => {
-                throw new Error(JSON.stringify(errors));
+                throw new Error("JSON.stringify(errors)");
                 //console.log('Promise rejected (validation failed). Errors: ', errors);
             });
 
@@ -56,23 +57,24 @@ export class MessageController {
             );
 
             //envoie message de confirmation
-            return res.status(201).json({
+            res.status(201).json({
                 data: { message },
                 date: new Date(),
                 message: "le message a bien été envoyé",
             });
+            return 
         } catch (err) {
             res.send(err.message);
         }
     }
 
-    async delete(req: Request, res: Response, next: Function) {
+    async delete(req: RequestwithUser, res: Response, next: Function) {
         try {
             //utilisateur connecté ?
             //******** middleware */
 
             //récupération de l'id du user dans le payload
-            const userId = req.body.user.id;
+            const userId:number = req.user.id;
 
             //recupération du message dans la bdd
             const message: Message = await this.messageService.getById(

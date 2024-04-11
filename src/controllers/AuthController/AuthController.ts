@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { UserService } from "../../services/Users/UserService";
 import { AuthService } from "../../services/AuthServices/AuthService";
-import { interfaceForRefresh } from "../UserControllers/UserController";
+import { interfaceForRefresh } from "../../type";
 const bcrypt = require("bcrypt");
 
 

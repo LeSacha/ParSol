@@ -2,7 +2,7 @@ import { AdController } from "./controllers/AdControllers/AdController";
 import { CarpoolingController } from "./controllers/AdControllers/CarpoolingController";
 import { OutingController } from "./controllers/AdControllers/OutingController";
 import { TutoringController } from "./controllers/AdControllers/TutoringController";
-import { AuthController } from "./controllers/AuthController.ts/AuthController";
+import { AuthController } from "./controllers/AuthController/AuthController";
 import { AssociationController } from "./controllers/UserControllers/Asso/AssoController";
 import { ChatController } from "./controllers/UserControllers/Chat/ChatController";
 import { MessageController } from "./controllers/UserControllers/Chat/MessageController";
