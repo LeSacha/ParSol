@@ -2,7 +2,7 @@ import { Button, Card, Label, TextInput } from "flowbite-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { getCarpoolingAdsById } from "../../services/api/carpooling";
+import { getCarpoolingAdsById, getComments } from "../../services/api/carpooling";
 import Comment from "../../components/Comment/Comment";
 import CommentForm from "../../components/Comment/CommentForm";
 
@@ -12,10 +12,11 @@ export default function CarpoolingDetailsPage() {
 
     const { data, isSuccess } = useQuery({
         queryKey: ["carpooling", `id:${id}`],
-        queryFn: () => getCarpoolingAdsById(id || ""),
+        queryFn: () => getComments(17 || ""),
     });
 
     const ad = data?.datas;
+    console.log("🚀 ~ CarpoolingDetailsPage ~ data:", data)
 
     //console.log(ad);
 
