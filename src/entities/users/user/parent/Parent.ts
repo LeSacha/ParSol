@@ -18,11 +18,7 @@ export class Parent {
     @Column({type: "varchar", length: 90})
     picture: string;
 
-    @OneToOne(() => User)
-    @JoinColumn()
-    user: User;
-
-    @CreateDateColumn()
+     @CreateDateColumn()
     created_at:Date;
 
     @UpdateDateColumn({ nullable: true })

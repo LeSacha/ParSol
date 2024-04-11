@@ -1,4 +1,4 @@
-import { CreateParentDTO } from "../../../controllers/UserControllers/CreateParentDTO";
+import { CreateParentDTO } from "../../../controllers/UserControllers/dto/CreateParentDTO";
 import { AppDataSource } from "../../../data-source";
 import { User } from "../../../entities/users/user/User";
 import { Parent } from "../../../entities/users/user/parent/Parent";

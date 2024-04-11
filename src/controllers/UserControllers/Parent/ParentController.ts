@@ -2,7 +2,7 @@ import { plainToClass } from "class-transformer";
 import { Parent } from "../../../entities/users/user/parent/Parent";
 import { ParentService } from "../../../services/Users/Parent/ParentService";
 import {Request, Response} from "express"
-import { CreateParentDTO } from "../CreateParentDTO";
+import { CreateParentDTO } from "../dto/CreateParentDTO";
 import { validateOrReject } from "class-validator";
 
 

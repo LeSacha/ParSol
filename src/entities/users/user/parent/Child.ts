@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, JoinColumn, ManyToMany, JoinTable, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn, ManyToOne } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToMany, JoinTable, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn, ManyToOne, OneToMany } from "typeorm";
 import { User } from "../User";
 import { Grade } from "../../../others/Grade";
 import { Parent } from "./Parent";
@@ -20,10 +20,8 @@ export class Child {
     @Column({type: "date"})
     dateofbirth :Date;
 
-
-    /*@ManyToOne(()=>Grade, (grade)=>grade.id)
-    grade:Grade;*/   
-
+    @ManyToOne(()=>Grade, (grade)=>grade.id)
+    grade:Grade; 
 
     @OneToMany(()=>Parenthaschild,(parenthaschild)=> parenthaschild.child)
     parenthaschild:Parenthaschild
@@ -33,7 +31,5 @@ export class Child {
 
     @UpdateDateColumn()
     updated_at: Date;
-
-
 
 }
