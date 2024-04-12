@@ -1,10 +1,12 @@
 import { Button, Label, TextInput } from "flowbite-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useForm } from "react-hook-form";
 
 export default function AccountCreation() {
+    const { role } = useParams();
+
     const schema = yup
         .object({
             email: yup.string().required("Le champ doit être complété"),
@@ -19,6 +21,7 @@ export default function AccountCreation() {
                     [yup.ref("password1")],
                     "les mots de passe doivent correspondre"
                 ),
+            role: yup.string().required(),
         })
         .required();
 
@@ -30,9 +33,10 @@ export default function AccountCreation() {
         formState: { errors },
     } = useForm({
         resolver: yupResolver(schema),
+        defaultValues: { role },
     });
 
-    const onSubmit = (data: data) => console.log(data);
+    const onSubmit = (data: any) => console.log(data);
     return (
         <main className="flex flex-col h-screen ">
             <div className="flex flex-col  h-[100%] gap-10 justify-center items-center">
@@ -70,7 +74,7 @@ export default function AccountCreation() {
                         />
                         <p>{errors.password1?.message}</p>
                     </div>
-
+                    <input type="hidden" {...register("role")} value={role} />
                     <div>
                         <div className="mb-2 block">
                             <Label

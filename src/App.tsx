@@ -88,7 +88,7 @@ function App() {
                 />
 
                 <Route
-                    path="/authentication/AccountCreation"
+                    path="/authentication/signup/:role"
                     element={<AccountCreation />}
                 />
                 <Route

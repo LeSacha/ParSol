@@ -14,7 +14,7 @@ export default function ChoicePage() {
                     {/* Ici, il faut ajouter une condition afin de faire appel soit à un role parent soit à un role asso*/}
                     <Button
                         onClick={() =>
-                            navigate("/authentication/ParentCreation")
+                            navigate("/authentication/signup/parent")
                         }
                         className="h-[200px] w-[200px]"
                         color="gray"
@@ -23,7 +23,9 @@ export default function ChoicePage() {
                     </Button>
 
                     <Button
-                        onClick={() => navigate("/authentication/AssoCreation")}
+                        onClick={() =>
+                            navigate("/authentication/signup/association")
+                        }
                         className="h-[200px] w-[200px]"
                         color="gray"
                     >
