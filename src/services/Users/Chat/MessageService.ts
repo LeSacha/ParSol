@@ -1,6 +1,7 @@
 import { CreateMessageDto } from "../../../controllers/UserControllers/Chat/dto/createMessageDto";
 import { AppDataSource } from "../../../data-source";
 import { Message } from "../../../entities/users/chat/Message";
+import { NotFoundError } from "../../../errors/errors";
 
 export class MessageService {
     private messageRepository = AppDataSource.getRepository(Message);
@@ -12,13 +13,14 @@ export class MessageService {
     }
 
     async getById(id: number) {
-        try {
-            return this.messageRepository.findOneOrFail({
-                where: { id },
-            });
-        } catch (err) {
-            throw new Error();
+        const message = await this.messageRepository.findOne({
+            where: { id },
+        });
+        console.log(message)
+        if (message===null) {
+            throw new NotFoundError("Message not found");
         }
+        return message
     }
 
     async delete(id: number) {

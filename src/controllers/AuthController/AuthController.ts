@@ -71,7 +71,7 @@ export class AuthController {
       console.log(user);
       
       if (!user) {
-        throw new Error("L'utilisateur est introuvable");
+        throw new Error("Accès refusé!");
       }
       console.log(req.body.password, user.password);
       

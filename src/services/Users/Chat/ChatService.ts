@@ -5,40 +5,37 @@ import { Chat } from "../../../entities/users/chat/Chat";
 import { Message } from "../../../entities/users/chat/Message";
 import { UserHasChat } from "../../../entities/users/chat/UserHasChat";
 
-
-
-
 export class ChatService {
     private chatRepository = AppDataSource.getRepository(Chat);
     private userHasChatRepository = AppDataSource.getRepository(UserHasChat);
 
-    async create({name}: CreateChatDto){
-        const chat = this.chatRepository.create({name});
-        await this.chatRepository.save(chat);        
+    async create({ name }: CreateChatDto) {
+        const chat = this.chatRepository.create({ name });
+        await this.chatRepository.save(chat);
         return chat;
     }
 
-    async createUserHasChat(body:Record<string,any>){
+    async createUserHasChat(body: Record<string, any>) {
         const userHasChat = this.userHasChatRepository.create(body);
         await this.userHasChatRepository.save(userHasChat);
         return userHasChat;
     }
 
-    async getById(id:number){
+    async getById(id: number) {
         try {
             return this.chatRepository.findOneOrFail({
-                where: {id },
+                where: { id },
                 relations: { messages: true },
             });
         } catch (err) {
-            throw new Error;
+            throw new Error();
         }
     }
 
-    async isUserInChat(userId: number, chatId: number){
+    async isUserInChat(userId: number, chatId: number) {
         try {
             await this.userHasChatRepository.findOneOrFail({
-                where: { user: { id: userId }, chat: { id: chatId } }
+                where: { user: { id: userId }, chat: { id: chatId } },
             });
             return true;
         } catch (error) {
@@ -46,27 +43,25 @@ export class ChatService {
         }
     }
 
-    async twoUsersInChat(userId1: number, userId2: number){
-        try {
-        const chatsOfUser1:UserHasChat[] = await this.userHasChatRepository.find({
-            where:{userId:userId1},
-        });
-         
-            return true;
-        } catch (error) {
-            return false;
-        }
-    }
+    // async usersAlreadyInChat(userIds: number[]): Promise<boolean> {
+    //     try {
+    //         await Promise.all(userIds.map(async (userId) => {
+    //             const userChats = await this.userHasChatRepository.find({ where: { userId } });
+    //         }));    
+    //         return true;
+    //     } catch (error) {
+    //         return false;
+    //     }
+    // }
 
-    async isChat(chatId: number){
+    async isChat(chatId: number) {
         try {
             await this.userHasChatRepository.findOneOrFail({
-                where: { chat: { id: chatId } }
+                where: { chat: { id: chatId } },
             });
             return true;
         } catch (error) {
             return false;
         }
     }
-
 }
