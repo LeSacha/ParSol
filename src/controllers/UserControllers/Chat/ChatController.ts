@@ -11,6 +11,33 @@ import { RequestwithUser } from "../../../type";
 export class ChatController {
     private chatService = new ChatService();
 
+    async getAll(req: RequestwithUser, res: Response, next: Function) {
+        //utilisateur connecté ?
+        //******** middleware */
+
+        //récupération de l'id du user dans le payload
+        const userId: number = req.user.id;
+
+        //récupération de tous les id des chat où le user est présent
+        const chatIdList: number[] = await this.chatService.getChatListByUserId(
+            userId
+        );
+
+        //récupération de tous les chats
+        const chatList: Chat[] = [];
+        Promise.all(
+            chatIdList.map(async (chatId) => {
+                const chat = await this.chatService.getById(chatId);
+                return chat;
+            })
+        );
+        res.status(200).json({
+            message: `Chats de l'utilisateur ${userId}`,
+            data: { chatList },
+            date: new Date(),})        
+
+    }
+
     async create(req: Request, res: Response, next: Function) {
         try {
             //utilisateur connecté ?
@@ -32,7 +59,7 @@ export class ChatController {
             //enregistrement du chat dans la bdd
             const chat = await this.chatService.create(createChatDto);
 
-            const userHasChat:Promise<UserHasChat[]> = Promise.all(
+            const userHasChat: Promise<UserHasChat[]> = Promise.all(
                 createChatDto.users.map((user) => {
                     return this.chatService.createUserHasChat({
                         chat: chat.id,
@@ -44,7 +71,7 @@ export class ChatController {
             return res.status(201).json({
                 message: "Chat créé avec succès",
                 data: { chat, userHasChat },
-                date: new Date(),
+                date: new Date()
             });
         } catch (err) {
             res.status(500).json({
@@ -59,7 +86,7 @@ export class ChatController {
             //******** middleware */
 
             //récupération de l'id du user dans le payload
-            const userId:number = req.user.id;
+            const userId: number = req.user.id;
 
             //est ce que le chat existe ?
             const isChat = await this.chatService.isChat(+req.params.id);
@@ -74,14 +101,12 @@ export class ChatController {
                 +req.params.id
             );
             if (!isAuthorised) {
-                return res
-                    .status(403)
-                    .json({
-                        erreur: "Vous n'avez pas l'autorisation d'accéder à ce chat",
-                    });
+                return res.status(403).json({
+                    erreur: "Vous n'avez pas l'autorisation d'accéder à ce chat",
+                });
             }
 
-            // Récupéreration du  chat par ID dans la bdd
+            // Récupéreration du chat par ID dans la bdd
             const chat: Chat = await this.chatService.getById(+req.params.id);
             return res.status(200).json({ data: { chat }, date: new Date() });
         } catch (err) {

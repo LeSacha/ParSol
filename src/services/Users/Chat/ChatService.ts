@@ -4,10 +4,15 @@ import { AppDataSource } from "../../../data-source";
 import { Chat } from "../../../entities/users/chat/Chat";
 import { Message } from "../../../entities/users/chat/Message";
 import { UserHasChat } from "../../../entities/users/chat/UserHasChat";
+import { NotFoundError } from "../../../errors/errors";
 
 export class ChatService {
     private chatRepository = AppDataSource.getRepository(Chat);
     private userHasChatRepository = AppDataSource.getRepository(UserHasChat);
+
+    async getAll(userId){
+
+    }
 
     async create({ name }: CreateChatDto) {
         const chat = this.chatRepository.create({ name });
@@ -57,11 +62,25 @@ export class ChatService {
     async isChat(chatId: number) {
         try {
             await this.userHasChatRepository.findOneOrFail({
-                where: { chat: { id: chatId } },
+                where: { chatId },
             });
             return true;
         } catch (error) {
             return false;
         }
+    }
+
+    async getChatListByUserId(userId:number){
+        const listOfChats =  await this.userHasChatRepository.find({
+            where:{ userId },
+            select:{chatId:true}
+        })
+        if (listOfChats.length===0) {
+            throw new NotFoundError("No chat found");
+        }
+
+        const chatIds: number[] = listOfChats.map(chat => chat.chatId)
+        return chatIds;
+
     }
 }
