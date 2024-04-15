@@ -36,9 +36,7 @@ export default function FirstPage() {
                     <div>
                         <Button
                             className=" w-1/3 m-auto"
-                            onClick={() =>
-                                navigate("/authentication/Connection")
-                            }
+                            onClick={() => navigate("/authentication/signin")}
                         >
                             Se connecter
                         </Button>

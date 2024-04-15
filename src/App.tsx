@@ -91,10 +91,7 @@ function App() {
                     path="/authentication/signup/:role"
                     element={<AccountCreation />}
                 />
-                <Route
-                    path="/authentication/Connection"
-                    element={<Connection />}
-                />
+                <Route path="/authentication/signin" element={<Connection />} />
                 <Route
                     path="/authentication/ForgottenPassword"
                     element={<ForgottenPassword />}

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import { logIn } from "../../services/api/user";
 export default function ConnectionPage() {
     const schema = yup
         .object({
@@ -24,7 +25,26 @@ export default function ConnectionPage() {
         resolver: yupResolver(schema),
     });
 
-    const onSubmit = (data: any) => console.log(data);
+    const onSubmit = async (data: any) => {
+        console.log(data);
+        try {
+            const response = await logIn(data);
+            console.log("🚀 ~ onSubmit ~ response:", response);
+            //Récupere le token dans response
+
+            const tokenResponse = response.token;
+            console.log(tokenResponse);
+
+            //Stocke dans le local storage avec clé nommée accessToken
+            const newToken = localStorage.setItem("accessToken", tokenResponse);
+            console.log(newToken);
+            //Envoyer vers page de profil
+
+            navigate("/ads");
+        } catch (error) {
+            console.log(error);
+        }
+    };
     return (
         <>
             <main className="flex flex-col h-screen ">

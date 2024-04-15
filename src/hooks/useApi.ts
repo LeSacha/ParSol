@@ -2,18 +2,21 @@ import axios, { AxiosInstance } from "axios";
 
 export function useApi() {
 
+    console.log("🚀 ~ useApi ~ baseURL:", import.meta.env.VITE_API_BASE_URL)
+
     //const headers = { 'Access-Control-Allow-Origin': '*' };
 
     const api: AxiosInstance = axios.create({
         baseURL: import.meta.env.VITE_API_BASE_URL,
         //headers
     })
+        
     
     //Passe ici juste avant l'envoi de la requête
     api.interceptors.request.use((config) => {
         //Ajouter le Token dans le header
-        // const token = localStorage.getItem("accessToken");
-        const token =  import.meta.env.VITE_TOKEN
+         const token = localStorage.getItem("accessToken");
+       
         console.log("🚀 ~ api.interceptors.request.use ~ token:", token)
         //const token = "coucou"
         token ? config.headers['Authorization'] = "Bearer "+ token : ''

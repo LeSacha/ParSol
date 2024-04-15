@@ -36,7 +36,9 @@ export default function AccountCreation() {
         defaultValues: { role },
     });
 
-    const onSubmit = (data: any) => console.log(data);
+    const onSubmit = (data: any) => {
+        console.log("🚀 ~ onSubmit ~ data:", data);
+    };
     return (
         <main className="flex flex-col h-screen ">
             <div className="flex flex-col  h-[100%] gap-10 justify-center items-center">
@@ -91,11 +93,7 @@ export default function AccountCreation() {
                     </div>
 
                     <div className="flex flex-col items-center gap-2">
-                        <Button
-                            className="w-1/2 "
-                            onClick={() => navigate("")}
-                            type="submit"
-                        >
+                        <Button className="w-1/2 " type="submit">
                             Confirmer
                         </Button>
                     </div>
