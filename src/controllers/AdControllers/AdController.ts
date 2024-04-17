@@ -10,7 +10,7 @@ export class AdController {
     private adService = new AdService();
 
 
-    async createAd(req: Request, res: Response, next: Function): Promise<{ ad: Ad[], message: string }> {
+    async createAd(req: Request, res: Response, next: Function): Promise<{ ad: Ad, message: string }> {
 
         const createAdDTO = plainToClass(CreateAdDto, req.body);
 
@@ -19,7 +19,7 @@ export class AdController {
             throw new Error(JSON.stringify(errors));
         });
 
-        const ad: Ad[] = await this.adService.create(createAdDTO);
+        const ad: Ad = await this.adService.create(createAdDTO);
 
         return { ad, message: "nouveau annonce ajoutée" };
     }
@@ -29,7 +29,7 @@ export class AdController {
 
     async getAllAds(req: Request, res: Response, next: Function): Promise<{ ad: Ad[], message: string }> {
 
-        const ad: Ad[] = await this.adService.getAllAds(req.body);
+        const ad: Ad[] = await this.adService.getAllAds();
 
         return { ad, message: "Les annonces sont récupérées" };
     }
