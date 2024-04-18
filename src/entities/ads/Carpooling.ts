@@ -10,11 +10,32 @@ export class Carpooling {
     @JoinColumn()
     info_ad: Ad;
 
-    @Column({ type: "datetime" })
-    departure_time: number;
+    @Column()
+    infoAdId: number;
 
-    @Column({ type: "datetime" })
-    arrival_time: number;
+    @Column({ type: "date" })
+    departure_time: Date;
+
+    @Column({ type: "date" })
+    arrival_time: Date;
+
+    @Column({type:"longtext"})
+    departure_place: string;
+
+    @Column({ type: "float" })
+    departure_longitude: number;
+
+    @Column({ type: "float" })
+    departure_latitude: number;
+
+    @Column({type:"longtext"})
+    arrival_place: string;
+
+    @Column({ type: "float" })
+    arrival_longitude: number;
+
+    @Column({ type: "float" })
+    arrival_latitude: number;
 
     @Column({ type: "integer" })
     space_available: number;

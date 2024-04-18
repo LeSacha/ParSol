@@ -29,7 +29,7 @@ AppDataSource.initialize()
                     );
                     if (result instanceof Promise) {
                         result
-                            .then((result) =>
+                            .then((result) => 
                                 result !== null && result !== undefined
                                     ? res.send(result)
                                     : undefined

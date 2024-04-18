@@ -224,7 +224,7 @@ export const Routes = [
 
   {
       method: "post",
-      route: "/carpooling",
+      route: "/api/carpooling",
       controller: CarpoolingController,
       action: "createCarpooling"
   },

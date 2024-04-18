@@ -10,9 +10,7 @@ export class ChatService {
     private chatRepository = AppDataSource.getRepository(Chat);
     private userHasChatRepository = AppDataSource.getRepository(UserHasChat);
 
-    async getAll(userId){
-
-    }
+    async getAll(userId) {}
 
     async create({ name }: CreateChatDto) {
         const chat = this.chatRepository.create({ name });
@@ -38,13 +36,16 @@ export class ChatService {
     }
 
     async isUserInChat(userId: number, chatId: number) {
-        try {
-            await this.userHasChatRepository.findOneOrFail({
-                where: { user: { id: userId }, chat: { id: chatId } },
-            });
-            return true;
-        } catch (error) {
+        const user = await this.userHasChatRepository.findOne({
+            where: { userId, chatId},
+        });
+        console.log("🚀 ~ ChatService ~ isUserInChat ~ user:", user)
+        
+        
+        if (user===null) {
             return false;
+        } else {
+            return true;
         }
     }
 
@@ -52,7 +53,7 @@ export class ChatService {
     //     try {
     //         await Promise.all(userIds.map(async (userId) => {
     //             const userChats = await this.userHasChatRepository.find({ where: { userId } });
-    //         }));    
+    //         }));
     //         return true;
     //     } catch (error) {
     //         return false;
@@ -60,27 +61,26 @@ export class ChatService {
     // }
 
     async isChat(chatId: number) {
-        try {
-            await this.userHasChatRepository.findOneOrFail({
-                where: { chatId },
-            });
-            return true;
-        } catch (error) {
+        const chat = await this.chatRepository.findOne({
+            where: { id:chatId },
+        });
+        console.log("🚀 ~ ChatService ~ isChat ~ chat:", chat)        
+        if (chat === null) {
             return false;
+        } else {
+            return true;
         }
     }
 
-    async getChatListByUserId(userId:number){
-        const listOfChats =  await this.userHasChatRepository.find({
-            where:{ userId },
-            select:{chatId:true}
-        })
-        if (listOfChats.length===0) {
+    async getChatListByUserId(userId: number) {
+        const listOfChats = await this.userHasChatRepository.find({
+            where: { userId },
+            select: { chatId: true },
+        });
+        if (listOfChats.length === 0) {
             throw new NotFoundError("No chat found");
         }
-
-        const chatIds: number[] = listOfChats.map(chat => chat.chatId)
+        const chatIds: number[] = listOfChats.map((chat) => chat.chatId);
         return chatIds;
-
     }
 }

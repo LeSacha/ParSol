@@ -34,8 +34,8 @@ export class ChatController {
         res.status(200).json({
             message: `Chats de l'utilisateur ${userId}`,
             data: { chatList },
-            date: new Date(),})        
-
+            date: new Date(),
+        });
     }
 
     async create(req: Request, res: Response, next: Function) {
@@ -62,17 +62,18 @@ export class ChatController {
             const userHasChat: Promise<UserHasChat[]> = Promise.all(
                 createChatDto.users.map((user) => {
                     return this.chatService.createUserHasChat({
-                        chat: chat.id,
-                        user,
+                        chatId: chat.id,
+                        userId:user,
                     });
                 })
             );
 
-            return res.status(201).json({
+            res.status(201).json({
                 message: "Chat créé avec succès",
-                data: { chat, userHasChat },
-                date: new Date()
+                data: { chat },
+                date: new Date(),
             });
+            return ;
         } catch (err) {
             res.status(500).json({
                 message: err.message,
@@ -87,12 +88,13 @@ export class ChatController {
 
             //récupération de l'id du user dans le payload
             const userId: number = req.user.id;
+            console.log("🚀 ~ ChatController ~ read ~ userId:", userId)            
 
             //est ce que le chat existe ?
             const isChat = await this.chatService.isChat(+req.params.id);
             if (!isChat) {
-                res.status(404).json({ erreur: "Le chat n'existe pas" });
-                return;
+                res.status(404);
+                return { erreur: "Le chat n'existe pas" };
             }
 
             //le user a il l'autorisation de voir les messages du chat ?
@@ -100,17 +102,21 @@ export class ChatController {
                 userId,
                 +req.params.id
             );
+            console.log("isAuthorised",isAuthorised)
             if (!isAuthorised) {
-                return res.status(403).json({
+                 res.status(403)
+                 return{
                     erreur: "Vous n'avez pas l'autorisation d'accéder à ce chat",
-                });
+                };
             }
 
             // Récupéreration du chat par ID dans la bdd
             const chat: Chat = await this.chatService.getById(+req.params.id);
-            return res.status(200).json({ data: { chat }, date: new Date() });
+            res.status(200)
+            return { data: { chat }, date: new Date() };
         } catch (err) {
-            return res.status(500).json({ erreur: err.message });
+            res.status(500).json({ erreur: err.message })
+            return ;
         }
     }
 }

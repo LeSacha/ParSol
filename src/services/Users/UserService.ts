@@ -38,6 +38,7 @@ export class UserService {
                 select: {
                     email: true,
                     role: true,
+                    id:true,
                     password: true
                 }
             })
