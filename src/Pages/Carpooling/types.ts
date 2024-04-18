@@ -5,7 +5,7 @@ export enum AdsType {
   //+ les autres type
 }
 
-export type AdsComment = {
+export type Comment = {
   id: string;
   message: string;
   date: string;
@@ -17,7 +17,7 @@ export type AdsComment = {
   updated_at: string;
 };
 
-export type AdsCommentWithDates = {
+export type CommentWithDates = {
   id: string;
   message: string;
   date: Date;
@@ -29,83 +29,116 @@ export type AdsCommentWithDates = {
   updated_at: Date;
 };
 
-export type Ads = {
+export type Ad = {
   id: string;
   title?: string;
   type: AdsType.Carpooling;
-  isAvailable: boolean;
+  is_available: boolean;
   longitude?: number;
   latitude?: number;
   city?: string;
   description?: string;
   picture?: string;
-  info: CarpoolingInfo;
-  comments:AdsComment[];
-  userId: string;
-  userName: string;
+  comments:Comment[];
+  // userId: string;
+  // userName: string;
   created_at: string;
   updated_at: string;
 };
 
-export type AdsWithDates = {
+export type AdWithDates = {
   id: string;
   title?: string;
-  type: AdsType.Carpooling;
-  isAvailable: boolean;
+  type?: AdsType.Carpooling;
+  is_available?: boolean;
   longitude?: number;
   latitude?: number;
   city?: string;
   description?: string;
   picture?: string;
-  info: CarpoolingInfoWithDates;
-  comments:AdsCommentWithDates[];
-  userId: string;
-  userName: string;
+  comments:Comment[];
+  // userId: string;
+  // userName: string;
   created_at: Date;
   updated_at: Date;
 };
 
-export type CarpoolingInfo = {
-  id: string;
-  departure_time: string;
+export type Carpooling = {
+  id: number;
+  infoAdId:number;
+  info_ad: Ad;
+  departure_time?: string;
   arrival_time?: string;
-  place_departure?: string;
-  place_arrival?: string;
+  departure_place?: string;
+  departure_longitude?: number;
+  departure_latitude?: number;
+  arrival_place?: string;
+  arrival_longitude?: number;
+  arrival_latitude?: number;
   space_available?: number;
-  adsID: string;
   created_at: string;
   updated_at: string;
 };
 
-export type CarpoolingInfoForm = { 
-  date:string;
-  departure_time: string;
+export type CarpoolingForm = {
+  title?: string;
+  type?: AdsType.Carpooling;
+  is_available?: boolean;
+  longitude?: number;
+  latitude?: number;
+  city?: string;
+  description?: string;
+  picture?: string;
+  departure_time?: string;
   arrival_time?: string;
+  departure_place?: string;
+  departure_longitude?: number;
+  departure_latitude?: number;
+  arrival_place?: string;
+  arrival_longitude?: number;
+  arrival_latitude?: number;
   space_available?: number;
-  description?:string;
-  place_departure: string;
-  place_arrival: string;
+};
+export type RawCarpoolingForm = {
+  date?:string;
+  title?: string;
+  type?: AdsType.Carpooling;
+  is_available?: boolean;
+  longitude?: number;
+  latitude?: number;
+  city?: string;
+  description?: string;
+  picture?: string;
+  departure_time?: string;
+  arrival_time?: string;
+  departure_place?: string;
+  arrival_place?: string;
+  space_available?: number;
+};
 
-}
-
-export type CarpoolingInfoWithDates = {
-  id: string;
-  departure_time: Date;
+export type CarpoolingWithDates = {
+  id: number;
+  infoAdId:number;
+  info_ad: AdWithDates;
+  departure_time?: Date;
   arrival_time?: Date;
-  place_departure?: string;
-  place_arrival?: string;
+  departure_place?: string;
+  departure_longitude?: number;
+  departure_latitude?: number;
+  arrival_place?: string;
+  arrival_longitude?: number;
+  arrival_latitude?: number;
   space_available?: number;
-  adsID: string;
   created_at: Date;
   updated_at: Date;
 };
 
 export type Data = {
-  datas: Ads[];
+  datas: Ad[];
 };
 
-export type CommentsData = {
-    datas: AdsComment[];
+export type CommentData = {
+    datas: Comment[];
 }
 
 export type Filter = { 

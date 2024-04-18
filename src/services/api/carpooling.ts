@@ -1,130 +1,102 @@
-import { fakerCarpooling } from "../../Pages/Carpooling/fakerCarpooling";
+// import { fakerCarpooling } from "../../Pages/Carpooling/fakerCarpooling";
 import {
-    Ads,
-    AdsComment,
-    AdsWithDates,
+    Carpooling,
+    CarpoolingForm,
+    CarpoolingWithDates,
     Filter,
     addressFilter,
 } from "../../Pages/Carpooling/types";
 import { useAdressApi } from "../../hooks/useAdressApi";
-//const api= useApi();
+import { useApi } from "../../hooks/useApi";
+const api = useApi();
 const adressApi = useAdressApi();
 
-function dateCarpoolingAds(ads: Ads): AdsWithDates {
-    const dataTemp: AdsWithDates = {
-        ...ads,
-        created_at: new Date(ads.created_at),
-        updated_at: new Date(ads.updated_at),
-        info: {
-            ...ads.info,
-            created_at: new Date(ads.info.created_at),
-            updated_at: new Date(ads.info.updated_at),
-            departure_time: new Date(ads.info.departure_time),
-            arrival_time: ads.info.arrival_time
-                ? new Date(ads.info.arrival_time)
-                : undefined,
+function dateCarpoolingAd(ad: Carpooling): CarpoolingWithDates {
+    const dataTemp: CarpoolingWithDates = {
+        ...ad,
+        info_ad: {
+            ...ad.info_ad,
+            created_at: new Date(ad.info_ad.created_at),
+            updated_at: new Date(ad.info_ad.updated_at),
         },
-        comments: ads.comments.map((comment) => ({
-            ...comment,
-            created_at: new Date(comment.created_at),
-            updated_at: new Date(comment.updated_at),
-            date: new Date(comment.date),
-        })),
+        departure_time: ad.departure_time
+            ? new Date(ad.departure_time)
+            : undefined,
+        arrival_time: ad.arrival_time ? new Date(ad.arrival_time) : undefined,
+        created_at: new Date(ad.created_at),
+        updated_at: new Date(ad.updated_at),
     };
     return dataTemp;
 }
 
-export const getAddress = async (filter:addressFilter) => {
+export const getAddress = async (filter: addressFilter) => {
     const { data } = await adressApi.get("/", { params: filter });
     return data;
-  };
-
+};
+//             const commentsWithDate:AdsCommentWithDates[] = comments.map(adsComment=>dateAdsComments(adsComment))
+//             const data = {datas: commentsWithDate}
+//             return data;
 export async function getCarpoolingAds(filter: Filter) {
     try {
-        //const { data } = await api.get("todos");
-        let dataTemp: AdsWithDates[] = fakerCarpooling.datas.map((data) =>
-            dateCarpoolingAds(data)
+        const { data } = await api.get("/api/carpooling");
+        const datedData: CarpoolingWithDates[] = data.data.map(
+            (ad: Carpooling) => dateCarpoolingAd(ad)
         );
-        if (filter.userAds) {
-            dataTemp = dataTemp.filter(
-                (Ad) =>
-                    Ad.userId == "d605f973-ecb4-466d-ae3e-47fdbeb57f5e"
-            );
-        }
-        if (filter.place_departure) {
-            //TODO filtrage lieu de départ
-        }
-        if (filter.place_arrival) {
-            //TODO filtrage lieu d'arrivée
-        }
-        if (filter.departure_time) {
-            //Filtrage heure de départ "à partir de" 
-            dataTemp = dataTemp.filter(
-              (Ad) =>
-              filter.departure_time && Ad.info.departure_time > filter.departure_time
-          );
-        }
-        const data = { datas: dataTemp };
-        return data;
+        return { ...data, data: datedData };
     } catch (error) {
         console.log(error);
     }
 }
 
-// export async function getCarpoolingAds(filter: Filter) {
+// export async function getCarpoolingAdsById(id: string) {
 //     try {
 //         //const { data } = await api.get("todos");
-//         const dataTemp: AdsWithDates[] = fakerCarpooling.datas.map((data) =>
-//             dateCarpoolingAds(data)
-//         );
-//         if (filter.userAds) {
-//             const userAds: AdsWithDates[] = dataTemp.filter(
-//                 (userAd) =>
-//                     userAd.userId == "d605f973-ecb4-466d-ae3e-47fdbeb57f5e"
-//             );
-//             const data = { datas: userAds };
+//         const ad = fakerCarpooling.datas.find((ad) => ad.id == id);
+//         if (ad) {
+//             const adWithDate = dateCarpoolingAds(ad);
+//             const data = { datas: adWithDate };
 //             return data;
 //         } else {
-//             const data = { datas: dataTemp };
-//             return data;
+//             throw Error;
 //         }
 //     } catch (error) {
 //         console.log(error);
 //     }
 // }
-
 export async function getCarpoolingAdsById(id: string) {
     try {
-        //const { data } = await api.get("todos");
-        const ad = fakerCarpooling.datas.find((ad) => ad.id == id);
-        if (ad) {
-            const adWithDate = dateCarpoolingAds(ad);
-            const data = { datas: adWithDate };
-            return data;
-        } else {
-            throw Error;
-        }
+        const { data } = await api.get(`/api/carpooling/${id}`);
+        const datedData: CarpoolingWithDates = dateCarpoolingAd(data.data.ad);
+        console.log("🚀 ~ getCarpoolingAdsById ~ datedData:", datedData);
+
+        return { ...data, data: datedData };
     } catch (error) {
         console.log(error);
     }
 }
 
+export async function postCarpooling(data: CarpoolingForm) {
+    return api
+        .post<{ ad: Carpooling; message: string }>(`/api/carpooling`, data)
+        .then((data) => data.data);
+}
+
 export const postComment = async (
     adsId: string,
     userId: string,
-    comment: AdsComment
+    comment: Comment
 ) => {
-    try {
-        //const {data} = await api.post('users', user);
-        const ad = fakerCarpooling.datas.find((ad) => ad.id == adsId);
-        if (ad) {
-            // return data;
-        } else {
-            throw Error;
-        }
-    } catch (error) {
-        console.error("Une erreur s'est produite : ", error);
-    }
+    // try {
+    //     //const {data} = await api.post('users', user);
+    //     const ad = fakerCarpooling.datas.find((ad) => ad.id == adsId);
+    //     if (ad) {
+    //         // return data;
+    //     } else {
+    //         throw Error;
+    //     }
+    // } catch (error) {
+    //     console.error("Une erreur s'est produite : ", error);
+    // }
 };
 // export async function getCommentsByAdId(id: string) {
 //     try {

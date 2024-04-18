@@ -13,7 +13,6 @@ import {
   getAddress,
   getCarpoolingAdsById,
 } from "../../services/api/carpooling";
-import { CarpoolingInfoForm } from "./types";
 import { useEffect, useState } from "react";
 import { HiOutlineExclamationCircle } from "react-icons/hi";
 
@@ -36,7 +35,7 @@ export default function CarpoolingModifyPage() {
       arrival_time: "",
       place_arrival: "",
       place_departure: "",
-    } as CarpoolingInfoForm,
+    } 
   });
 
   const onSubmit = (data: any) => {

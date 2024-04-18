@@ -6,6 +6,7 @@ import { getCarpoolingAdsById } from "../../services/api/carpooling";
 import Comment from "../../components/Comment/Comment";
 import CommentForm from "../../components/Comment/CommentForm";
 import { HiOutlineExclamationCircle } from "react-icons/hi";
+import { CarpoolingWithDates } from "./types";
 
 export default function CarpoolingDetailsPage() {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ export default function CarpoolingDetailsPage() {
     queryFn: () => getCarpoolingAdsById(id || ""),
   });
 
-  const ad = data?.datas;
+  const ad:CarpoolingWithDates = data?.data;
 
   //console.log(ad);
 
@@ -30,9 +31,9 @@ export default function CarpoolingDetailsPage() {
               <div className="flex flex-col">
                 <span className="text-sm font-medium">Heure de départ</span>
                 <span className="text-lg font-semibold">
-                  {ad.info && ad.info.departure_time && (
+                  {ad && ad.departure_time && (
                     <span className="text-lg font-semibold">
-                      {ad.info.departure_time.toLocaleTimeString()}
+                      {ad.departure_time.toLocaleTimeString()}
                     </span>
                   )}
                 </span>
@@ -40,7 +41,7 @@ export default function CarpoolingDetailsPage() {
               <div className="flex flex-col">
                 <span className="text-sm font-medium">Places</span>
                 <span className="text-lg font-semibold">
-                  {ad.info.space_available}
+                  {ad.space_available}
                 </span>
               </div>
             </div>
@@ -49,29 +50,32 @@ export default function CarpoolingDetailsPage() {
               <div className="flex flex-col">
                 <span className="text-sm font-medium">Départ</span>
                 <span className="text-lg font-semibold">
-                  {ad.info.place_departure}
+                  {ad.departure_place}
                 </span>
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-medium">Arrivée</span>
                 <span className="text-lg font-semibold">
-                  {ad.info.place_arrival}
+                  {ad.arrival_place}
                 </span>
               </div>
             </div>
 
             <div className="mt-4">
               <span className="text-sm font-medium">Description</span>
-              <p className="text-base">{ad.description}</p>
+              <p className="text-base">{ad.info_ad.description}</p>
             </div>
 
             <div className="flex items-center mt-4 gap-4">
                 <img
-                  src={ad.picture}
+                  src={ad.info_ad.picture}
                   alt="Avatar"
                   className="h-10 w-10 rounded-full"
                 />
-                <span className="text-lg font-semibold">{ad.userName}</span>             
+                <span className="text-lg font-semibold">
+                  {/* {ad.userName} */}
+                  {`username${ad.infoAdId}`}
+                  </span>             
             </div>
             <div className="flex justify-between mt-4 gap-4">
                 <Button
@@ -85,8 +89,10 @@ export default function CarpoolingDetailsPage() {
                   Retour
                 </Button>
 
-                {data?.datas.userId ==
-                  "d605f973-ecb4-466d-ae3e-47fdbeb57f5e" && (
+                {1  //à modifier 
+                // ad.userId ==
+                //   "d605f973-ecb4-466d-ae3e-47fdbeb57f5e" 
+                  && (
                   <>
                     <Button
                       onClick={() => setOpenModal(true)}
@@ -138,8 +144,8 @@ export default function CarpoolingDetailsPage() {
         {id && <CommentForm adsId={id}></CommentForm>}
         <div className="flex flex-col max-w-md mx-auto gap-2 mt-4 md:min-w-full md:mx-0">
           {ad &&
-            ad.comments &&
-            ad.comments.map((comment, index) => {
+            ad.info_ad.comments &&
+            ad.info_ad.comments.map((comment, index) => {
               return <Comment key={index} comment={comment} />;
             })}
         </div>

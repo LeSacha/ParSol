@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getAddress, getCarpoolingAds } from "../../services/api/carpooling";
 import { queryClient } from "../../main";
-import { Filter, FormFilter } from "./types";
+import { CarpoolingWithDates, Filter, FormFilter } from "./types";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { HiOutlineExclamationCircle } from "react-icons/hi";
 
@@ -43,6 +43,8 @@ export default function CarpoolingListPage() {
         ],
         queryFn: () => getCarpoolingAds(filter),
     });
+    const ad:CarpoolingWithDates[] = data?.data
+
     // --------------------------------------------------------------
     // Address management
     // --------------------------------------------------------------
@@ -116,7 +118,7 @@ export default function CarpoolingListPage() {
     // --------------------------------------------------------------
 
     // Navigation
-    function goToDetails(id: string) {
+    function goToDetails(id: number) {
         queryClient.cancelQueries({ queryKey: ["carpooling", `id:${id}`] });
         navigate(`/carpooling/details/${id}`);
     }
@@ -125,7 +127,7 @@ export default function CarpoolingListPage() {
         navigate(`/carpooling/new`);
     }
 
-    function goToModifyCarpoolingAd(id: string) {
+    function goToModifyCarpoolingAd(id: number) {
         navigate(`/carpooling/modify/${id}`);
     }
 
@@ -308,39 +310,40 @@ export default function CarpoolingListPage() {
             <div className="flex flex-wrap justify-center gap-4">
                 {isSuccess &&
                     data &&
-                    data.datas.map((ad, index) => (
+                    ad.map((ad, index) => (
                         <Card key={index} className="w-full">
                             <div className="flex justify-between items-center">
                                 <div className="flex gap-4 items-center">
                                     <img
-                                        src={ad.picture}
+                                        src={ad.info_ad.picture}
                                         alt="Avatar"
                                         className="h-10 w-10 rounded-full"
                                     />
                                     <span className="text-lg font-semibold">
-                                        {ad.userName}
+                                        {/* {ad.userName} USERNAME A AJOUTER*/}
+                                        {`username${ad.infoAdId}`}
                                     </span>
                                 </div>
                                 <span className="text-lg font-semibold">
-                                    {ad.info && ad.info.departure_time && (
+                                    {ad && ad.departure_time && (
                                         <span className="text-lg font-semibold">
-                                            {ad.info.departure_time.toLocaleDateString()}
+                                            {ad.departure_time.toLocaleDateString()}
                                         </span>
                                     )}
                                 </span>
                                 <div>
                                     <span className="text-lg font-semibold">
-                                        {ad.info.space_available}
+                                        {ad.space_available}
                                     </span>
-                                    {(ad.info.space_available == 1 ||
-                                        ad.info.space_available == 0) && (
+                                    {(ad.space_available == 1 ||
+                                        ad.space_available == 0) && (
                                         <span className="text-sm font-medium ml-2">
                                             Place
                                         </span>
                                     )}
                                     {!(
-                                        ad.info.space_available === 1 ||
-                                        ad.info.space_available === 0
+                                        ad.space_available === 1 ||
+                                        ad.space_available === 0
                                     ) && (
                                         <span className="text-sm font-medium ml-2">
                                             Places
@@ -355,7 +358,7 @@ export default function CarpoolingListPage() {
                                         Départ
                                     </span>
                                     <span className="text-lg font-semibold">
-                                        {ad.info.place_departure}
+                                        {ad.departure_place}
                                     </span>
                                 </div>
                                 <div className="flex flex-col">
@@ -363,16 +366,16 @@ export default function CarpoolingListPage() {
                                         Arrivée
                                     </span>
                                     <span className="text-lg font-semibold">
-                                        {ad.info.place_arrival}
+                                        {ad.arrival_place}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="flex justify-between">
                                 <span className="text-lg font-semibold">
-                                    {ad.info && ad.info.departure_time && (
+                                    {ad && ad.departure_time && (
                                         <span className="text-lg font-semibold">
-                                            {ad.info.departure_time.toLocaleTimeString(
+                                            {ad.departure_time.toLocaleTimeString(
                                                 undefined,
                                                 {
                                                     hour: "2-digit",
@@ -384,9 +387,9 @@ export default function CarpoolingListPage() {
                                     )}
                                 </span>
                                 <span className="text-lg font-semibold">
-                                    {ad.info && ad.info.arrival_time && (
+                                    {ad && ad.arrival_time && (
                                         <span className="text-lg font-semibold">
-                                            {ad.info.arrival_time.toLocaleTimeString(
+                                            {ad.arrival_time.toLocaleTimeString(
                                                 undefined,
                                                 {
                                                     hour: "2-digit",
@@ -404,7 +407,7 @@ export default function CarpoolingListPage() {
                             >
                                 Détails
                             </Button>
-                            {ad.userId ==
+                            {/* {ad.userId ==
                                 "d605f973-ecb4-466d-ae3e-47fdbeb57f5e" && (
                                 <>
                                     <Button
@@ -418,7 +421,7 @@ export default function CarpoolingListPage() {
                                     </Button>
                                     
                                 </>
-                            )}
+                            )} */}
                         </Card>
                     ))}
             </div>
