@@ -46,7 +46,7 @@ export class CreateCarpoolingDto extends CreateAdDto {
     departure_time: string;
 
     @IsDateString()
-    arrival_time: string;
+    arrival_time: string; 
 
     @IsString()
     departure_place: string;
