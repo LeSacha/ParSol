@@ -80,6 +80,22 @@ export type Carpooling = {
   updated_at: string;
 };
 
+export type CarpoolingWithDates = {
+  id: number;
+  infoAdId:number;
+  info_ad: AdWithDates;
+  departure_time?: Date;
+  arrival_time?: Date;
+  departure_place?: string;
+  departure_longitude?: number;
+  departure_latitude?: number;
+  arrival_place?: string;
+  arrival_longitude?: number;
+  arrival_latitude?: number;
+  space_available?: number;
+  created_at: Date;
+  updated_at: Date;
+};
 export type CarpoolingForm = {
   title?: string;
   type?: AdsType.Carpooling;
@@ -116,22 +132,6 @@ export type RawCarpoolingForm = {
   space_available?: number;
 };
 
-export type CarpoolingWithDates = {
-  id: number;
-  infoAdId:number;
-  info_ad: AdWithDates;
-  departure_time?: Date;
-  arrival_time?: Date;
-  departure_place?: string;
-  departure_longitude?: number;
-  departure_latitude?: number;
-  arrival_place?: string;
-  arrival_longitude?: number;
-  arrival_latitude?: number;
-  space_available?: number;
-  created_at: Date;
-  updated_at: Date;
-};
 
 export type Data = {
   datas: Ad[];

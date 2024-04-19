@@ -42,15 +42,15 @@ export default function CarpoolingNewPage() {
     } = useForm({
         resolver: yupResolver(schema),
         defaultValues: {
-            date: "", // Valeur par défaut pour la date
-            title: "", // Valeur par défaut pour le titre
-            is_available: false, // Valeur par défaut pour is_available
-            departure_time: "", // Valeur par défaut pour l'heure de départ
-            arrival_time: "", // Valeur par défaut pour l'heure d'arrivée
-            departure_place: "", // Valeur par défaut pour le lieu de départ
-            arrival_place: "", // Valeur par défaut pour le lieu d'arrivée
-            space_available: 0, // Valeur par défaut pour le nombre de places disponibles
-            description: "", // Valeur par défaut pour la description
+            date: "", 
+            title: "",
+            is_available: false,
+            departure_time: "",
+            arrival_time: "",
+            departure_place: "",
+            arrival_place: "",
+            space_available: 0,
+            description: "", 
         },
     });
 
@@ -361,7 +361,6 @@ export default function CarpoolingNewPage() {
                                 {...register("description")}
                             />
                         </div>
-                        {/* Vous pouvez ajouter d'autres champs ici */}
                         <Button type="submit" className="m-auto w-48">
                             Publier mon annonce
                         </Button>

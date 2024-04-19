@@ -33,9 +33,7 @@ export const getAddress = async (filter: addressFilter) => {
     const { data } = await adressApi.get("/", { params: filter });
     return data;
 };
-//             const commentsWithDate:AdsCommentWithDates[] = comments.map(adsComment=>dateAdsComments(adsComment))
-//             const data = {datas: commentsWithDate}
-//             return data;
+
 export async function getCarpoolingAds(filter: Filter) {
     try {
         const { data } = await api.get("/api/carpooling");
@@ -63,12 +61,10 @@ export async function getCarpoolingAds(filter: Filter) {
 //         console.log(error);
 //     }
 // }
-export async function getCarpoolingAdsById(id: string) {
+export async function getCarpoolingAdsById(id: string){
     try {
         const { data } = await api.get(`/api/carpooling/${id}`);
         const datedData: CarpoolingWithDates = dateCarpoolingAd(data.data.ad);
-        console.log("🚀 ~ getCarpoolingAdsById ~ datedData:", datedData);
-
         return { ...data, data: datedData };
     } catch (error) {
         console.log(error);
