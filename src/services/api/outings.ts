@@ -1,116 +1,113 @@
 import { fakerMyOutings, fakerOutings } from "../../Pages/Outings/fakerOutings";
-import { OutingFilter } from "../../Pages/Outings/typesOuting";
+import { FormAddOuting, OutingFilter, OutingsWithDates } from "../../Pages/Outings/typesOuting";
+import { useApi } from "../../hooks/useApi";
 
-//Pour le général
+const api = useApi();
+
+
+// function dateOutingAd(ad: Outings): OutingsWithDates {
+//   const dataTemp: OutingsWithDates = {
+//     ...ad,
+//     start: ad.start ? new Date(ad.start) : undefined,
+//     end: ad.end ? new Date(ad.end) : undefined,
+//   };
+//   return dataTemp;
+// }
+
+// function dateOutingAd(ad: OutingFilter): OutingsWithDates {
+//   const dataTemp: OutingsWithDates = {
+//     ...ad,
+//     start: ad.start ? new Date(ad.start) : undefined,
+//   };
+//   return dataTemp;
+// }
+
+
 export async function getOutings(filter: OutingFilter) {
-    try {
-        let response = fakerOutings;
-        if (response) {
-            let filteredResponse = response.filter((elt) => {
-                // Filtrer par date 
-                const isDateMatch = filter.date === "" || elt.info.date.split("T")[0] === filter.date;
-                
-                // Filtrer par prix 
-                const isPriceMatch = filter.price === "" || elt.info.price === filter.price;
+  try {
+    const { data } = await api.get(`/api/outing`, { params: filter });
 
-                // Filtrer par le niveau scolaire
-                const isSchoolMatch = filter.school === "" || elt.info.school === filter.school;
+    console.log("🚀 ~ getOutings ~ filter:", filter);
+    console.log("test", data.outing);
 
-                return isDateMatch && isPriceMatch && isSchoolMatch;
-            });
-            
-            console.log(filteredResponse);
-            console.log(filter.date);
-            console.log(response);
-            console.log(filteredResponse);
-            return filteredResponse;
-        } else {
-            return response;
-        }
-    } catch (error) {
-        console.log(error);
-    }
+    return data.outing;
+  } catch (error) {
+    console.log(error);
+  }
 }
-
 
 //Pour le boutton détail
 export async function getOutingsById(id: string) {
-    try {
-        const response = fakerOutings.find((outing) => outing.id == id);     
-       if (response) {
-        return response;
-       } else{
-        throw Error
-       }
-       
-        
-    } catch (error) {
-        console.log(error);
-    }
+  try {
+    const { data } = await api.get(`/api/outing/${id}`);
+    console.log(data.data);
+
+    return data.data;
+  } catch (error) {
+    console.log(error);
+  }
 }
-
-
 
 //Pour MyOutings
 
 //Général
 export async function getMyOutings(filter: OutingFilter) {
-    try {
-        const response = fakerMyOutings;
-        if (response){
-            let filteredResponse = response.filter((elt) => {
-                // Filtrer par date 
-                const isDateMatch = filter.date === "" || elt.info.date.split("T")[0] === filter.date;
-                
-                // Filtrer par prix 
-                const isPriceMatch = filter.price === "" || elt.info.price === filter.price;
+  try {
+    const response = fakerMyOutings;
+    return response;
 
-                // Filtrer par le niveau scolaire
-                const isSchoolMatch = filter.school === "" || elt.info.school === filter.school;
-
-                return isDateMatch && isPriceMatch && isSchoolMatch;
-            });
-            
-            return filteredResponse;
-
-        } else{
-            return response;
-        }    
-      
-    } catch (error) {
-        console.log(error);
-    }
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 //Bouton modifier
 
 export async function getMyOutingsModify(id: string) {
-    try {
-        const response = fakerMyOutings.find((outing) => outing.id == id);     
-       if (response) {
-        return response;
-       } else{
-        throw Error
-       }  
-        
-    } catch (error) {
-        console.log(error);
+  try {
+    const response = fakerMyOutings.find((outing) => outing.id == id);
+    if (response) {
+      return response;
+    } else {
+      throw Error;
     }
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 //Bouton supprimer
 
 export async function DeleteMyOutings(id: string) {
-    try {
-        const indexToDelete = fakerMyOutings.findIndex(outing => outing.id === id);
-        if (indexToDelete !== -1) {
-            fakerMyOutings.splice(indexToDelete, 1);
-            return true;
-        } else {
-            throw new Error("La sortie spécifiée n'a pas été trouvée.");
-        }
-    } catch (error) {
-        console.log(error);
-        throw new Error("La suppression de la sortie a échoué.");
+  try {
+    const indexToDelete = fakerMyOutings.findIndex(
+      (outing) => outing.id === id
+    );
+    if (indexToDelete !== -1) {
+      fakerMyOutings.splice(indexToDelete, 1);
+      return true;
+    } else {
+      throw new Error("La sortie spécifiée n'a pas été trouvée.");
     }
+  } catch (error) {
+    console.log(error);
+    throw new Error("La suppression de la sortie a échoué.");
+  }
 }
+
+//add outing
+
+export async function addOutings(data: FormAddOuting) {
+  try {
+    // Ajout des valeurs manquante au input
+    const outingData = { ...data, type: "outing", is_available: true, longitude: 0, latitude:0 };
+
+    const response = await api.post(`/api/outing`, outingData);
+    console.log("Annonce ajoutée :", response.data.outing);
+    return response.data.outing;
+  } catch (error) {
+    console.error("Erreur lors de l'ajout de l'annonce :", error);
+    throw error;
+  }
+}
+

@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { OutingFilter } from "./typesOuting";
 
+
 export default function Outings() {
     const [buttonStatus, setButtonStatus] = useState(false);
     const navigate = useNavigate();
@@ -17,15 +18,7 @@ export default function Outings() {
         navigate(`/outings/myOutings`);
     };
 
-    console.log(fakerOutings);
-
-
-    const [filterInput, setFilterInput] = useState({
-        date: "",
-        price: "",
-        city: "",
-        school: ""
-    });
+    const [filterInput, setFilterInput] = useState({} as OutingFilter);
 
 
     const { data, isSuccess } = useQuery({
@@ -33,7 +26,7 @@ export default function Outings() {
         queryFn: () => getOutings(filterInput),
     });
 
-    function handleDetailClick(id: string) {
+    function handleDetailClick(id: number) {
         navigate(`/outings/${id}`);
     }
 
@@ -41,30 +34,25 @@ export default function Outings() {
         navigate(`/outings/add`);
     }
 
-
-
-    console.log(filterInput);
+    console.log("log du data :" + data);
 
     const { register, handleSubmit } = useForm({
-        defaultValues: {
-            date: "",
-            price: "",
-            city: "",
-            school: ""
-        } as OutingFilter
+        defaultValues: {} as OutingFilter
     });
 
     const onSubmit = (data: OutingFilter) => {
+        // const modifiedFilter = dateOutingAd(data);
         console.log(data);
 
         setFilterInput({
-            date: data.date,
+            start: data.start,
             price: data.price,
-            city: data.city,
-            school: data.school
+            schoolLevel: data.schoolLevel
         });
 
     };
+    console.log("🚀 ~ Outings ~ data:", data)
+
 
 
     return (
@@ -84,7 +72,7 @@ export default function Outings() {
                             <Label htmlFor="date" value="" />
                         </div>
                         <TextInput id="date" type="date" sizing="md"
-                            {...register("date")} />
+                            {...register("start")} />
                     </div>
 
                     <div className="max-w-md">
@@ -93,8 +81,8 @@ export default function Outings() {
                         </div>
                         <Select id="price"  {...register("price")}>
                             <option value={""}>Prix</option>
-                            <option>Gratuit</option>
-                            <option>Payant</option>
+                            <option value={"gratuit"}>Gratuit</option>
+                            <option value={"payant"}>Payant</option>
                         </Select>
                     </div>
 
@@ -102,22 +90,22 @@ export default function Outings() {
                         <div className="mb-2 block">
                             <Label htmlFor="city" value="" />
                         </div>
-                        <Select id="city" {...register("city")}>
+                        {/* <Select id="city" {...register("city")}>
                             <option value={""}>Lieu de la sortie</option>
                             <option>Autour de moi</option>
                             <option >Mon établissement</option>
                             <option>Ma ville</option>
-                        </Select>
+                        </Select> */}
                     </div>
 
                     <div className="max-w-md">
                         <div className="mb-2 block">
                             <Label htmlFor="school" value="" />
                         </div>
-                        <Select id="school" {...register("school")}>
+                        <Select id="school" {...register("schoolLevel")}>
                             <option value={""}>Niveau scolaire</option>
-                            <option>Primaire</option>
-                            <option>Collège</option>
+                            <option value={"primaire"}>Primaire</option>
+                            <option value={"collège"}>Collège</option>
                         </Select>
                     </div>
                 </div>
@@ -131,29 +119,26 @@ export default function Outings() {
             <div className="flex flex-wrap justify-center gap-4 m-auto">
                 {isSuccess && data?.map((outing: any, index: number) => (
                     <div key={index} className="">
-                        <Card className="w-[350px] h-full md:w-[450px]"
-
-
-                        >
-                            < img src={outing.picture} />
+                        <Card className="w-[350px] h-full md:w-[450px]">
+                            < img src={outing.info_ad.picture} />
                             <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                                {outing.title}
+                                {outing.info_ad.title}
                             </h5>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                {outing.description.length > 100
-                                    ? outing.description.substring(0, 100) +
+                                {outing.info_ad.description.length > 100
+                                    ? outing.info_ad.description.substring(0, 100) +
                                     "..."
-                                    : outing.description}
+                                    : outing.info_ad.description}
                             </p>
-                            <p>Niveau scolaire : {outing.info.school}</p>
-                            <p>Date: {outing.info.date.split("T")[0]}</p>
+                            <p>Niveau scolaire : {outing.schoolLevel}</p>
+                            <p>Date: {outing.start.split('T')[0].split('-').reverse().join('/') }</p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                Prix : {outing.info.price}
+                                Prix : {outing.price}
                             </p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                {outing.city} commence a :{" "}
-                                {outing.info.start_time}, fini a :{" "}
-                                {outing.info.end_time}
+                                Lieu : {outing.info_ad.city}
+                                {/* commence a :{" "}{outing.start}, fini a :{" "}
+                                {outing.end} */}
                             </p>
                             <Button gradientMonochrome="info"
                                 onClick={() => handleDetailClick(outing.id)}>
@@ -162,6 +147,7 @@ export default function Outings() {
                         </Card>
                     </div>
                 ))}
+
             </div>
         </>
     );

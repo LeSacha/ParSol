@@ -1,18 +1,41 @@
-export type FormData = {
-    title: string;
-    comment: string;
-    city: string;
-    school: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    price:string;
-    picture: string;
-  }
+export type FormAddOuting = {
+  title: string;
+  description: string;
+  city: string;
+  schoolLevel: outingLevel;
+  // date: string;
+  start: string; 
+  end: string; 
+  price: priceOuting;
+  picture?: string;
+};
 
-  export type OutingFilter={
-    date: string;
-    price: string;
-    city: string;
-    school: string
-  }
+
+// export type Outings = {
+//   price: priceOuting,
+//   schoolLevel: outingLevel,
+//   start: Date,
+//   end: Date
+// }
+
+export type OutingsWithDates = {
+  price: priceOuting,
+  schoolLevel: outingLevel,
+  start: Date,
+
+}
+
+export enum priceOuting {
+  gratuit = "gratuit",
+  payant = "payant",
+}
+export enum outingLevel {
+  primaire = "primaire",
+  college = "collège",
+}
+
+export type OutingFilter = {
+  start: Date;
+  price: priceOuting;
+  schoolLevel: outingLevel;
+};

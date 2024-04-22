@@ -12,7 +12,7 @@ export default function CarpoolingDetailsPage() {
 
     const { data, isSuccess } = useQuery({
         queryKey: ["carpooling", `id:${id}`],
-        queryFn: () => getComments(17 || ""),
+        queryFn: () => getComments(1 || ""),
     });
 
     const ad = data?.datas;

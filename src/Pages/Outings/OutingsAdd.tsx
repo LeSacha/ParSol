@@ -6,19 +6,22 @@ import { HiOutlineExclamationCircle } from 'react-icons/hi';
 import { useNavigate } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
+import { useQuery } from "@tanstack/react-query";
+import { addOutings } from "../../services/api/outings";
+import { FormAddOuting, outingLevel, priceOuting } from "./typesOuting";
 
 
 export default function OutingsAdd() {
 
     const schema = Yup.object().shape({
         title: Yup.string().required("Un titre est nécessaire."),
-        comment: Yup.string().min(8, "Le commentaire doit avoir au moins 8 caractères.").required(),
+        description: Yup.string().min(8, "Le commentaire doit avoir au moins 8 caractères.").required(),
         city: Yup.string().required("Une ville est nécessaire."),
-        school: Yup.string().required("Une école est nécessaire."),
-        date: Yup.string().required("Veuillez entrer une date."),
-        startTime: Yup.string().required("Veuillez entrer une heure de début."),
-        endTime: Yup.string().required("Veuillez entrer une heure de fin."),
-        price: Yup.string().required("Entrez un prix."),
+        schoolLevel: Yup.mixed<outingLevel>().required("Une école est nécessaire."),
+        // date: Yup.string().required("Veuillez entrer une date."),
+        start: Yup.string().required("Veuillez entrer une heure/une date de début."),
+        end: Yup.string().required("Veuillez entrer une heure/une date de fin."),
+        price: Yup.mixed<priceOuting>().required("Entrez un prix."),
         picture: Yup.string()
     })
 
@@ -28,13 +31,25 @@ export default function OutingsAdd() {
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver:yupResolver(schema)
     });
+    // const { data } = useQuery({
+    //     queryKey: ["outings"],
+    //     queryFn: () => addOutings(),
+    // });
 
- 
+    // function formatISODate(date: Date): string {
+    //     return date.toISOString();
+    //   }
+      
 
-    const onSubmit = ((value: any) => {
-        console.log(value);
-        navigate(`/outings/myOutings`);
-      });
+      const onSubmit = async (addOuting: FormAddOuting) => {
+        try {
+            const response = await addOutings(addOuting);
+            console.log("Annonce ajoutée :", response);
+            navigate(`/outings/myOutings`);
+        } catch (error) {
+            console.error("Erreur lors de l'ajout de l'annonce :", error);
+        }
+    };
       
 
     function clickBack() {
@@ -59,9 +74,9 @@ export default function OutingsAdd() {
                     <div className="max-w-md">
                         <div className="mb-2 block">
                             <Label htmlFor="comment" value="Description de la sortie" />
-                            {errors.comment && <p className="text-red-500">{errors.comment.message}</p>}
+                            {errors.description && <p className="text-red-500">{errors.description.message}</p>}
                         </div>
-                        <Textarea id="comment"  rows={4}  {...register("comment")} />
+                        <Textarea id="comment"  rows={4}  {...register("description")} />
                     </div>
 
                     <div>
@@ -75,39 +90,45 @@ export default function OutingsAdd() {
                     <div className="max-w-md">
                         <div className="mb-2 block">
                             <Label htmlFor="school" value="Niveau scolaire recommandé" />
-                            {errors.school && <p className="text-red-500">{errors.school.message}</p>}
+                            {errors.schoolLevel && <p className="text-red-500">{errors.schoolLevel.message}</p>}
                         </div>
-                        <Select id="school" required {...register("school")}>
-                            <option>Primaire</option>
-                            <option>Collège</option>
+                        <Select id="school" required {...register("schoolLevel")}>
+                            <option value={"primaire"}>Primaire</option>
+                            <option value={"collège"}>Collège</option>
                         </Select>
                     </div>
 
                     <div className="max-w-md">
                         <div className="mb-2 block">
-                            <Label htmlFor="date" value="Date" />
-                            {errors.date && <p className="text-red-500">{errors.date.message}</p>}
+                            <Label htmlFor="date" value="Dates / heures de début et de fin" />
+                            {errors.start && <p className="text-red-500">{errors.start.message}</p>}
+                            {errors.start && <p className="text-red-500">{errors.start.message}</p>}
                         </div>
-                        <TextInput id="date" type="date" sizing="md"  {...register("date")} />
+                        <TextInput id="start" type="datetime-local" sizing="md"  {...register("start")} />
+                        <br />
+                        <TextInput id="end" type="datetime-local" sizing="md"  {...register("end")} />
                     </div>
 
-                    <div>
+                    {/* <div>
                         <div className="mb-2 block">
                             <Label htmlFor="base" value="Heures de début et de fin" />
-                            {errors.startTime && <p className="text-red-500">{errors.startTime.message}</p>}
-                            {errors.endTime && <p className="text-red-500">{errors.endTime.message}</p>}
+                            {errors.start && <p className="text-red-500">{errors.start.message}</p>}
+                            {errors.end && <p className="text-red-500">{errors.end.message}</p>}
                         </div>
-                        <TextInput id="startTime" type="time" sizing="md" placeholder="Commence a 14h00...." {...register("startTime")} />
+                        <TextInput id="start" type="time" sizing="md" placeholder="Commence a 14h00...." {...register("start")} />
                         <br />
-                        <TextInput id="endTime" type="time" sizing="md" placeholder="Fini a 17h00...." {...register("endTime")} />
-                    </div>
+                        <TextInput id="end" type="time" sizing="md" placeholder="Fini a 17h00...." {...register("end")} />
+                    </div> */}
 
                     <div>
                         <div className="mb-2 block">
                             <Label htmlFor="base" value="Prix" />
                             {errors.price && <p className="text-red-500">{errors.price.message}</p>}
                         </div>
-                        <TextInput id="price" type="text" sizing="md" {...register("price")} />
+                        <Select id="price" required {...register("price")}>
+                            <option value={"gratuit"}>Gratuit</option>
+                            <option value={"payant"}>Payant</option>
+                        </Select>
                     </div>
 
                     <div id="fileUpload" className="max-w-md">

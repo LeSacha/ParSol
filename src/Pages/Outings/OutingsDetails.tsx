@@ -8,8 +8,6 @@ export default function OutingsDetails() {
     const { idOuting } = useParams();
     console.log(idOuting);
 
-
-
     const { data, isSuccess } = useQuery({
         queryKey: ["outings", `id:${idOuting}`],
         queryFn: () => getOutingsById(idOuting || ""),
@@ -26,22 +24,23 @@ export default function OutingsDetails() {
                     {isSuccess && data &&
                         <Card horizontal className="">
                             <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                                Sortie : {data.title}
+                                Sortie : {data.ad.info_ad.title}
                             </h5>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                Déscription : {data.description}
+                                Déscription : {data.ad.info_ad.description}
                             </p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                Niveau scolaire : {data.info.school}
+                                Niveau scolaire : {data.ad.schoolLevel}
                             </p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                Prix : {data.info.price}
+                                Prix : {data.ad.price}
                             </p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                Lieu : {data.city}
+                                Lieu : {data.ad.info_ad.city}
                             </p>
-                            <p> Commence à : {data.info.start_time}h, finit à : {data.info.end_time}h</p>
-                            <img src={data.picture} />
+                            <p>Date : { data.ad.start.split('T')[0].split('-').reverse().join('/')} jusqu'au { data.ad.end.split('T')[0].split('-').reverse().join('/') }</p>
+                            <p>Commence à : { data.ad.start.split('T')[1].slice(0, 5) }, finit à : { data.ad.end.split('T')[1].slice(0, 5) }</p>
+                            <img src={data.ad.info_ad.picture} />
                             <p>Espace commentaire</p>
                         </Card>
                     }
