@@ -1,4 +1,4 @@
-import { IsBoolean, IsDate, IsEnum, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
+import { IsBoolean, IsDate, IsDateString, IsEnum, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
 import { adType } from "../../entities/ads/Ad"
 import { tutoringLevel } from "../../entities/ads/Tutoring"
 
@@ -37,7 +37,6 @@ export class CreateAdDto {
 
     @IsString()
     picture: string
-
 }
 
 export class CreateCarpoolingDto {

@@ -27,15 +27,25 @@ export class AdController {
 
 
 
-    async getAllAds(req: Request, res: Response, next: Function): Promise<{ ad: Ad[], message: string }> {
+    async getAllAds(req: Request, res: Response, next: Function): Promise<{ ad: Ad[]; message: string }> {
+        try {
 
-        const ad: Ad[] = await this.adService.getAllAds();
+            const { title, created_at, type } = req.query;
+            console.log("🚀 ~ AdController ~ getAllAds ~ req.query:", req.query);
+            console.log("🚀 ~ AdController ~ getAllAds ~ { title, created_at, type }:", { title, created_at, type });
 
-        return { ad, message: "Les annonces sont récupérées" };
+            const ads: Ad[] = await this.adService.getAllAds(req.query);
+
+            return { ad: ads, message: "Les annonces sont récupérées" };
+        } catch (error) {
+
+            console.log(error);
+            res.send(error.message);
+        }
     }
 
 
-    async findAdById(req: Request, res: Response, next: Function): Promise<{ data: { ad: Partial<Ad[]> }, date: Date, message: string }> {
+    async findAdById(req: Request, res: Response, next: Function): Promise<{ data: { ad: Partial<Ad> }, date: Date, message: string }> {
         try {
             const ad = await this.adService.findAdById(+req.params.id);
             if (!ad || ad === undefined) {
@@ -100,7 +110,7 @@ export class AdController {
     }
 
 
-    async adUpdate(req: Request, res: Response, next: Function): Promise<{ data: { ad: Partial<Ad[]> }, message: string }> {
+    async adUpdate(req: Request, res: Response, next: Function): Promise<{ data: { ad: Partial<Ad> }, message: string }> {
         try {
             const id = +req.params.id; // ID => nombre
             await this.adService.update(id, req.body);
