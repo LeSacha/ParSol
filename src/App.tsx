@@ -29,6 +29,7 @@ import ParentCreation from './Pages/Authentication/ParentCreation'
 import MyOutings from './Pages/Outings/MyOutings';
 import MyOutingsModify from './Pages/Outings/MyOutingsModify';
 import Mailbox from './Pages/messaging/Mailbox';
+import Chat from './Pages/messaging/Chat';
 
 
 
@@ -36,7 +37,8 @@ import Mailbox from './Pages/messaging/Mailbox';
 function App() {
 
   return (
-    <>
+    <div className='h-screen flex flex-col'>
+
       <NavBar />
       <Routes>
         <Route path='/' element={<HomePage />} />
@@ -66,10 +68,11 @@ function App() {
         <Route path='/authentication/AssoConnection' element={<AssoConnection />} />
         <Route path='/authentication/ParentConnection' element={<ParentConnection />} />
         <Route path='/mailbox' element={<Mailbox />} />
+        <Route path='/mailbox/chat' element={ <Chat /> } />
       </Routes>
-      <FooterComponent />
+      <FooterComponent/>
       <ReactQueryDevtools initialIsOpen={false} />
-    </>
+    </div>
   );
 }
 
