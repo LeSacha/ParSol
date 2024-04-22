@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Card } from "flowbite-react";
-import DeleteModal from "../../components/Modal/DeleteModal";
-
+import DeleteModal from "../../components/Modal/Modal";
 
 export default function TutoringDetailPage() {
     const navigate = useNavigate();
@@ -16,7 +15,7 @@ export default function TutoringDetailPage() {
     const { data, isLoading, isError } = useQuery({
         queryKey: ["tutoring", idTutoring],
         queryFn: () => getTutoringById(idTutoring),
-    })
+    });
 
     useEffect(() => {
         async function getTutoring() {
@@ -38,7 +37,7 @@ export default function TutoringDetailPage() {
         <>
             <Card className="m-auto mt-8" imgSrc={tutoring.picture} horizontal>
                 <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                {tutoring.title}
+                    {tutoring.title}
                 </h5>
                 <div className=" flex justify-between font-normal text-gray-700 dark:text-gray-400">
                     <p>Date: {tutoring.created_at}</p>
@@ -46,7 +45,7 @@ export default function TutoringDetailPage() {
                 </div>
                 <div className="font-normal text-gray-700 dark:text-gray-400">
                     <p>Description :</p>
-                    <p >{tutoring.description}</p>
+                    <p>{tutoring.description}</p>
                 </div>
                 <div className="font-normal text-gray-700 dark:text-gray-400">
                     <p>Matière : {tutoring.info.subject}</p>
@@ -54,11 +53,27 @@ export default function TutoringDetailPage() {
                     <p>Disponibilité : {tutoring.info.disponibility}</p>
                 </div>
                 <div className="flex justify-center gap-4">
-                    <Button className="w-24" onClick={() => navigate(`/tutoring`)} >Retour</Button>
-                    <Button className="w-24" color="warning">Modifier</Button>
-                    <Button className="w-24" color="failure" onClick={() => setOpenModal(true)}>Supprimer</Button>
+                    <Button
+                        className="w-24"
+                        onClick={() => navigate(`/tutoring`)}
+                    >
+                        Retour
+                    </Button>
+                    <Button className="w-24" color="warning">
+                        Modifier
+                    </Button>
+                    <Button
+                        className="w-24"
+                        color="failure"
+                        onClick={() => setOpenModal(true)}
+                    >
+                        Supprimer
+                    </Button>
                 </div>
-                <DeleteModal openModal={openModal} setOpenModal={setOpenModal} />
+                <DeleteModal
+                    openModal={openModal}
+                    setOpenModal={setOpenModal}
+                />
             </Card>
         </>
     );

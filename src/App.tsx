@@ -35,6 +35,8 @@ import ChoicePage from "./Pages/Authentication/ChoicePage";
 import FirstPage from "./Pages/Authentication/FirstPage";
 import AccountCreation from "./Pages/Authentication/AccountCreation";
 import ForgottenPassword from "./Pages/Authentication/ForgottenPassword";
+import FormParentPage from "./Pages/Authentication/FormParentPage";
+import AddChildren from "./Pages/Authentication/AddChildren";
 
 function App() {
     return (
@@ -95,6 +97,14 @@ function App() {
                 <Route
                     path="/authentication/ForgottenPassword"
                     element={<ForgottenPassword />}
+                />
+                <Route
+                    path="/authentication/FormParent"
+                    element={<FormParentPage />}
+                />
+                <Route
+                    path="/authentication/addChildren"
+                    element={<AddChildren />}
                 />
             </Routes>
             <FooterComponent />
