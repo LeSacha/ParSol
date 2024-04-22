@@ -1,3 +1,4 @@
+import { contains } from "class-validator";
 import { CreateAdDto } from "../../controllers/DTO/createAdDto";
 import { AppDataSource } from "../../data-source";
 import { Ad } from "../../entities/ads/Ad";
@@ -27,8 +28,9 @@ export class AdService {
 
             const ad = await this.adRepository.find({
                 where: {
-                    id,
+                    id,                  
                 },
+
             })
             console.log(ad)
             return ad

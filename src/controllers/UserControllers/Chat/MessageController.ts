@@ -8,6 +8,7 @@ import { CreateMessageDto } from "./dto/createMessageDto";
 import { plainToClass } from "class-transformer";
 import { CreateChatDto } from "./dto/createChatDto";
 import { RequestwithUser } from "../../../type";
+import { BadRequestError, ForbiddenError, NotFoundError } from "../../../errors/errors";
 
 export class MessageController {
     private messageService = new MessageService();
@@ -26,8 +27,7 @@ export class MessageController {
 
             // les données du body sont valides ?
             await validateOrReject(createMessageDto).catch((errors) => {
-                throw new Error(JSON.stringify(errors));
-                //console.log('Promise rejected (validation failed). Errors: ', errors);
+                throw new BadRequestError(JSON.stringify(errors));
             });
 
             //est ce que le chat existe ?
@@ -35,8 +35,8 @@ export class MessageController {
                 createMessageDto.chatId
             );
             if (!isChat) {
-                res.status(404).json({ erreur: "Le chat n'existe pas" });
-                return;
+                throw new NotFoundError("Le chat n'existe pas")
+
             }
 
             //autorisation à publier dans le chat ?
@@ -45,10 +45,7 @@ export class MessageController {
                 createMessageDto.chatId
             );
             if (!isAuthorised) {
-                res.status(403).json({
-                    erreur: "Vous n'avez pas l'autorisation de supprimer ce message",
-                });
-                return;
+                throw new ForbiddenError("Vous n'avez pas l'autorisation de publier dans ce chat")
             }
 
             //enregistrement du message
@@ -82,10 +79,7 @@ export class MessageController {
 
         //autorisation à supprimer le message ?
         if (message.userId != userId) {
-            res.status(403).json({
-                erreur: "Vous n'avez pas l'autorisation de supprimer ce message",
-            });
-            return;
+            throw new ForbiddenError("Vous n'avez pas l'autorisation de supprimer ce message")
         }
         //suppression et confirmation suppression
         await this.messageService.delete(+req.params.id);

@@ -6,6 +6,8 @@ import { NotFoundError } from "../../../errors/errors";
 export class MessageService {
     private messageRepository = AppDataSource.getRepository(Message);
 
+    
+    
     async create(body: CreateMessageDto): Promise<Message> {
         const message = this.messageRepository.create(body);
         await this.messageRepository.save(message);

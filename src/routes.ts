@@ -14,6 +14,7 @@ import { SchoolController } from "./controllers/OtherControllers/SchoolControlle
 import { GradeController } from "./controllers/OtherControllers/GradeController";
 
 export const Routes = [
+    
   ////////////// USER
 //   {
 //       method: "post",
@@ -348,6 +349,13 @@ export const Routes = [
       controller: AuthController,
       action: "refreshToken",
   },
+  
+  {
+    method: "get",
+    route: "/auth/me",
+    controller: AuthController,
+    action: "getMe",
+},
   //PREMIER FORMULAIRE PARENT
 
   {
