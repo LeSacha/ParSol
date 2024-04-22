@@ -1,7 +1,7 @@
 import { contains } from "class-validator";
 import { CreateAdDto } from "../../controllers/DTO/createAdDto";
 import { AppDataSource } from "../../data-source";
-import { Ad } from "../../entities/ads/Ad";
+import { Ad, adType } from "../../entities/ads/Ad";
 import { Carpooling } from "../../entities/ads/Carpooling";
 import { Outing } from "../../entities/ads/Outing";
 import { Tutoring } from "../../entities/ads/Tutoring";
@@ -19,21 +19,37 @@ export class AdService {
         return await this.adRepository.save(this.adRepository.create(body))
     }
 
-    async getAllAds(): Promise<Ad[]> {
-        return await this.adRepository.find()
+    async getAllAds(query: { title?: string; created_at?: Date; type?: adType }): Promise<Ad[]> {
+        try {
+            const created_at = query.created_at ? new Date(query.created_at) : undefined;
+
+            const ads = await this.adRepository.find({
+                where: {
+                    title: query.title || undefined,
+                    created_at: created_at || undefined,
+                    type: query.type || undefined,
+                },
+            });
+
+            return ads;
+        } catch (error) {
+            // Gérez les erreurs de manière appropriée
+            throw error;
+        }
     }
 
-    async findAdById(id: number): Promise<Partial<Ad[]>> {
+    async findAdById(id: number): Promise<Ad> {
         try {
 
-            const ad = await this.adRepository.find({
+            return await this.adRepository.findOne({
                 where: {
                     id,                  
                 },
+                relations: {
+                    user: true,
+                }
 
             })
-            console.log(ad)
-            return ad
         } catch (err) {
             const message = err.message ? err.message : err;
             throw new Error(message)

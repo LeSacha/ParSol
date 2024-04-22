@@ -14,6 +14,7 @@ import { Carpooling } from "./Carpooling";
 import { Outing } from "./Outing";
 import { Tutoring } from "./Tutoring";
 import { Comment } from "../others/Comment";
+import { User } from "../users/user/User";
 // import { User } from "../users/user/parent/Parent";
 
 @Entity()
@@ -46,9 +47,9 @@ export class Ad {
     @Column({ type: "varchar", length: 75 })
     picture: string;
 
-    //@ManyToOne(() => User)
-    // @JoinColumn()
-    //userId: User
+    @ManyToOne(() => User, (user) => user.ad_info)
+    //@JoinColumn()
+    user: User
 
     @OneToOne(() => Carpooling, (carpooling) => (carpooling.info_ad))
     info_carpooling: Carpooling;
@@ -60,7 +61,7 @@ export class Ad {
     //@JoinColumn()
     info_tutoring: Tutoring
 
-    @OneToMany(()=> Comment, (comment)=>comment.ad)
+    @OneToMany(() => Comment, (comment) => comment.ad)
     comments: Comment[]
 
     @CreateDateColumn()

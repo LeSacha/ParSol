@@ -5,13 +5,14 @@ import { Parent } from "./parent/Parent";
 import { Message } from "../chat/Message";
 import { UserHasChat } from "../chat/UserHasChat";
 import { Comment } from "../../others/Comment";
+import { Ad } from "../../ads/Ad";
 
 export enum Role {
     PARENT = "parent",
     ASSOCIATION = "association",
 }
 
-@Entity() 
+@Entity()
 export class User {
     @PrimaryGeneratedColumn()
     id: number;
@@ -22,23 +23,26 @@ export class User {
     @Column({ type: "varchar", length: 70 })
     password: string;
 
-    @Column({type: "enum", enum: Role})
-    role: Role; 
+    @Column({ type: "enum", enum: Role })
+    role: Role;
 
     @OneToOne(() => Association, (asso) => asso.user)
-    info_asso: Association; 
-    
+    info_asso: Association;
 
-    @OneToOne(() => Parent, {onDelete: 'CASCADE',})
-    info_parent: Parent; 
+
+    @OneToOne(() => Parent, { onDelete: 'CASCADE', })
+    info_parent: Parent;
 
     @OneToMany(() => Message, (message) => message.chat)
-    messages: Message[]  
+    messages: Message[]
+
+    @OneToMany(() => Ad, (ad) => ad.user)
+    ad: Ad[]
 
     @OneToMany(() => UserHasChat, (userhaschat) => userhaschat.user)
-    chats: UserHasChat[]  
+    chats: UserHasChat[]
 
-    @OneToMany(()=> Comment, (comment)=> comment.user)
+    @OneToMany(() => Comment, (comment) => comment.user)
     comments: Comment[];
 
     @CreateDateColumn()
@@ -46,4 +50,5 @@ export class User {
 
     @UpdateDateColumn({ nullable: true })
     updated_at: Date;
+    ad_info: any;
 }
