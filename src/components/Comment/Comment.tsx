@@ -1,7 +1,7 @@
 import { Card } from "flowbite-react";
-import { AdsCommentWithDates } from "../../Pages/Carpooling/types";
+import { CommentWithDates } from "../../Pages/Carpooling/types";
 
-export default function Comment(props: { comment: AdsCommentWithDates }) {
+export default function Comment(props: { comment: CommentWithDates }) {
     const { comment } = props;
 
     return (

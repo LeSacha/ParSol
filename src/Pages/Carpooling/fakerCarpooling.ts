@@ -38,7 +38,7 @@
 //         updated_at: new Date().toISOString(),}
 // }
 
-// function createRandomCarpoolingAds(): Ads {
+// function createRandomCarpoolingAd(): Ad {
 //     const id = uuid();
 //     const numberOfComments:number = faker.number.int({min:3,max:7});
 //     return {

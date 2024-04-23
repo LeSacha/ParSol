@@ -114,6 +114,7 @@ export type CarpoolingForm = {
   arrival_longitude?: number;
   arrival_latitude?: number;
   space_available?: number;
+  userId:number;
 };
 export type RawCarpoolingForm = {
   date?:string;
@@ -142,14 +143,22 @@ export type CommentData = {
 }
 
 export type Filter = { 
-  place_departure?: string; //en pratique plutôt latitude logitude
-  place_arrival?: string;
+  place_departure?: {
+    name? : string,
+    longitude? : number,
+    latitude? : number, 
+  };
+  place_arrival?: {
+    name? : string,
+    longitude? : number,
+    latitude? : number, 
+  };
   departure_time?: Date;
   userAds?: boolean; 
 }
 
 export type FormFilter = { 
-  place_departure?: string; //en pratique plutôt latitude logitude
+  place_departure?: string; 
   place_arrival?: string;
   date?: string;
   time?:string;

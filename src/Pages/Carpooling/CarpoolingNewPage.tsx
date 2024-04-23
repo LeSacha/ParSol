@@ -94,6 +94,7 @@ export default function CarpoolingNewPage() {
             departure_latitude:coordinates1[1],
             arrival_longitude:coordinates2[0],
             arrival_latitude:coordinates2[1],
+            userId:2 // A MODIFIER !!! 
         };
         console.log("🚀 ~ onSubmit ~ dataToMutate:", dataToMutate)
 
@@ -114,8 +115,8 @@ export default function CarpoolingNewPage() {
     });
 
     /* 
-        Initialisation des variables d'état permettant d'
-        initialiser les valeurs de longitude latitude 
+        Initialisation des variables d'état permettant 
+        des valeurs de longitude latitude 
     */
     const [coordinates1, setCoordinates1] = useState([0,0]);
     const [coordinates2, setCoordinates2] = useState([0,0]);

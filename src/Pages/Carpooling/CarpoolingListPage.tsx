@@ -27,9 +27,6 @@ export default function CarpoolingListPage() {
     //Init ads filter
     const [filter, setFilter] = useState<Filter>({
         userAds: isButtonActive,
-        place_departure: undefined,
-        place_arrival: undefined,
-        departure_time: undefined,
     });
 
     // Init useQuery for ads list display
@@ -37,13 +34,13 @@ export default function CarpoolingListPage() {
         queryKey: [
             "carpooling",
             `userAds:${filter.userAds}`,
-            `place_departure:${filter.place_departure}`,
-            `place_arrival:${filter.place_arrival}`,
+            `place_departure:${filter.place_departure?.name}`,
+            `place_arrival:${filter.place_arrival?.name}`,
             `departure_time:${filter.departure_time}`,
         ],
         queryFn: () => getCarpoolingAds(filter),
     });
-    const ad:CarpoolingWithDates[] = data?.data
+    const ad: CarpoolingWithDates[] = data?.data;
 
     // --------------------------------------------------------------
     // Address management
@@ -61,12 +58,15 @@ export default function CarpoolingListPage() {
 
     /* 
         Initialisation des variables d'état permettant de : 
-        Stocker les adresses selectionnées : selectedAddress
         Afficher ou non la liste déroulante : selectStatus 
+        Stocker les valeurs de longitude et latitude de chaque adresse 
     */
 
     const [selectStatus, setSelectStatus] = useState<boolean>(false);
     const [selectStatus2, setSelectStatus2] = useState<boolean>(false);
+
+    const [coordinates1, setCoordinates1] = useState([0, 0]);
+    const [coordinates2, setCoordinates2] = useState([0, 0]);
 
     /* 
         Initialisation des fonctions pour la recherche d'adresse 
@@ -75,9 +75,10 @@ export default function CarpoolingListPage() {
         handleAddressChange : modifie la clef q du filtre 
         addressFilterX et affiche la liste déroulante. 
     */
-    const handleAddressSelect = (address: string) => {
+    const handleAddressSelect = (address: string, coordinates: number[]) => {
         setSelectStatus(true);
         setValue("place_departure", `${address}`);
+        setCoordinates1(coordinates);
     };
     const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = e.target.value;
@@ -88,9 +89,10 @@ export default function CarpoolingListPage() {
         setSelectStatus(false);
     };
 
-    const handleAddressSelect2 = (address: string) => {
+    const handleAddressSelect2 = (address: string, coordinates: number[]) => {
         setSelectStatus2(true);
         setValue("place_arrival", `${address}`);
+        setCoordinates2(coordinates);
     };
     const handleAddressChange2 = (e: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = e.target.value;
@@ -112,8 +114,6 @@ export default function CarpoolingListPage() {
         queryFn: () => getAddress(addressFilter2),
         enabled: addressFilter2.q.length > 3,
     });
-
-    //console.log("selectedAddress", selectedAddress);
 
     // --------------------------------------------------------------
 
@@ -144,26 +144,47 @@ export default function CarpoolingListPage() {
             time: "",
             place_departure: "",
             place_arrival: "",
-            userAds: undefined,
+            userAds: false,
         } as FormFilter,
     });
+
+    const defaultDate = new Date("1999-04-19T08:00:00").toISOString().slice(0, 10)
+    const defaultTime = "00:00";
+
     const onSubmit: SubmitHandler<FormFilter> = (data) => {
+        if (!data.date) {
+            data.date = defaultDate;
+        }
+        if (!data.time) {
+            data.time = defaultTime;
+        }
         const combinedDateTime = new Date(`${data.date}T${data.time}`);
         setFilter({
             ...filter,
-            place_departure: data.place_departure,
-            place_arrival: data.place_arrival,
+            place_departure: {
+                name: data.place_departure,
+                longitude: coordinates1[0],
+                latitude: coordinates1[1],
+            },
+            place_arrival: {
+                name: data.place_arrival,
+                longitude: coordinates2[0],
+                latitude: coordinates2[1],
+            },
             departure_time: combinedDateTime,
         });
-        console.log(filter);
+        console.log("filter", filter);
     };
 
     return (
         <div className="flex flex-col items-center mt-8">
             <div className="flex flex-col md:w-1/2 gap-y-2">
-                <Button gradientMonochrome="info" onClick={() => goToNewCarpoolingAd()}>
+                <Button
+                    gradientMonochrome="info"
+                    onClick={() => goToNewCarpoolingAd()}
+                >
                     + Publier une nouvelle annoncee
-                </Button> 
+                </Button>
                 <Card className="mb-4">
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div>
@@ -204,7 +225,10 @@ export default function CarpoolingListPage() {
                                                                 handleAddressSelect(
                                                                     feature
                                                                         .properties
-                                                                        .label
+                                                                        .label,
+                                                                    feature
+                                                                        .geometry
+                                                                        .coordinates
                                                                 )
                                                             }
                                                         >
@@ -255,7 +279,10 @@ export default function CarpoolingListPage() {
                                                                 handleAddressSelect2(
                                                                     feature
                                                                         .properties
-                                                                        .label
+                                                                        .label,
+                                                                    feature
+                                                                        .geometry
+                                                                        .coordinates
                                                                 )
                                                             }
                                                         >
@@ -294,14 +321,10 @@ export default function CarpoolingListPage() {
                                 >
                                     Afficher mes annonces
                                 </Button>
-                                <Button
-                                type="submit"
-                                gradientMonochrome="info"
-                            >
-                                Rechercher
-                            </Button>
+                                <Button type="submit" gradientMonochrome="info">
+                                    Rechercher
+                                </Button>
                             </div>
-
                         </div>
                     </form>
                 </Card>
@@ -418,7 +441,6 @@ export default function CarpoolingListPage() {
                                         {" "}
                                         Modifier
                                     </Button>
-                                    
                                 </>
                             )}
                         </Card>

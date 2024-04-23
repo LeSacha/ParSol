@@ -36,7 +36,7 @@ export const getAddress = async (filter: addressFilter) => {
 
 export async function getCarpoolingAds(filter: Filter) {
     try {
-        const { data } = await api.get("/api/carpooling");
+        const { data } = await api.get("/api/carpooling",{ params: filter });
         const datedData: CarpoolingWithDates[] = data.data.map(
             (ad: Carpooling) => dateCarpoolingAd(ad)
         );
