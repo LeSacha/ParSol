@@ -2,7 +2,7 @@ import { Button, Card, Label, Modal, TextInput } from "flowbite-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { getCarpoolingAdsById } from "../../services/api/carpooling";
+import { getCarpoolingAdsById, getComments } from "../../services/api/carpooling";
 import Comment from "../../components/Comment/Comment";
 import CommentForm from "../../components/Comment/CommentForm";
 import { HiOutlineExclamationCircle } from "react-icons/hi";

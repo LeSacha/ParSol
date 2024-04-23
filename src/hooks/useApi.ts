@@ -2,12 +2,15 @@ import axios, { AxiosInstance } from "axios";
 
 export function useApi() {
 
+    console.log("🚀 ~ useApi ~ baseURL:", import.meta.env.VITE_API_BASE_URL)
+
     //const headers = { 'Access-Control-Allow-Origin': '*' };
 
     const api: AxiosInstance = axios.create({
         baseURL: import.meta.env.VITE_API_BASE_URL,
         //headers
     })
+        
     
     //Passe ici juste avant l'envoi de la requête
     api.interceptors.request.use((config) => {

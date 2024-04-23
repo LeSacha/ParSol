@@ -1,46 +1,38 @@
-'use client';
+import { Button } from "flowbite-react";
 
-import { Button } from 'flowbite-react';
-
-
-import { Avatar } from 'flowbite-react';
-
-import { useNavigate } from 'react-router-dom';
-
-
+import { useNavigate } from "react-router-dom";
 
 export default function ChoicePage() {
+    const navigate = useNavigate();
 
-        
-  const navigate = useNavigate();
-  
-      
-  
+    return (
+        <body className="flex flex-col h-dvh ">
+            <main className="flex flex-col h-full justify-center  gap-20">
+                <div className="text-3xl text-center">PARENTS SOLIDAIRES</div>
+                <div className="flex h-30% justify-center"></div>
+                <div className="flex flex-row m-10 gap-20 max-h-70%  items-center justify-center">
+                    {/* Ici, il faut ajouter une condition afin de faire appel soit à un role parent soit à un role asso*/}
+                    <Button
+                        onClick={() =>
+                            navigate("/authentication/signup/parent")
+                        }
+                        className="h-[200px] w-[200px]"
+                        color="gray"
+                    >
+                        Je suis un parent
+                    </Button>
 
-  return (
-  
-    <body className="flex flex-col h-dvh ">
-    <main className="flex flex-col h-full justify-center  gap-20">
-    <div className="text-3xl text-center">PARENTS SOLIDAIRES</div>
-    <div className="flex h-30% justify-center">
-        
-    <Avatar img="" rounded bordered color="gray" className="h-[100px] w-[100px]" />
-        </div>
-    <div className="flex flex-row m-10 gap-20 max-h-70%  items-center justify-center"> 
-    
-      <Button onClick={() => navigate("/authentication/ParentCreation")}  className="h-[200px] w-[200px]" color="gray">Je suis un parent</Button>
-     
-      <Button onClick={() => navigate("/authentication/AssoCreation")} className="h-[200px] w-[200px]"  color="gray">Je suis une association</Button>
-     
-    </div>
-    </main>
-    </body>
-    
-  );
+                    <Button
+                        onClick={() =>
+                            navigate("/authentication/signup/association")
+                        }
+                        className="h-[200px] w-[200px]"
+                        color="gray"
+                    >
+                        Je suis une association
+                    </Button>
+                </div>
+            </main>
+        </body>
+    );
 }
-
-        
-        
-    
-
-
