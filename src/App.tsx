@@ -49,7 +49,7 @@ function App() {
         queryFn: () => getMe(),
         enabled:(localStorage.getItem("accessToken")!==null || localStorage.getItem("refreshToken")!==null)        
     });
-
+console.log(data)
 
     return (
         <div className="h-screen flex flex-col">
