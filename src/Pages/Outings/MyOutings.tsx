@@ -103,7 +103,8 @@ export default function MyOutings() {
             <div className="flex flex-wrap justify-center gap-4 m-auto">
                 {isSuccess && data?.map((outing: any, index: number) => (
                     <div key={index} className="">
-                        <Card imgSrc={outing.info_ad.picture} className="w-[350px] h-full md:w-[450px]">
+                        <Card className="w-[350px] h-full md:w-[450px]">
+                            <img src={outing.info_ad.picture} />
                             <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
                                 {outing.info_ad.title}
                             </h5>

@@ -79,22 +79,41 @@ export async function getMyOutingsModify(id: string) {
 
 //Bouton supprimer
 
+// export async function DeleteMyOutings(id: string) {
+//   try {
+//     const indexToDelete = fakerMyOutings.findIndex(
+//       (outing) => outing.id === id
+//     );
+//     if (indexToDelete !== -1) {
+//       fakerMyOutings.splice(indexToDelete, 1);
+//       return true;
+//     } else {
+//       throw new Error("La sortie spécifiée n'a pas été trouvée.");
+//     }
+//   } catch (error) {
+//     console.log(error);
+//     throw new Error("La suppression de la sortie a échoué.");
+//   }
+// }
+
+
 export async function DeleteMyOutings(id: string) {
   try {
-    const indexToDelete = fakerMyOutings.findIndex(
-      (outing) => outing.id === id
-    );
-    if (indexToDelete !== -1) {
-      fakerMyOutings.splice(indexToDelete, 1);
+    const response = await api.delete(`/api/outing/${id}`);
+    if (response.status === 200) {
       return true;
     } else {
-      throw new Error("La sortie spécifiée n'a pas été trouvée.");
+      throw new Error("La suppression de la sortie a échoué.");
     }
   } catch (error) {
     console.log(error);
     throw new Error("La suppression de la sortie a échoué.");
   }
 }
+
+
+
+
 
 //add outing
 
