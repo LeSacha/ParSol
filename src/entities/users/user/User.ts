@@ -5,6 +5,7 @@ import { Parent } from "./parent/Parent";
 import { Message } from "../chat/Message";
 import { UserHasChat } from "../chat/UserHasChat";
 import { Comment } from "../../others/Comment";
+import { Ad } from "../../ads/Ad";
 
 export enum Role {
     PARENT = "parent",
@@ -28,6 +29,10 @@ export class User {
     @OneToOne(() => Association, (asso) => asso.user)
     info_asso: Association; 
     
+    @OneToMany(() => Ad, (ad) => ad.user, {
+        cascade: true,
+    })
+    ads: Ad[];
 
     @OneToOne(() => Parent, {onDelete: 'CASCADE',})
     info_parent: Parent; 

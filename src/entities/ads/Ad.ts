@@ -14,6 +14,7 @@ import { Carpooling } from "./Carpooling";
 import { Outing } from "./Outing";
 import { Tutoring } from "./Tutoring";
 import { Comment } from "../others/Comment";
+import { User } from "../users/user/User";
 // import { User } from "../users/user/parent/Parent";
 
 @Entity()
@@ -43,12 +44,12 @@ export class Ad {
     @Column({ type: "longtext" })
     description: string;
 
-    @Column({ type: "varchar", length: 75 })
+    @Column({ type: "varchar", length: 175 })
     picture: string;
 
-    //@ManyToOne(() => User)
+    @ManyToOne(() => User)
     // @JoinColumn()
-    //userId: User
+    user: User
 
     @OneToOne(() => Carpooling, (carpooling) => (carpooling.info_ad))
     info_carpooling: Carpooling;

@@ -1,6 +1,16 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Ad } from "./Ad";
 
+export enum outingLevel {
+    primaire = "primaire",
+    college = "collège"
+}
+
+export enum priceOuting{
+    gratuit = "gratuit",
+    payant = "payant"
+}
+
 @Entity()
 export class Outing {
 
@@ -11,8 +21,8 @@ export class Outing {
     @JoinColumn()
     info_ad: Ad;
 
-    @Column({ type: "float" })
-    price: string;
+    @Column({ type: "varchar" })
+    price: priceOuting;
 
     @Column({ type: "datetime" })
     start: Date;
@@ -20,10 +30,13 @@ export class Outing {
     @Column({ type: "datetime" })
     end: Date;
 
+    @Column({ type: "varchar" })
+    schoolLevel: outingLevel;
+
     @CreateDateColumn()
     created_at: Date;
 
     @UpdateDateColumn()
-    updated_at: Date
+    updated_at: Date;
 
 }

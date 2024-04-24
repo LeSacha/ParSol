@@ -30,7 +30,7 @@ export class AdController {
     async getAllAds(req: Request, res: Response, next: Function): Promise<{ ad: Ad[], message: string }> {
 
         const ad: Ad[] = await this.adService.getAllAds(req.body);
-
+      
         return { ad, message: "Les annonces sont récupérées" };
     }
 

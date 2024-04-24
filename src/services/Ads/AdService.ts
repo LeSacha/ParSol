@@ -28,6 +28,10 @@ export class AdService {
                 where: {
                     id,
                 },
+                relations: {
+                  comments: true,
+                  user: true
+              }
             })
             console.log(ad)
             return ad
@@ -81,7 +85,6 @@ export class AdService {
                     info_tutoring: true,
                     info_outing: true,
                 }*/
-
             })
 
         } catch (err) {

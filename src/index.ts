@@ -20,7 +20,9 @@ AppDataSource.initialize()
         console.log("Data Source has been initialized!")
         Routes.forEach(route => {
             (app as any)[route.method](route.route,(req:Request, res:Response, next:Function)=>{
+                console.log("route called: ", route)
                 const result = (new route.controller)[route.action](req,res,next)
+
                 if( result instanceof Promise){
                     result.then(
                         result => result!== null && result !== undefined ? res.send(result): undefined

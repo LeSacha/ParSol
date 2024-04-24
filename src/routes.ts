@@ -290,6 +290,14 @@ export const Routes = [
       action: "OutingUpdate"
   },
 
+  //filtrer les outings
+//   {
+//     method: "get",
+//     route: "/api/outing",
+//     controller: OutingController,
+//     action: "getFilterOuting"
+// },
+
   ////////////// TUTORING
 
   {

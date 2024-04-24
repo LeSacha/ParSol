@@ -1,6 +1,7 @@
-import { IsBoolean, IsDate, IsEnum, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
+import { IsBoolean, IsDate, IsDateString, IsEnum, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
 import { adType } from "../../entities/ads/Ad"
 import { tutoringLevel } from "../../entities/ads/Tutoring"
+import { outingLevel, priceOuting } from "../../entities/ads/Outing"
 
 
 export class CreateAdDto {
@@ -68,20 +69,25 @@ export class CreateTutoringDto {
 
 }
 
-export class CreateOutingDto {
+export class CreateOutingDto extends CreateAdDto{
 
-    @IsString()
+    @IsEnum(["gratuit","payant"])
     @IsNotEmpty()
-    price: string
+    price: priceOuting
 
-    @IsDate()
+    // @IsDate()
+    @IsDateString()
     @IsNotEmpty()
     start: Date
 
-    @IsDate()
+    // @IsDate()
+    @IsDateString()
     @IsNotEmpty()
     end: Date
 
+    @IsEnum(["primaire","collège"])
+    @IsNotEmpty()
+    schoolLevel: outingLevel
 
 
 }
