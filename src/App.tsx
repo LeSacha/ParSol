@@ -49,16 +49,7 @@ function App() {
         queryFn: () => getMe(),
         enabled:(localStorage.getItem("accessToken")!==null || localStorage.getItem("refreshToken")!==null)        
     });
-    console.log(data);
 
-    // useEffect(() => {
-    //     if (!isSuccess) {
-    //         navigate("/authentication/signin");
-    //     }
-    //     else {
-    //         navigate("/");
-    //     }
-    // }, [isSuccess]);
 
     return (
         <div className="h-screen flex flex-col">
@@ -81,14 +72,6 @@ function App() {
                     <Route
                         path="/authentication/ForgottenPassword"
                         element={<ForgottenPassword />}
-                    />
-                    <Route
-                        path="/authentication/FormParent"
-                        element={<FormParentPage />}
-                    />
-                    <Route
-                        path="/authentication/addChildren"
-                        element={<AddChildren />}
                     />
                     <Route path="*" element={<Connection />}  /> 
 
@@ -157,6 +140,14 @@ function App() {
                         <Route path="/mailbox" element={<Mailbox />} />
                         <Route path="/mailbox/chat" element={<Chat />} />
                         <Route path="*" element={<NotFoundPage />} /> 
+                        <Route
+                        path="/authentication/FormParent"
+                        element={<FormParentPage />}
+                        />
+                        <Route
+                            path="/authentication/addChildren"
+                            element={<AddChildren />}
+                        />
 
                     </Routes>
                     <FooterComponent />
