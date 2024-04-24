@@ -11,11 +11,11 @@ export default function MyOutings() {
 
     const [filterMyOutings, setFilterMyOutings] = useState({} as OutingFilter);
 
-
+    const userId = 2
 
     const { data, isSuccess } = useQuery({
         queryKey: ["outings",filterMyOutings],
-        queryFn: () => getMyOutings(filterMyOutings),
+        queryFn: () => getMyOutings(filterMyOutings,userId),
     });
 
     const navigate = useNavigate();
@@ -37,7 +37,7 @@ export default function MyOutings() {
         setFilterMyOutings({
             start: data.start,
             price: data.price,
-            schoolLevel: data.schoolLevel
+            schoolLevel: data.schoolLevel,
         });
 
     };

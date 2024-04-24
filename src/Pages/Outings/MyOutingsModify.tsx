@@ -5,6 +5,7 @@ import { Button, Card, FileInput, Label, Modal, Select, TextInput, Textarea } fr
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
 import { HiOutlineExclamationCircle } from 'react-icons/hi';
+import  moment  from "moment";
 
 export default function MyOutingsModify() {
     const { idMyOuting } = useParams()
@@ -24,26 +25,15 @@ export default function MyOutingsModify() {
         console.log(data);
     };
 
-    const formatDateTime = (dateTime: string) => {
-        const date = new Date(dateTime);
-        const day = date.getDate();
-        const month = date.getMonth() + 1;
-        const year = date.getFullYear();
-        const hours = date.getHours();
-        const minutes = date.getMinutes();
-      
-        return `${day}/${month}/${year} ${hours}:${minutes}`;
-      };
 
     useEffect(() => {
         if (isSuccess && data) {
             setValue("title", data.ad.info_ad.title);
-            setValue("comment", data.ad.info_ad.description);
+            setValue("description", data.ad.info_ad.description);
             setValue("city", data.ad.info_ad.city);
             setValue("school", data.ad.schoolLevel);
-            setValue("start", formatDateTime(data.ad.start)); 
-            setValue("end", data.ad.end.split('T')[0] + 'T' + data.ad.end.split('T')[1]);
-            // setValue("endTime", data.info.end_time ? data.info.end_time.substring(0, 5) : "");
+            setValue("start",moment(data.ad.start).format('YYYY-MM-DDTHH:mm'));
+            setValue("end",moment(data.ad.end).format('YYYY-MM-DDTHH:mm'));
             setValue("price", data.ad.price)
             setValue("picture", data.ad.info_ad.picture)
         }
@@ -53,11 +43,6 @@ export default function MyOutingsModify() {
     function handleBackClick() {
         navigate(`/outings/myOutings`);
     }
-
-    /*function handleDeletClick() {
-       delete({register("city")})
-        
-    }*/
 
     const removeData = async () => {
         if (idMyOuting) {
@@ -131,7 +116,7 @@ export default function MyOutingsModify() {
                                     </div>
                                     <TextInput
                                         id="start"
-                                        type="datetime"
+                                        type="datetime-local"
                                         sizing="md"
                                         {...register("start")} />
                                     <br />

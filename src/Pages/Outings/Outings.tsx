@@ -13,13 +13,14 @@ export default function Outings() {
     const [buttonStatus, setButtonStatus] = useState(false);
     const navigate = useNavigate();
 
+
+
+    const [filterInput, setFilterInput] = useState({} as OutingFilter);
+    
     const handleMyOutingsClick = () => {
         setButtonStatus(!buttonStatus);
         navigate(`/outings/myOutings`);
     };
-
-    const [filterInput, setFilterInput] = useState({} as OutingFilter);
-
 
     const { data, isSuccess } = useQuery({
         queryKey: ["outings", filterInput],

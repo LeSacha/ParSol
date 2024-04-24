@@ -51,9 +51,9 @@ export async function getOutingsById(id: string) {
 //Pour MyOutings
 
 //Général
-export async function getMyOutings(filter: OutingFilter) {
+export async function getMyOutings(filter: OutingFilter, userId: number) {
   try {
-    const { data } = await api.get(`/api/outing`, { params: filter });
+    const { data } = await api.get(`/api/outing`,  { params: { ...filter, userId } });
 
     console.log("🚀 ~ getOutings ~ filter:", filter);
     console.log("test", data.outing);
@@ -99,7 +99,7 @@ export async function getMyOutingsModify(id: string) {
 
 export async function DeleteMyOutings(id: string) {
   try {
-    const response = await api.delete(`/api/outing/${id}`);
+    const response = await api.delete(`/api/ad/outing/${id}`);
     if (response.status === 200) {
       return true;
     } else {
