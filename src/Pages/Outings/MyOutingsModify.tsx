@@ -24,17 +24,28 @@ export default function MyOutingsModify() {
         console.log(data);
     };
 
+    const formatDateTime = (dateTime: string) => {
+        const date = new Date(dateTime);
+        const day = date.getDate();
+        const month = date.getMonth() + 1;
+        const year = date.getFullYear();
+        const hours = date.getHours();
+        const minutes = date.getMinutes();
+      
+        return `${day}/${month}/${year} ${hours}:${minutes}`;
+      };
+
     useEffect(() => {
         if (isSuccess && data) {
-            setValue("title", data.title);
-            setValue("comment", data.description);
-            setValue("city", data.city);
-            setValue("school", data.info.school);
-            setValue("date", data.info.date ? data.info.date.toString().split("T")[0] : "");
-            setValue("startTime", data.info.start_time ? data.info.start_time.substring(0, 5) : "");
-            setValue("endTime", data.info.end_time ? data.info.end_time.substring(0, 5) : "");
-            setValue("price", data.info.price)
-            setValue("picture", data.picture)
+            setValue("title", data.ad.info_ad.title);
+            setValue("comment", data.ad.info_ad.description);
+            setValue("city", data.ad.info_ad.city);
+            setValue("school", data.ad.schoolLevel);
+            setValue("start", formatDateTime(data.ad.start)); 
+            setValue("end", data.ad.end.split('T')[0] + 'T' + data.ad.end.split('T')[1]);
+            // setValue("endTime", data.info.end_time ? data.info.end_time.substring(0, 5) : "");
+            setValue("price", data.ad.price)
+            setValue("picture", data.ad.info_ad.picture)
         }
     }, [isSuccess, data, setValue])
 
@@ -84,12 +95,12 @@ export default function MyOutingsModify() {
 
                                 <div className="max-w-md">
                                     <div className="mb-2 block">
-                                        <Label htmlFor="comment" value="Description de la sortie" />
+                                        <Label htmlFor="description" value="Description de la sortie" />
                                     </div>
-                                    <Textarea id="comment"
+                                    <Textarea id="description"
                                         rows={4}
                                         placeholder="Déscription"
-                                        {...register("comment")} />
+                                        {...register("description")} />
                                 </div>
 
                                 <div>
@@ -109,23 +120,29 @@ export default function MyOutingsModify() {
                                         <Label htmlFor="school" value="Niveau scolaire recommandé" />
                                     </div>
                                     <Select id="school" {...register("school")}>
-                                        <option>Primaire</option>
-                                        <option>Collège</option>
+                                        <option value={"primaire"}>Primaire</option>
+                                        <option value={"collège"}>Collège</option>
                                     </Select>
                                 </div>
 
                                 <div className="max-w-md">
                                     <div className="mb-2 block">
-                                        <Label htmlFor="date" value="Date" />
+                                        <Label htmlFor="date" value="Dates / heures de début et de fin" />
                                     </div>
                                     <TextInput
-                                        id="date"
-                                        type="date"
+                                        id="start"
+                                        type="datetime"
                                         sizing="md"
-                                        {...register("date")} />
+                                        {...register("start")} />
+                                    <br />
+                                    <TextInput
+                                        id="end"
+                                        type="datetime-local"
+                                        sizing="md"
+                                        {...register("end")} />
                                 </div>
 
-                                <div>
+                                {/* <div>
                                     <div className="mb-2 block">
                                         <Label htmlFor="base" value="Heures de début et de fin" />
                                     </div>
@@ -140,15 +157,15 @@ export default function MyOutingsModify() {
                                         type="time"
                                         sizing="md"
                                         {...register("endTime")} />
-                                </div>
+                                </div> */}
 
                                 <div>
                                     <div className="mb-2 block">
                                         <Label htmlFor="base" value="Prix" />
                                     </div>
-                                    <Select id="school"  {...register("price")}>
-                                        <option>Payant</option>
-                                        <option>Gratuit</option>
+                                    <Select id="price"  {...register("price")}>
+                                        <option value={"gratuit"}>Payant</option>
+                                        <option value={"payant"}>Gratuit</option>
                                     </Select>
                                 </div>
 

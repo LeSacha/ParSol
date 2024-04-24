@@ -49,7 +49,19 @@ export default function OutingsAdd() {
         } catch (error) {
             console.error("Erreur lors de l'ajout de l'annonce :", error);
         }
+
+        // Object.keys(addOuting).forEach((key) => {
+        //     formData.append(key, additionalData[key]);
+        //   });
+
     };
+
+
+    // POUR PICTURE
+    // const fileHandler = (file: any) => {
+    //    console.log(file);
+    //    FileSystemFileEntry(file.target.files[0]) 
+    //     };
       
 
     function clickBack() {
@@ -137,6 +149,23 @@ export default function OutingsAdd() {
                         </div>
                         <FileInput id="picture" helperText="La photo est falcutative" {...register("picture")} />
                     </div>
+                    {/* <Controller
+                                control={control}
+                                name="picture"
+                                render={({ field: { onChange, value } }) => (
+                                    <FileInput
+                                    id="picture"                                        
+                                        type="text"
+                                        helperText="La photo est falcutative"
+                                        onChange={(e) => {
+                                            onChange(e);
+                                            fileHandler(e);
+                                        }}
+                                        value={value}
+                                    />
+                                )}
+                            /> */}
+
                     <Button gradientMonochrome="info" type="submit" > <HiPlus /> Ajouter</Button>
 
                     <Button onClick={() => setOpenModal(true)} color="failure">Annuler</Button>

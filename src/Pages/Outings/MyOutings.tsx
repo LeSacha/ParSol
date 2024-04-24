@@ -4,24 +4,17 @@ import { Button, Card, Label, Select, TextInput } from "flowbite-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { OutingFilter } from "./typesOuting";
 
 export default function MyOutings() {
 
 
-    const [filterMyOutings, setFilterMyOutings] = useState({
-        date: "",
-        price: "",
-        city: "",
-        school: ""
-    });
+    const [filterMyOutings, setFilterMyOutings] = useState({} as OutingFilter);
 
 
 
     const { data, isSuccess } = useQuery({
-        queryKey: [
-            "outings",
-            filterMyOutings
-        ],
+        queryKey: ["outings",filterMyOutings],
         queryFn: () => getMyOutings(filterMyOutings),
     });
 
@@ -30,29 +23,28 @@ export default function MyOutings() {
         navigate(`/outings/myOutings/${id}`);
     }
 
-    function handleBackClick(){
+    function handleBackClick() {
         navigate(`/outings`)
     }
 
-    const { register, handleSubmit } = useForm();
+    const { register, handleSubmit } = useForm({
+        defaultValues: {} as OutingFilter
+    });
 
-    const onSubmit = (data: any) => {
+    const onSubmit = (data: OutingFilter) => {
         console.log(data);
-        const priceFilter = data.price === "Gratuit" || data.price === "Payant" ? data.price : "";
-        const schoolFilter = data.school === "Primaire" || data.school === "Collège" ? data.school : "";
 
         setFilterMyOutings({
-            date: data.date,
-            price: priceFilter,
-            city: data.city,
-            school: schoolFilter
+            start: data.start,
+            price: data.price,
+            schoolLevel: data.schoolLevel
         });
 
     };
 
     return (
         <>
-              <div className="mt-2 flex justify-between ml-2 mr-2">
+            <div className="mt-2 flex justify-between ml-2 mr-2">
                 <Button gradientMonochrome="info" onClick={handleBackClick}>Retour</Button>
             </div>
             <h1 className="text-4xl font-bold text-center mt-1">Mes sorties</h1>
@@ -64,8 +56,8 @@ export default function MyOutings() {
                             <div className="mb-2 block">
                                 <Label htmlFor="date" value="" />
                             </div>
-                            <TextInput id="date" type="date" sizing="md"
-                                {...register("date")} />
+                            <TextInput id="start" type="date" sizing="md"
+                                {...register("start")} />
                         </div>
 
                         <div className="max-w-md">
@@ -83,19 +75,19 @@ export default function MyOutings() {
                             <div className="mb-2 block">
                                 <Label htmlFor="localisation" value="" />
                             </div>
-                            <Select id="localisation" {...register("localisation")}>
+                            {/* <Select id="localisation" {...register("localisation")}>
                                 <option value={""}>Lieu de la sortie</option>
                                 <option>Autour de moi</option>
                                 <option >Mon établissement</option>
                                 <option>Ma ville</option>
-                            </Select>
+                            </Select> */}
                         </div>
 
                         <div className="max-w-md">
                             <div className="mb-2 block">
                                 <Label htmlFor="school" value="" />
                             </div>
-                            <Select id="school" {...register("school")}>
+                            <Select id="school" {...register("schoolLevel")}>
                                 <option value={""}>Niveau scolaire</option>
                                 <option>Primaire</option>
                                 <option>Collège</option>
@@ -109,29 +101,31 @@ export default function MyOutings() {
                 </div>
             </form>
             <div className="flex flex-wrap justify-center gap-4 m-auto">
-                {data?.map((outing: any, index: number) => (
+                {isSuccess && data?.map((outing: any, index: number) => (
                     <div key={index} className="">
-                        <Card imgSrc={outing.picture} className="w-[350px] h-full md:w-[450px]">
+                        <Card imgSrc={outing.info_ad.picture} className="w-[350px] h-full md:w-[450px]">
                             <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                                {outing.title}
+                                {outing.info_ad.title}
                             </h5>
 
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                {outing.description.length > 100 ? outing.description.substring(0, 100) + "..." : outing.description}
+                                {outing.info_ad.description.length > 100 ? outing.info_ad.description.substring(0, 100) + "..." : outing.info_ad.description}
                             </p>
 
-                            <p>Niveau scolaire : {outing.info.school}</p>
+                            <p>Niveau scolaire : {outing.schoolLevel}</p>
 
-                            <p>Date: {outing.info.date.split("T")[0]}</p>
+                            <p>Date: {outing.start.split('T')[0].split('-').reverse().join('/') }</p>
 
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                Prix : {outing.info.price}
+                                Prix : {outing.price}
                             </p>
 
                             <p className="font-normal text-gray-700 dark:text-gray-400">
-                                {outing.city} commence a : {outing.info.start_time}h, fini a : {outing.info.end_time}h
+                                Lieu : {outing.info_ad.city}
+                                {/* commence a :{" "}{outing.start}, fini a :{" "}
+                                {outing.end} */}
                             </p>
-                            
+
                             <Button gradientMonochrome="info" onClick={() => handleModifyClick(outing.id)}>Modifier</Button>
                         </Card>
                     </div>

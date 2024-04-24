@@ -53,9 +53,12 @@ export async function getOutingsById(id: string) {
 //Général
 export async function getMyOutings(filter: OutingFilter) {
   try {
-    const response = fakerMyOutings;
-    return response;
+    const { data } = await api.get(`/api/outing`, { params: filter });
 
+    console.log("🚀 ~ getOutings ~ filter:", filter);
+    console.log("test", data.outing);
+
+    return data.outing;
   } catch (error) {
     console.log(error);
   }
@@ -65,12 +68,10 @@ export async function getMyOutings(filter: OutingFilter) {
 
 export async function getMyOutingsModify(id: string) {
   try {
-    const response = fakerMyOutings.find((outing) => outing.id == id);
-    if (response) {
-      return response;
-    } else {
-      throw Error;
-    }
+    const { data } = await api.get(`/api/outing/${id}`);
+    console.log(data.data);
+
+    return data.data;
   } catch (error) {
     console.log(error);
   }
