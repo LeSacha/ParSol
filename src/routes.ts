@@ -52,6 +52,12 @@ export const Routes = [
       controller: UserController,
       action: "delete"
   },
+  {
+    method: "get",
+    route: "/api/me",
+    controller: UserController,
+    action: "me",
+},
   ////////////// ASSO
   {
       method: "post",

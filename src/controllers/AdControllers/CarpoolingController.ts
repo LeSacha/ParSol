@@ -4,6 +4,7 @@ import { CapoolingAdService } from "../../services/Ads/CarpoolingAdService";
 import { plainToClass } from "class-transformer";
 import { validateOrReject } from "class-validator";
 import { CreateCarpoolingDto } from "../DTO/createAdDto";
+import { CarpoolingFilter } from "../../type";
 
 export class CarpoolingController {
 
@@ -27,7 +28,9 @@ export class CarpoolingController {
 
     async getAllCarpoolings(req: Request, res: Response, next: Function){
 
-        const ad: Carpooling[] = await this.carpoolingadService.getAllCarpooling(req.body);
+        const filter : CarpoolingFilter= req.query; 
+
+        const ad: Carpooling[] = await this.carpoolingadService.getAllCarpooling(filter);
 
         return { data:ad, message: "Les annonces sont récupérées" };
     }

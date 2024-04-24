@@ -47,9 +47,11 @@ export class Ad {
     @Column({ type: "varchar", length: 75 })
     picture: string;
 
-    @ManyToOne(() => User, (user) => user.ad_info)
-    //@JoinColumn()
+    @ManyToOne(() => User, (user) => user.ad)
     user: User
+
+    @Column()
+    userId:number
 
     @OneToOne(() => Carpooling, (carpooling) => (carpooling.info_ad))
     info_carpooling: Carpooling;

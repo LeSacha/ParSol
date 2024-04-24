@@ -13,10 +13,10 @@ export class Carpooling {
     @Column()
     infoAdId: number;
 
-    @Column({ type: "date" })
+    @Column({ type: "datetime" })
     departure_time: Date;
 
-    @Column({ type: "date" })
+    @Column({ type: "datetime" })
     arrival_time: Date;
 
     @Column({type:"longtext"})

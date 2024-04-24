@@ -29,7 +29,6 @@ export class User {
     @OneToOne(() => Association, (asso) => asso.user)
     info_asso: Association;
 
-
     @OneToOne(() => Parent, { onDelete: 'CASCADE', })
     info_parent: Parent;
 
@@ -50,5 +49,4 @@ export class User {
 
     @UpdateDateColumn({ nullable: true })
     updated_at: Date;
-    ad_info: any;
 }

@@ -45,7 +45,7 @@ export class AuthController {
   //register // signup
   async register(req: Request, res: Response, next: Function) {
     try {
-      console.log(req.body);
+      // console.log(req.body);
       //Vérifier si le mail existe
       const user = await this.userService.getByEmail(req.body.email);
       if (user) {
@@ -54,7 +54,7 @@ export class AuthController {
       //hash mdp
       //stocker user avec mdp hash
       req.body.password = await bcrypt.hash(req.body.password, 10);
-      console.log(req.body);
+      // console.log(req.body);
       // create user form
       const new_user = await this.userService.create(req.body);
       //return user

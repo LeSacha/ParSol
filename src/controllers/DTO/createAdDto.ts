@@ -1,4 +1,4 @@
-import { IsBoolean, IsDate, IsDateString, IsEnum, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
+import { IsBoolean, IsDate, IsDateString, IsEnum, IsLatitude, IsLongitude, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
 import { adType } from "../../entities/ads/Ad"
 import { tutoringLevel } from "../../entities/ads/Tutoring"
 
@@ -67,6 +67,9 @@ export class CreateCarpoolingDto extends CreateAdDto {
 
     @IsNumber()
     space_available: number;
+
+    @IsNumber()
+    userId: number;
 
 } 
 
