@@ -1,4 +1,5 @@
 import axios, { AxiosInstance } from "axios";
+import { refreshTokenn } from "../services/api/auth";
 
 export function useApi() {
 
@@ -15,8 +16,8 @@ export function useApi() {
     //Passe ici juste avant l'envoi de la requête
     api.interceptors.request.use((config) => {
         //Ajouter le Token dans le header
-        // const token = localStorage.getItem("accessToken");
-        const token =  import.meta.env.VITE_TOKEN
+        const token = localStorage.getItem("accessToken");
+        // const token =  import.meta.env.VITE_TOKEN
         console.log("🚀 ~ api.interceptors.request.use ~ token:", token)
         //const token = "coucou"
         token ? config.headers['Authorization'] = "Bearer "+ token : ''
@@ -26,24 +27,55 @@ export function useApi() {
     //Passe ici juste à la reception de la requête
     api.interceptors.response.use(
 
-        (response) => response,
+        (response:any) => response,
 
-        async (error) => {
+        async (error:any) => {
 
             if(error.response && error.response.status === 401) { 
-                // Récupérer le Refresh Token dans le localstorage
-                // On va ajouter dans le header le RefreshToken
-                // On envoi la requête http://localhost:3000/refreshToken
-                // Stocker les RefreshToken en localtorage
-                // On ajoute le nouveau token dans le header
-                // On rappelle la requête originel
+
+
+                const originalRequest = error.config;
+                // pour éviter boucle infinie du refreshToken
+                if (!originalRequest._retry) {
+                    originalRequest._retry = true;
+                }
+                
+                // Récupérer le RefreshToken dans le localstorage
+                const refreshToken = localStorage.getItem('refreshToken');               
+                
+                if (refreshToken) { 
+                    try {                    
+                        // On va l'ajouter le token dans le Header      
+
+                        const result = await refreshTokenn();
+
+                        localStorage.setItem('accessToken', result.data.tokens.accessToken);
+                        localStorage.setItem('refreshToken', result.data.tokens.refreshToken);
+
+                        originalRequest.headers['Authorization'] = 'Bearer' + result.data.tokens.accessToken;
+
+                        return axios(originalRequest);
+                        
+                    } catch (error) {
+                        localStorage.removeItem('accessToken');
+                        localStorage.removeItem('refreshToken');
+                        console.log(error)
+                        window.location.href="/authentication/signin";
+                    }
+
+
+
+                } else {
+                    window.location.href="/authentication/signin";
+                }
+             
             }
 
-            if(error.response && error.response.status === 500) { }
-
+            if(error.response && error.response.status === 500) {                
+            }
+            
             return Promise.reject(error)
         }
-
     )
 
     return api;

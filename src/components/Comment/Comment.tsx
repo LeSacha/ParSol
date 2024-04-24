@@ -1,8 +1,9 @@
 import { Card } from "flowbite-react";
-import { CommentWithDates } from "../../Pages/Carpooling/types";
+import { CommentType } from "../../Pages/Carpooling/types";
 
-export default function Comment(props: { comment: CommentWithDates }) {
+export default function Comment(props: { comment: CommentType }) {
     const { comment } = props;
+    const datedComment = new Date(comment.created_at).toLocaleDateString();
 
     return (
         <Card className="">
@@ -14,7 +15,7 @@ export default function Comment(props: { comment: CommentWithDates }) {
                 />
                 <div className="flex flex-col">
                     <span className="text-gray-500">
-                        {comment.created_at.toLocaleDateString()}
+                        {datedComment}
                     </span>
                     <span className="text-gray-800 font-semibold">
                         {comment.userName}

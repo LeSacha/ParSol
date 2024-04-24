@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, redirect, useNavigate } from "react-router-dom";
 import "./App.css";
 
 import Outings from "./Pages/Outings/Outings";
@@ -37,77 +37,131 @@ import AccountCreation from "./Pages/Authentication/AccountCreation";
 import ForgottenPassword from "./Pages/Authentication/ForgottenPassword";
 import FormParentPage from "./Pages/Authentication/FormParentPage";
 import AddChildren from "./Pages/Authentication/AddChildren";
+import { useContext, useEffect } from "react";
+import { UserContext } from "./contexts/userContext";
+import { useQuery } from "@tanstack/react-query";
+import { getMe } from "./services/api/user";
 
 function App() {
+    const navigate = useNavigate();
+    const { data, isSuccess } = useQuery({
+        queryKey: [`userMe`],
+        queryFn: () => getMe(),
+        enabled:(localStorage.getItem("accessToken")!==null || localStorage.getItem("refreshToken")!==null)        
+    });
+    console.log(data);
+
+    // useEffect(() => {
+    //     if (!isSuccess) {
+    //         navigate("/authentication/signin");
+    //     }
+    //     else {
+    //         navigate("/");
+    //     }
+    // }, [isSuccess]);
+
     return (
         <div className="h-screen flex flex-col">
-            <NavBar />
-            <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/carpooling" element={<CarpoolingListPage />} />
-                <Route path="/carpooling/new" element={<CarpoolingNewPage />} />
-                <Route
-                    path="/carpooling/details/:id"
-                    element={<CarpoolingDetailsPage />}
-                />
-                <Route
-                    path="/carpooling/modify/:id"
-                    element={<CarpoolingModifyPage />}
-                />
-                <Route path="/outings" element={<Outings />} />
-                <Route path="/outings/add" element={<OutingsAdd />} />
-                <Route path="/outings/myOutings" element={<MyOutings />} />
-                <Route
-                    path="/outings/myOutings/:idMyOuting"
-                    element={<MyOutingsModify />}
-                />
-                <Route path="/outings/:idOuting" element={<OutingsDetails />} />
-                <Route path="/tutoring" element={<Tutoring />} />
-                <Route
-                    path="/tutoring/details/:idTutoring"
-                    element={<TutoringDetailPage />}
-                />
-                <Route path="/tutoring/add" element={<TutoringNewAddPage />} />
-                <Route path="/ads" element={<Ads />} />
-                <Route path="/ads/createAds" element={<AdsCreatePage />} />
-                <Route path="/ads/modifyAds" element={<AdsModifyPage />} />
-                <Route
-                    path="/ads/adsdetails/:idAd"
-                    element={<AdsDetailsPage />}
-                />
-                <Route
-                    path="/ads/adsresponse/:idAd"
-                    element={<AdsResponse />}
-                />
-                <Route path="*" element={<NotFoundPage />} />
+            {!isSuccess ? (
+                <Routes>
+                    {" "}
+                    <Route path="/authentication" element={<FirstPage />} />
+                    <Route
+                        path="/authentication/ChoicePage"
+                        element={<ChoicePage />}
+                    />
+                    <Route
+                        path="/authentication/signup/:role"
+                        element={<AccountCreation />}
+                    />
+                    <Route
+                        path="/authentication/signin"
+                        element={<Connection />}
+                    />
+                    <Route
+                        path="/authentication/ForgottenPassword"
+                        element={<ForgottenPassword />}
+                    />
+                    <Route
+                        path="/authentication/FormParent"
+                        element={<FormParentPage />}
+                    />
+                    <Route
+                        path="/authentication/addChildren"
+                        element={<AddChildren />}
+                    />
+                    <Route path="*" element={<Connection />}  /> 
 
-                <Route path="/mailbox" element={<Mailbox />} />
-                <Route path="/mailbox/chat" element={<Chat />} />
-                <Route path="/authentication" element={<FirstPage />} />
-                <Route
-                    path="/authentication/ChoicePage"
-                    element={<ChoicePage />}
-                />
+                </Routes>
+            ) : (
+                 <UserContext.Provider value={data}>
+                    <NavBar />
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route
+                            path="/carpooling"
+                            element={<CarpoolingListPage />}
+                        />
+                        <Route
+                            path="/carpooling/new"
+                            element={<CarpoolingNewPage />}
+                        />
+                        <Route
+                            path="/carpooling/details/:id"
+                            element={<CarpoolingDetailsPage />}
+                        />
+                        <Route
+                            path="/carpooling/modify/:id"
+                            element={<CarpoolingModifyPage />}
+                        />
+                        <Route path="/outings" element={<Outings />} />
+                        <Route path="/outings/add" element={<OutingsAdd />} />
+                        <Route
+                            path="/outings/myOutings"
+                            element={<MyOutings />}
+                        />
+                        <Route
+                            path="/outings/myOutings/:idMyOuting"
+                            element={<MyOutingsModify />}
+                        />
+                        <Route
+                            path="/outings/:idOuting"
+                            element={<OutingsDetails />}
+                        />
+                        <Route path="/tutoring" element={<Tutoring />} />
+                        <Route
+                            path="/tutoring/details/:idTutoring"
+                            element={<TutoringDetailPage />}
+                        />
+                        <Route
+                            path="/tutoring/add"
+                            element={<TutoringNewAddPage />}
+                        />
+                        <Route path="/ads" element={<Ads />} />
+                        <Route
+                            path="/ads/createAds"
+                            element={<AdsCreatePage />}
+                        />
+                        <Route
+                            path="/ads/modifyAds"
+                            element={<AdsModifyPage />}
+                        />
+                        <Route
+                            path="/ads/adsdetails/:idAd"
+                            element={<AdsDetailsPage />}
+                        />
+                        <Route
+                            path="/ads/adsresponse/:idAd"
+                            element={<AdsResponse />}
+                        />
+                        <Route path="/mailbox" element={<Mailbox />} />
+                        <Route path="/mailbox/chat" element={<Chat />} />
+                        <Route path="*" element={<NotFoundPage />} /> 
 
-                <Route
-                    path="/authentication/signup/:role"
-                    element={<AccountCreation />}
-                />
-                <Route path="/authentication/signin" element={<Connection />} />
-                <Route
-                    path="/authentication/ForgottenPassword"
-                    element={<ForgottenPassword />}
-                />
-                <Route
-                    path="/authentication/FormParent"
-                    element={<FormParentPage />}
-                />
-                <Route
-                    path="/authentication/addChildren"
-                    element={<AddChildren />}
-                />
-            </Routes>
-            <FooterComponent />
+                    </Routes>
+                    <FooterComponent />
+                    </UserContext.Provider>
+            )}
             <ReactQueryDevtools initialIsOpen={false} />
         </div>
     );

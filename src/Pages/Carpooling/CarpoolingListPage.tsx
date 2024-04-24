@@ -1,15 +1,16 @@
 import { Button, Card, Modal, TextInput } from "flowbite-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getAddress, getCarpoolingAds } from "../../services/api/carpooling";
 import { queryClient } from "../../main";
 import { CarpoolingWithDates, Filter, FormFilter } from "./types";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
-import { HiOutlineExclamationCircle } from "react-icons/hi";
+import { UserContext } from "../../contexts/userContext";
 
 export default function CarpoolingListPage() {
     const navigate = useNavigate();
+    const me = useContext(UserContext)
 
     //Modal init
     const [openModal, setOpenModal] = useState(false);
@@ -430,7 +431,7 @@ export default function CarpoolingListPage() {
                             >
                                 Détails
                             </Button>
-                            {1 && (
+                            {me && me.id===ad.info_ad.userId && (
                                 <>
                                     <Button
                                         onClick={() =>

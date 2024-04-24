@@ -8,15 +8,17 @@ import {
 } from "react-hook-form";
 import { getAddress, postCarpooling } from "../../services/api/carpooling";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { AdsType, CarpoolingForm, RawCarpoolingForm } from "./types";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { queryClient } from "../../main";
 import { useNavigate } from "react-router-dom";
+import { UserContext } from "../../contexts/userContext";
 
 export default function CarpoolingNewPage() {
     const navigate = useNavigate();
+    const me = useContext(UserContext)
 
     const schema = yup.object().shape({
         date: yup.string().required("La date est requise"),
@@ -94,7 +96,7 @@ export default function CarpoolingNewPage() {
             departure_latitude:coordinates1[1],
             arrival_longitude:coordinates2[0],
             arrival_latitude:coordinates2[1],
-            userId:2 // A MODIFIER !!! 
+            userId:me?.id // à gérer dans le back 
         };
         console.log("🚀 ~ onSubmit ~ dataToMutate:", dataToMutate)
 

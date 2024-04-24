@@ -5,7 +5,7 @@ export enum AdsType {
   //+ les autres type
 }
 
-export type Comment = {
+export type CommentType = {
   id: string;
   message: string;
   date: string;
@@ -13,21 +13,10 @@ export type Comment = {
   //userId:string, au lieu de mettre userID, je mets direct le nom et l'avatar du user pour des raisons pratiques
   userName: string;
   userPicture: string;
-  created_at: string;
-  updated_at: string;
+  created_at: string|Date;
+  updated_at: string|Date;
 };
 
-export type CommentWithDates = {
-  id: string;
-  message: string;
-  date: Date;
-  adsId: string;
-  //userId: string;
-  userName: string;
-  userPicture: string;
-  created_at: Date;
-  updated_at: Date;
-};
 
 export type Ad = {
   id: string;
@@ -39,9 +28,8 @@ export type Ad = {
   city?: string;
   description?: string;
   picture?: string;
-  comments:Comment[];
-  // userId: string;
-  // userName: string;
+  comments:CommentType[];
+  userId: number;
   created_at: string;
   updated_at: string;
 };
@@ -56,9 +44,8 @@ export type AdWithDates = {
   city?: string;
   description?: string;
   picture?: string;
-  comments:Comment[];
-  // userId: string;
-  // userName: string;
+  comments:CommentType[]; 
+  userId: number;
   created_at: Date;
   updated_at: Date;
 };
