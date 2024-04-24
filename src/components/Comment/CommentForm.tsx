@@ -1,8 +1,6 @@
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
 import { Button, Label, TextInput, Textarea } from "flowbite-react";
 import { postComment } from '../../services/api/carpooling';
-import { AdsComment } from '../../Pages/Carpooling/types';
 
 export default function CommentForm(props: { adsId: string }) {
     const { adsId } = props;
@@ -11,7 +9,7 @@ export default function CommentForm(props: { adsId: string }) {
     const onSubmit = async (data:any) => { //A MODIFIER, pas de ANY 
             console.log(data)
             // FONCTION POST
-            postComment(adsId,"fefe",data); //fonction a update pour poster un comment dans faker 
+            postComment(adsId,"le commentaire",data); //fonction a update pour poster un comment dans faker 
             // RESET FORMULAIRE 
             reset();
         } 

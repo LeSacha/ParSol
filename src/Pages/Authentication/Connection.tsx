@@ -37,11 +37,13 @@ export default function ConnectionPage() {
 
             //Stocke dans le local storage avec clé nommée accessToken
             const newToken = localStorage.setItem("accessToken", tokenResponse);
+            localStorage.setItem("refreshToken", response.refreshToken);
             console.log(newToken);
 
             //Stocker les infos de l'utilisateur connecté soit dans le localStorage soit dans le useContext
 
             //Tester si response.user.isCompleted. Si ok, orientez vers la page profil sinon envoyer vers formulaire.
+            if(response.token){navigate("/")}
             //Si user.role = parent => formparent / asso => formasso
         } catch (error) {
             console.log(error);
