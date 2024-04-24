@@ -47,9 +47,11 @@ export class Ad {
     @Column({ type: "varchar", length: 175 })
     picture: string;
 
-    @ManyToOne(() => User)
-    // @JoinColumn()
+    @ManyToOne(() => User, (user) => user.ad)
     user: User
+
+    @Column()
+    userId:number
 
     @OneToOne(() => Carpooling, (carpooling) => (carpooling.info_ad))
     info_carpooling: Carpooling;
@@ -61,7 +63,7 @@ export class Ad {
     //@JoinColumn()
     info_tutoring: Tutoring
 
-    @OneToMany(()=> Comment, (comment)=>comment.ad)
+    @OneToMany(() => Comment, (comment) => comment.ad)
     comments: Comment[]
 
     @CreateDateColumn()

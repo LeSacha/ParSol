@@ -1,4 +1,4 @@
-import { IsBoolean, IsDate, IsDateString, IsEnum, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
+import { IsBoolean, IsDate, IsDateString, IsEnum, IsLatitude, IsLongitude, IsNotEmpty, IsNumber, IsString, MaxLength, MinLength } from "class-validator"
 import { adType } from "../../entities/ads/Ad"
 import { tutoringLevel } from "../../entities/ads/Tutoring"
 import { outingLevel, priceOuting } from "../../entities/ads/Outing"
@@ -38,24 +38,42 @@ export class CreateAdDto {
 
     @IsString()
     picture: string
-
 }
 
-export class CreateCarpoolingDto {
+export class CreateCarpoolingDto extends CreateAdDto {
+
+    @IsDateString()
+    departure_time: string;
+
+    @IsDateString()
+    arrival_time: string; 
+
+    @IsString()
+    departure_place: string;
+
+    @IsLongitude()
+    departure_longitude: number;
+
+    @IsLatitude()
+    departure_latitude: number;
+
+    @IsString()
+    arrival_place: string;
+
+    @IsLongitude()
+    arrival_longitude: number;
+
+    @IsLatitude()
+    arrival_latitude: number;
 
     @IsNumber()
-    @IsNotEmpty()
-    departure_time: number
+    space_available: number;
 
     @IsNumber()
-    @IsNotEmpty()
-    arrival_time: number
+    userId: number;
 
-    @IsNumber()
-    @IsNotEmpty()
-    space_available: number
+} 
 
-}
 
 export class CreateTutoringDto {
 
@@ -78,7 +96,7 @@ export class CreateOutingDto extends CreateAdDto{
     // @IsDate()
     @IsDateString()
     @IsNotEmpty()
-    start: Date
+    start: string
 
     // @IsDate()
     @IsDateString()

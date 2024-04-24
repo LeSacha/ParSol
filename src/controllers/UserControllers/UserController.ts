@@ -81,4 +81,9 @@ export class UserController {
             throw new Error(error.message)
         }
     }
+
+    //RECUPERATION DES INFOS USER 
+    async me(req: RequestwithUser, res: Response, next: Function){
+      return this.userService.readMe(req.user.id)
+    }
 }

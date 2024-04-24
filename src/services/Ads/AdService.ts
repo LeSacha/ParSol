@@ -1,5 +1,7 @@
+import { contains } from "class-validator";
+import { CreateAdDto } from "../../controllers/DTO/createAdDto";
 import { AppDataSource } from "../../data-source";
-import { Ad } from "../../entities/ads/Ad";
+import { Ad, adType } from "../../entities/ads/Ad";
 import { Carpooling } from "../../entities/ads/Carpooling";
 import { Outing } from "../../entities/ads/Outing";
 import { Tutoring } from "../../entities/ads/Tutoring";
@@ -12,29 +14,42 @@ export class AdService {
     private carpoolingRepository = AppDataSource.getRepository(Carpooling);
     private tutoringRepository = AppDataSource.getRepository(Tutoring);
 
-    async create(body: any): Promise<Ad[]> {
+    async create(body: CreateAdDto): Promise<Ad> {
 
         return await this.adRepository.save(this.adRepository.create(body))
     }
 
-    async getAllAds(body: any): Promise<Ad[]> {
-        return await this.adRepository.find(body)
+    async getAllAds(query: { title?: string; created_at?: Date; type?: adType }): Promise<Ad[]> {
+        try {
+            const created_at = query.created_at ? new Date(query.created_at) : undefined;
+
+            const ads = await this.adRepository.find({
+                where: {
+                    title: query.title || undefined,
+                    created_at: created_at || undefined,
+                    type: query.type || undefined,
+                },
+            });
+
+            return ads;
+        } catch (error) {
+            // Gérez les erreurs de manière appropriée
+            throw error;
+        }
     }
 
-    async findAdById(id: number): Promise<Partial<Ad[]>> {
+    async findAdById(id: number): Promise<Ad> {
         try {
 
-            const ad = await this.adRepository.find({
+            return await this.adRepository.findOne({
                 where: {
-                    id,
+                    id,                  
                 },
                 relations: {
                   comments: true,
                   user: true
               }
             })
-            console.log(ad)
-            return ad
         } catch (err) {
             const message = err.message ? err.message : err;
             throw new Error(message)
@@ -68,7 +83,7 @@ export class AdService {
 
     }
 
-    async update(id: number, body: any): Promise<Ad> {
+    async update(id: number, body: CreateAdDto): Promise<Ad> {
 
         try {
             await this.adRepository.update(id, body);
@@ -80,11 +95,6 @@ export class AdService {
                 select: {
                     id: true,
                 },
-                /*relations: {
-                    info_carpooling: true,
-                    info_tutoring: true,
-                    info_outing: true,
-                }*/
             })
 
         } catch (err) {

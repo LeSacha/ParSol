@@ -2,6 +2,7 @@ import { CreateUserDto } from "../../controllers/UserControllers/dto/createUserD
 import { AppDataSource } from "../../data-source";
 import { User } from "../../entities/users/user/User";
 import { Association } from "../../entities/users/user/asso/Association";
+import { NotFoundError } from "../../errors/errors";
 
 export class UserService {
     private userRepository = AppDataSource.getRepository(User);
@@ -38,6 +39,7 @@ export class UserService {
                 select: {
                     email: true,
                     role: true,
+                    id:true,
                     password: true
                 }
             })
@@ -83,6 +85,21 @@ export class UserService {
 
         }
 
+    }
+
+    async readMe(id:number):Promise<Partial<User>>{        
+        const user = this.userRepository.findOne({
+            where: { id },
+            select: {
+                email: true,
+                role: true,
+                id:true,
+            }
+        })
+        if (user === null){
+            throw new NotFoundError("Pas d'informations trouvé dans la bdd pour le user courant")
+        }
+        return user
     }
 
 }

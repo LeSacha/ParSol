@@ -14,6 +14,7 @@ import { SchoolController } from "./controllers/OtherControllers/SchoolControlle
 import { GradeController } from "./controllers/OtherControllers/GradeController";
 
 export const Routes = [
+    
   ////////////// USER
 //   {
 //       method: "post",
@@ -51,6 +52,12 @@ export const Routes = [
       controller: UserController,
       action: "delete"
   },
+  {
+    method: "get",
+    route: "/api/me",
+    controller: UserController,
+    action: "me",
+},
   ////////////// ASSO
   {
       method: "post",
@@ -224,7 +231,7 @@ export const Routes = [
 
   {
       method: "post",
-      route: "/carpooling",
+      route: "/api/carpooling",
       controller: CarpoolingController,
       action: "createCarpooling"
   },
@@ -356,6 +363,13 @@ export const Routes = [
       controller: AuthController,
       action: "refreshToken",
   },
+  
+  {
+    method: "get",
+    route: "/auth/me",
+    controller: AuthController,
+    action: "getMe",
+},
   //PREMIER FORMULAIRE PARENT
 
   {

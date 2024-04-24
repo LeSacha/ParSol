@@ -8,6 +8,7 @@ import { CreateMessageDto } from "./dto/createMessageDto";
 import { plainToClass } from "class-transformer";
 import { CreateChatDto } from "./dto/createChatDto";
 import { RequestwithUser } from "../../../type";
+import { BadRequestError, ForbiddenError, NotFoundError } from "../../../errors/errors";
 
 export class MessageController {
     private messageService = new MessageService();
@@ -19,37 +20,33 @@ export class MessageController {
             //******** middleware */
 
             //récupération de l'id du user dans le payload
-            const userId:number = req.user.id;
+            const userId: number = req.user.id;
 
             //création d'un CreateMessageDto
             const createMessageDto = plainToClass(CreateMessageDto, req.body);
 
+            // les données du body sont valides ?
+            await validateOrReject(createMessageDto).catch((errors) => {
+                throw new BadRequestError(JSON.stringify(errors));
+            });
+
             //est ce que le chat existe ?
-            const isChat:boolean = await this.chatService.isChat(
+            const isChat: boolean = await this.chatService.isChat(
                 createMessageDto.chatId
             );
             if (!isChat) {
-                res.status(404).json({ erreur: "Le chat n'existe pas" });
-                return;
+                throw new NotFoundError("Le chat n'existe pas")
+
             }
 
             //autorisation à publier dans le chat ?
-            const isAuthorised:boolean = await this.chatService.isUserInChat(
+            const isAuthorised: boolean = await this.chatService.isUserInChat(
                 userId,
                 createMessageDto.chatId
             );
             if (!isAuthorised) {
-                res.status(403).json({
-                    erreur: "Vous n'avez pas l'autorisation de supprimer ce message",
-                });
-                return;
+                throw new ForbiddenError("Vous n'avez pas l'autorisation de publier dans ce chat")
             }
-
-            // les données du body sont valides ?
-            await validateOrReject(createMessageDto).catch((errors) => {
-                throw new Error("JSON.stringify(errors)");
-                //console.log('Promise rejected (validation failed). Errors: ', errors);
-            });
 
             //enregistrement du message
             const message: Message = await this.messageService.create(
@@ -62,40 +59,32 @@ export class MessageController {
                 date: new Date(),
                 message: "le message a bien été envoyé",
             });
-            return 
+            return;
         } catch (err) {
             res.send(err.message);
         }
     }
 
     async delete(req: RequestwithUser, res: Response, next: Function) {
-        try {
-            //utilisateur connecté ?
-            //******** middleware */
+        //utilisateur connecté ?
+        //******** middleware */
 
-            //récupération de l'id du user dans le payload
-            const userId:number = req.user.id;
+        //récupération de l'id du user dans le payload
+        const userId: number = req.user.id;
 
-            //recupération du message dans la bdd
-            const message: Message = await this.messageService.getById(
-                +req.params.id
-            );
+        //recupération du message dans la bdd
+        const message: Message = await this.messageService.getById(
+            +req.params.id
+        );
 
-            //autorisation à supprimer le message ?
-            if (message.userId != userId) {
-                res.status(403).json({
-                    erreur: "Vous n'avez pas l'autorisation de supprimer ce message",
-                });
-                return;
-            }
-
-            //suppression et confirmation suppression
-            await this.messageService.delete(+req.params.id);
-            res.status(204).json({
-                message: "Si le message existait il a été supprimé",
-            });
-        } catch (err) {
-            res.status(500).json({ erreur: err.message });
+        //autorisation à supprimer le message ?
+        if (message.userId != userId) {
+            throw new ForbiddenError("Vous n'avez pas l'autorisation de supprimer ce message")
         }
+        //suppression et confirmation suppression
+        await this.messageService.delete(+req.params.id);
+        res.status(204).json({
+            message: "Si le message existait il a été supprimé",
+        });
     }
 }

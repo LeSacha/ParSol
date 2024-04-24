@@ -4,6 +4,7 @@ import { CapoolingAdService } from "../../services/Ads/CarpoolingAdService";
 import { plainToClass } from "class-transformer";
 import { validateOrReject } from "class-validator";
 import { CreateCarpoolingDto } from "../DTO/createAdDto";
+import { CarpoolingFilter } from "../../type";
 
 export class CarpoolingController {
 
@@ -13,6 +14,7 @@ export class CarpoolingController {
     async createCarpooling(req: Request, res: Response, next: Function): Promise<{ ad: Carpooling, message: string }> {
 
         const createCarpoolingDTO = plainToClass(CreateCarpoolingDto, req.body);
+        console.log("🚀 ~ CarpoolingController ~ createCarpooling ~ createCarpoolingDTO:", createCarpoolingDTO)
 
         await validateOrReject(createCarpoolingDTO).catch((errors) => {
             console.log("Promise rejected (validation failed). Errors: ", errors);
@@ -20,15 +22,17 @@ export class CarpoolingController {
         });
 
         const ad: Carpooling = await this.carpoolingadService.create(createCarpoolingDTO);
-
-        return { ad, message: "nouveau annonce ajoutée" };
+        res.status(201)
+        return { ad, message: "nouvelle annonce ajoutée" };
     }
 
-    async getAllCarpoolings(req: Request, res: Response, next: Function): Promise<{ ad: Carpooling[], message: string }> {
+    async getAllCarpoolings(req: Request, res: Response, next: Function){
 
-        const ad: Carpooling[] = await this.carpoolingadService.getAllCarpooling(req.body);
+        const filter : CarpoolingFilter= req.query; 
 
-        return { ad, message: "Les annonces sont récupérées" };
+        const ad: Carpooling[] = await this.carpoolingadService.getAllCarpooling(filter);
+
+        return { data:ad, message: "Les annonces sont récupérées" };
     }
 
 
