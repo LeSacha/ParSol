@@ -9,13 +9,13 @@ export function useAdressApi() {
         //headers
     })
     
-    //Passe ici juste avant l'envoi de la requête
-    adressApi.interceptors.request.use((config) => {
-        //Ajouter le Token dans le header
-        const token = localStorage.getItem("accessToken");
-        token ? config.headers['Authorization'] = "Bearer " + token : ''
-        return config;
-    })
+    // //Passe ici juste avant l'envoi de la requête
+    // adressApi.interceptors.request.use((config) => {
+    //     //Ajouter le Token dans le header
+    //     const token = localStorage.getItem("accessToken");
+    //     token ? config.headers['Authorization'] = "Bearer " + token : ''
+    //     return config;
+    // })
     
     //Passe ici juste à la reception de la requête
     adressApi.interceptors.response.use(
