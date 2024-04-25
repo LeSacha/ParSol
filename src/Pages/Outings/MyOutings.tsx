@@ -2,20 +2,24 @@ import { useQuery } from "@tanstack/react-query";
 import { getMyOutings } from "../../services/api/outings";
 import { Button, Card, Label, Select, TextInput } from "flowbite-react";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { OutingFilter } from "./typesOuting";
+import { UserContext } from "../../contexts/userContext";
 
 export default function MyOutings() {
 
+    const user = useContext(UserContext)
 
     const [filterMyOutings, setFilterMyOutings] = useState({} as OutingFilter);
 
-    const userId = 2
+    const userId = user?.id
+    console.log(userId);
+    
 
     const { data, isSuccess } = useQuery({
         queryKey: ["outings",filterMyOutings],
-        queryFn: () => getMyOutings(filterMyOutings,userId),
+        queryFn: () => getMyOutings(filterMyOutings,userId || 0),
     });
 
     const navigate = useNavigate();

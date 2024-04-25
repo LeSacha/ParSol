@@ -43,7 +43,6 @@ export default function Outings() {
 
     const onSubmit = (data: OutingFilter) => {
         // const modifiedFilter = dateOutingAd(data);
-        console.log(data);
 
         setFilterInput({
             start: data.start,
