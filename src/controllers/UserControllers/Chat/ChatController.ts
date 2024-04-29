@@ -28,13 +28,13 @@ export class ChatController {
         );
 
         //récupération de tous les chats
-        const chatList: Chat[] = [];
-        Promise.all(
+        const chatList: Chat[] = await Promise.all(
             chatIdList.map(async (chatId) => {
                 const chat = await this.chatService.getById(chatId);
                 return chat;
             })
         );
+        
         res.status(200).json({
             message: `Chats de l'utilisateur ${userId}`,
             data: { chatList },
