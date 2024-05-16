@@ -1,31 +1,35 @@
 import { Button, Card, Label, Select, TextInput } from "flowbite-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { HiPlus } from "react-icons/hi";
 import { fakerOutings } from "./fakerOutings";
-import { getOutings } from "../../services/api/outings";
+import { getMyOutings, getOutings } from "../../services/api/outings";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { OutingFilter } from "./typesOuting";
+import { MyOutingFilter, OutingFilter } from "./typesOuting";
+import { UserContext } from "../../contexts/userContext";
 
 
 export default function Outings() {
+    const user = useContext(UserContext)
     const [buttonStatus, setButtonStatus] = useState(false);
     const navigate = useNavigate();
 
-
+    const userId = user?.id
+    console.log(userId);
 
     const [filterInput, setFilterInput] = useState({} as OutingFilter);
-    
-    const handleMyOutingsClick = () => {
-        setButtonStatus(!buttonStatus);
-        navigate(`/outings/myOutings`);
-    };
 
     const { data, isSuccess } = useQuery({
         queryKey: ["outings", filterInput],
         queryFn: () => getOutings(filterInput),
     });
+
+    const handleMyOutingsClick = async () => {
+        setButtonStatus(!buttonStatus);
+        navigate(`/outings/myOutings`);
+    };
+
 
     function handleDetailClick(id: number) {
         navigate(`/outings/${id}`);
@@ -131,7 +135,7 @@ export default function Outings() {
                                     : outing.info_ad.description}
                             </p>
                             <p>Niveau scolaire : {outing.schoolLevel}</p>
-                            <p>Date: {outing.start.split('T')[0].split('-').reverse().join('/') }</p>
+                            <p>Date: {outing.start.split('T')[0].split('-').reverse().join('/')}</p>
                             <p className="font-normal text-gray-700 dark:text-gray-400">
                                 Prix : {outing.price}
                             </p>

@@ -1,5 +1,5 @@
 import { Button, FileInput, Label, Modal, Select, TextInput, Textarea } from "flowbite-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useForm, useFormState } from "react-hook-form";
 import { HiPlus } from "react-icons/hi";
 import { HiOutlineExclamationCircle } from 'react-icons/hi';
@@ -9,10 +9,14 @@ import * as Yup from "yup";
 import { useQuery } from "@tanstack/react-query";
 import { addOutings } from "../../services/api/outings";
 import { FormAddOuting, outingLevel, priceOuting } from "./typesOuting";
+import { UserContext } from "../../contexts/userContext";
 
 
 export default function OutingsAdd() {
+    const user = useContext(UserContext)
 
+    const userId = user?.id
+    
     const schema = Yup.object().shape({
         title: Yup.string().required("Un titre est nécessaire."),
         description: Yup.string().min(8, "Le commentaire doit avoir au moins 8 caractères.").required(),
@@ -35,15 +39,10 @@ export default function OutingsAdd() {
     //     queryKey: ["outings"],
     //     queryFn: () => addOutings(),
     // });
-
-    // function formatISODate(date: Date): string {
-    //     return date.toISOString();
-    //   }
       
-
       const onSubmit = async (addOuting: FormAddOuting) => {
         try {
-            const response = await addOutings(addOuting);
+            const response = await addOutings(addOuting, userId);
             console.log("Annonce ajoutée :", response);
             navigate(`/outings/myOutings`);
         } catch (error) {

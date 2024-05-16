@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate, useParams } from "react-router-dom"
-import { DeleteMyOutings, getMyOutingsModify } from "../../services/api/outings"
+import { DeleteMyOutings, getMyOutingsModify, putOutingsModify } from "../../services/api/outings"
 import { Button, Card, FileInput, Label, Modal, Select, TextInput, Textarea } from "flowbite-react";
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
 import { HiOutlineExclamationCircle } from 'react-icons/hi';
-import  moment  from "moment";
+import moment from "moment";
+import { FormUpdateOuting } from "./typesOuting";
 
 export default function MyOutingsModify() {
     const { idMyOuting } = useParams()
@@ -21,19 +22,45 @@ export default function MyOutingsModify() {
 
     const { register, handleSubmit, setValue } = useForm()
 
-    const onSubmit = (data: any) => {
-        console.log(data);
+    const onSubmit = async (data: FormUpdateOuting) => {
+        const dataToSend = {
+            info_ad: {
+                id:data.idAd,
+                title: data.title,
+                description: data.description,
+                city: data.city,
+                picture: data.picture
+              },
+              schoolLevel: data.schoolLevel,
+              start: data.start,
+              end: data.end,
+              price: data.price
+        } 
+        try {
+            if (idMyOuting) {
+                const response = await putOutingsModify(idMyOuting, dataToSend);
+                console.log("Annonce modifiée :", response);
+                navigate("/outings/myOutings")
+            }
+            else {
+                console.log("Erreur lors de la modification");
+            }
+
+        } catch (error) {
+            console.error("Erreur lors de la modification de la sortie :", error);
+        }
     };
 
 
     useEffect(() => {
         if (isSuccess && data) {
             setValue("title", data.ad.info_ad.title);
+            setValue("idAd", data.ad.info_ad.id);
             setValue("description", data.ad.info_ad.description);
             setValue("city", data.ad.info_ad.city);
-            setValue("school", data.ad.schoolLevel);
-            setValue("start",moment(data.ad.start).format('YYYY-MM-DDTHH:mm'));
-            setValue("end",moment(data.ad.end).format('YYYY-MM-DDTHH:mm'));
+            setValue("schoolLevel", data.ad.schoolLevel);
+            setValue("start", moment(data.ad.start).format('YYYY-MM-DDTHH:mm'));
+            setValue("end", moment(data.ad.end).format('YYYY-MM-DDTHH:mm'));
             setValue("price", data.ad.price)
             setValue("picture", data.ad.info_ad.picture)
         }
@@ -80,7 +107,7 @@ export default function MyOutingsModify() {
 
                                 <div className="max-w-md">
                                     <div className="mb-2 block">
-                                        <Label htmlFor="description" value="Description de la sortie" />
+                                        <Label htmlFor="text" value="Description de la sortie" />
                                     </div>
                                     <Textarea id="description"
                                         rows={4}
@@ -104,7 +131,7 @@ export default function MyOutingsModify() {
                                     <div className="mb-2 block">
                                         <Label htmlFor="school" value="Niveau scolaire recommandé" />
                                     </div>
-                                    <Select id="school" {...register("school")}>
+                                    <Select id="schoolLevel" {...register("schoolLevel")}>
                                         <option value={"primaire"}>Primaire</option>
                                         <option value={"collège"}>Collège</option>
                                     </Select>
@@ -146,11 +173,11 @@ export default function MyOutingsModify() {
 
                                 <div>
                                     <div className="mb-2 block">
-                                        <Label htmlFor="base" value="Prix" />
+                                        <Label htmlFor="price" value="Prix" />
                                     </div>
-                                    <Select id="price"  {...register("price")}>
-                                        <option value={"gratuit"}>Payant</option>
-                                        <option value={"payant"}>Gratuit</option>
+                                    <Select id="price" {...register("price")}>
+                                        <option value={"payant"}>Payant</option>
+                                        <option value={"gratuit"}>Gratuit</option>
                                     </Select>
                                 </div>
 

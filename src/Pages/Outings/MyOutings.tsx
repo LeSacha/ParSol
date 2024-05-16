@@ -18,9 +18,10 @@ export default function MyOutings() {
     
 
     const { data, isSuccess } = useQuery({
-        queryKey: ["outings",filterMyOutings],
-        queryFn: () => getMyOutings(filterMyOutings,userId || 0),
+        queryKey: ["outings",`${filterMyOutings}`],
+        queryFn: () => getMyOutings(filterMyOutings, userId || 0),
     });
+
 
     const navigate = useNavigate();
     function handleModifyClick(id: string) {

@@ -138,7 +138,7 @@ console.log(data)
                             element={<AdsResponse />}
                         />
                         <Route path="/mailbox" element={<Mailbox />} />
-                        <Route path="/mailbox/chat" element={<Chat />} />
+                        <Route path="/mailbox/chat/:id" element={<Chat />} />
                         <Route path="*" element={<NotFoundPage />} /> 
                         <Route
                         path="/authentication/FormParent"
@@ -153,7 +153,7 @@ console.log(data)
                     <FooterComponent />
                     </UserContext.Provider>
             )}
-            <ReactQueryDevtools initialIsOpen={false} />
+            {/* <ReactQueryDevtools initialIsOpen={false} /> */}
         </div>
     );
 }

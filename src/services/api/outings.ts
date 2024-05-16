@@ -1,27 +1,10 @@
+import { useContext } from "react";
 import { fakerMyOutings, fakerOutings } from "../../Pages/Outings/fakerOutings";
-import { FormAddOuting, OutingFilter, OutingsWithDates } from "../../Pages/Outings/typesOuting";
+import { FormAddOuting, FormUpdateOuting, OutingFilter, OutingsWithDates } from "../../Pages/Outings/typesOuting";
 import { useApi } from "../../hooks/useApi";
+import { UserContext } from "../../contexts/userContext";
 
 const api = useApi();
-
-
-// function dateOutingAd(ad: Outings): OutingsWithDates {
-//   const dataTemp: OutingsWithDates = {
-//     ...ad,
-//     start: ad.start ? new Date(ad.start) : undefined,
-//     end: ad.end ? new Date(ad.end) : undefined,
-//   };
-//   return dataTemp;
-// }
-
-// function dateOutingAd(ad: OutingFilter): OutingsWithDates {
-//   const dataTemp: OutingsWithDates = {
-//     ...ad,
-//     start: ad.start ? new Date(ad.start) : undefined,
-//   };
-//   return dataTemp;
-// }
-
 
 export async function getOutings(filter: OutingFilter) {
   try {
@@ -53,18 +36,19 @@ export async function getOutingsById(id: string) {
 //Général
 export async function getMyOutings(filter: OutingFilter, userId: number) {
   try {
-    const { data } = await api.get(`/api/outing`,  { params: { ...filter, userId } });
+    const { data } = await api.get(`/api/myoutings`,  { params: { ...filter, userId } });
 
+    console.log("🚀 ~ getMyOutings ~ userId:", userId)
     console.log("🚀 ~ getOutings ~ filter:", filter);
     console.log("test", data.outing);
-
+    
     return data.outing;
   } catch (error) {
     console.log(error);
   }
 }
 
-//Bouton modifier
+//Bouton modifier detail
 
 export async function getMyOutingsModify(id: string) {
   try {
@@ -77,26 +61,19 @@ export async function getMyOutingsModify(id: string) {
   }
 }
 
-//Bouton supprimer
+//Pour modifier
+export async function putOutingsModify(id:string, data:any) {
+  try {
+      const response = await api.put(`/api/outing/${id}`, data);
+      console.log("Mise à jour effectuée :", response.data);
+      return response.data;
+  } catch (error) {
+      console.error("Erreur lors de la mise à jour :", error);
+      throw error;
+  }
+}
 
-// export async function DeleteMyOutings(id: string) {
-//   try {
-//     const indexToDelete = fakerMyOutings.findIndex(
-//       (outing) => outing.id === id
-//     );
-//     if (indexToDelete !== -1) {
-//       fakerMyOutings.splice(indexToDelete, 1);
-//       return true;
-//     } else {
-//       throw new Error("La sortie spécifiée n'a pas été trouvée.");
-//     }
-//   } catch (error) {
-//     console.log(error);
-//     throw new Error("La suppression de la sortie a échoué.");
-//   }
-// }
-
-
+//Pour supprimer
 export async function DeleteMyOutings(id: string) {
   try {
     const response = await api.delete(`/api/ad/outing/${id}`);
@@ -113,14 +90,14 @@ export async function DeleteMyOutings(id: string) {
 
 
 
-
-
 //add outing
-
-export async function addOutings(data: FormAddOuting) {
+export async function addOutings(data: FormAddOuting, userId: number | undefined) {
   try {
-    // Ajout des valeurs manquante au input
-    const outingData = { ...data, type: "outing", is_available: true, longitude: 0, latitude:0 };
+    if (!userId) {
+      throw new Error("UserId is undefined");
+    }
+
+    const outingData = { ...data, type: "outing", is_available: true, longitude: 0, latitude:0, userId };
 
     const response = await api.post(`/api/outing`, outingData);
     console.log("Annonce ajoutée :", response.data.outing);

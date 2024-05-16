@@ -39,3 +39,23 @@ export type OutingFilter = {
   price: priceOuting;
   schoolLevel: outingLevel;
 };
+
+export type MyOutingFilter = {
+  start: Date;
+  price: priceOuting;
+  schoolLevel: outingLevel;
+  userId: number;
+};
+
+
+export type FormUpdateOuting = {
+  idAd?: number
+  title?: string;
+  description?: string;
+  city?: string;
+  schoolLevel?: outingLevel;
+  start?: string; 
+  end?: string; 
+  price?: priceOuting;
+  picture?: string;
+};
