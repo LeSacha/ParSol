@@ -9,11 +9,9 @@ export class Comment{
     id: number;
 
     @Column({type:"varchar"})
-    // @IsNotEmpty()
     message: string;
 
     @Column({type: "date"})
-    // @IsDate()
     date: Date;
 
     @ManyToOne(()=> User, (user) => user.comments)

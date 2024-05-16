@@ -18,11 +18,11 @@ export class Parent {
     @Column({type: "varchar", length: 90})
     picture: string;
 
-     @CreateDateColumn()
+    @CreateDateColumn()
     created_at:Date;
 
     @UpdateDateColumn({ nullable: true })
-    updated_at:Date
+    updated_at:Date;
 
     @OneToMany(()=>Parenthaschild, (parenthaschild) => parenthaschild.parent )
     parenthaschild:Parenthaschild

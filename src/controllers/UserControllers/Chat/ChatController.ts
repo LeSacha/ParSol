@@ -28,8 +28,7 @@ export class ChatController {
         );
 
         //récupération de tous les chats
-        const chatList: Chat[] = [];
-        Promise.all(
+        const chatList: Chat[] = await Promise.all(
             chatIdList.map(async (chatId) => {
                 const chat = await this.chatService.getById(chatId);
                 return chat;
@@ -80,13 +79,14 @@ export class ChatController {
 
         //récupération de l'id du user dans le payload
         const userId: number = req.user.id;
+        console.log("log1 controller");
+        
 
         //est ce que le chat existe ?
         const isChat = await this.chatService.isChat(+req.params.id);
         if (!isChat) {
             throw new NotFoundError("Le chat n'existe pas");
         }
-
         //le user a il l'autorisation de voir les messages du chat ?
         const isAuthorised: boolean = await this.chatService.isUserInChat(
             userId,
@@ -101,6 +101,7 @@ export class ChatController {
         // Récupéreration du chat par ID dans la bdd
         const chat: Chat = await this.chatService.getById(+req.params.id);
         res.status(200).json({ data: { chat }, date: new Date() });
+
         return;
     }
 }

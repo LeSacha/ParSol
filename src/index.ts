@@ -16,38 +16,35 @@ app.use("/api/*", jwtCheck);
 app.use("/auth/refreshToken", jwtCheckRefresh);
 
 AppDataSource.initialize()
-    .then(() => {
-        console.log("Data Source has been initialized!");
-        Routes.forEach((route) => {
-            (app as any)[route.method](
-                route.route,
-                (req: Request, res: Response, next: Function) => {
-                    const result = new route.controller()[route.action](
-                        req,
-                        res,
-                        next
-                    );
-                    if (result instanceof Promise) {
-                        result
-                            .then((result) => 
-                                result !== null && result !== undefined
-                                    ? res.send(result)
-                                    : undefined
-                            )
-                            .catch((error) => {
-                                res.status(error.statusCode);
-                                res.send(error);
-                            });
-                    } else if (result !== null && result !== undefined) {
-                        res.json(result);
-                    }
+  .then(() => {
+    console.log("Data Source has been initialized!");
+    Routes.forEach((route) => {
+      (app as any)[route.method](
+        route.route,
+        (req: Request, res: Response, next: Function) => {
+          const result = new route.controller()[route.action](req, res, next);
+          if (result instanceof Promise) {
+            result
+              .then((result) =>
+                result !== null && result !== undefined
+                  ? res.send(result)
+                  : undefined
+              )
+              .catch((error) => {
+                if (error.statusCode) {res.status(error.statusCode)};
+                  res.send(error);
                 }
-            );
-        });
-    })
-    .catch((err) => {
-        console.error("Error during Data Source initialization", err);
+              );
+          } else if (result !== null && result !== undefined) {
+            res.json(result);
+          }
+        }
+      );
     });
+  })
+  .catch((err) => {
+    console.error("Error during Data Source initialization", err);
+  });
 
 app.listen(process.env.PORT);
 console.log("express runing on port : ", process.env.PORT);

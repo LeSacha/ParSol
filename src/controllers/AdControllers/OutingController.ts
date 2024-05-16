@@ -26,23 +26,51 @@ export class OutingController {
     return { data: { outing }, message: "nouveau annonce ajoutée" };
   }
 
-  async getAllOutings(req: RequestwithUser, res: Response, next: Function): Promise<{ outing: Outing[]; message: string }> {
+  async getAllOutings(
+    req: RequestwithUser,
+    res: Response,
+    next: Function
+  ): Promise<{ outing: Outing[]; message: string }> {
     try {
-       const userId = req.user.id
-        const { schoolLevel, start, price } = req.query;
-        console.log("🚀 ~ OutingController ~ getAllOutings ~ req.query:", req.query);
-        console.log("🚀 ~ OutingController ~ getAllOutings ~ { schoolLevel, start, price }:", { schoolLevel, start, price });
+      //  const userId = req.user.id
+      const { schoolLevel, start, price } = req.query;
+      console.log(
+        "🚀 ~ OutingController ~ getAllOutings ~ req.query:",
+        req.query
+      );
+      console.log(
+        "🚀 ~ OutingController ~ getAllOutings ~ { schoolLevel, start, price }:",
+        { schoolLevel, start, price }
+      );
 
-        const outings: Outing[] = await this.outingadService.getAllOutings(req.query);
+      const outings: Outing[] = await this.outingadService.getAllOutings(
+        req.query
+      );
 
-        return { outing: outings, message: "Les annonces sont récupérées" };
+      return { outing: outings, message: "Les annonces sont récupérées" };
     } catch (error) {
-       
-        console.log(error);
-        res.send(error.message);
+      console.log(error);
+      res.send(error.message);
     }
-}
+  }
 
+  async getMyOutings(
+    req: RequestwithUser,
+    res: Response,
+    next: Function
+  ): Promise<{ outing: Outing[]; message: string }> {
+    try {
+      const userId = req.user.id;
+      console.log("🚀 ~ OutingController ~ getMyOutings ~ userId:", userId);
+      const outings: Outing[] = await this.outingadService.getMyOutings(userId);
+      console.log("🚀 ~ OutingController ~ getMyOutings ~ outings:", outings);
+
+      return { outing: outings, message: "Les sorties sont récupérées" };
+    } catch (error) {
+      console.log(error);
+      res.send(error.message);
+    }
+  }
 
   async findOutingById(
     req: Request,
@@ -69,15 +97,18 @@ export class OutingController {
     res: Response,
     next: Function
   ): Promise<{ message: string }> {
-    let ad = await this.outingadService.findOutingById(+req.params.id);
+    try {
+      let ad = await this.outingadService.findOutingById(+req.params.id);
 
-    if (!ad && ad === undefined) {
-      return { message: "pas d'annonce avec l'id " + req.params.id };
+      if (!ad) {
+        return { message: "Pas d'annonce avec l'id " + req.params.id };
+      }
+
+      await this.outingadService.delete(+req.params.id);
+      return { message: "L'annonce a été supprimée" };
+    } catch (error) {
+      return { message: error.message };
     }
-
-    await this.outingadService.delete(+req.params.id);
-
-    return { message: "l'annonce a été supprimée" };
   }
 
   async OutingUpdate(
@@ -86,30 +117,32 @@ export class OutingController {
     next: Function
   ): Promise<{ data: { ad: Partial<Outing> }; message: string }> {
     try {
-      const id = +req.params.id; // ID => nombre
-      await this.outingadService.update(id, req.body);
+      console.log("on entre dans le try");
+      const id = +req.params.id;
+
+      const adData = req.body.info_ad;
+      const outingData = req.body;
+      if (isNaN(id)) {
+        throw new Error("L'ID fourni n'est pas un nombre valide.");
+      }
+
+      if (!adData || !outingData) {
+        throw new Error(
+          "Les données nécessaires pour la mise à jour ne sont pas complètes."
+        );
+      }
+
+      console.log("on passe ligne 2");
+      await this.outingadService.update(id, adData, outingData);
+      console.log("on passe ligne3");
+
+      console.log("🚀 ~ OutingController ~ req.body:", req.body);
       const ad = await this.outingadService.findOutingById(id);
+      console.log("🚀 ~ OutingController ~ ad:", ad);
       return { data: { ad }, message: "l'annonce a été modifiée" };
     } catch (err) {
-      res.send(err.message);
+      console.error("Erreur capturée dans le catch:", err);
+      res.status(500).send({ error: err.message });
     }
   }
-
-// async getFilterOuting(
-//   req: Request,
-//   res: Response,
-//   next: Function
-// ): Promise<{ data: { outings: Partial<Outing[]> } }> {
-//   try {
-//     const { start, schoolLevel } = req.body; 
- 
-//     const outings = await this.outingadService.filterOuting(start, schoolLevel);
-   
-//     return { data: { outings } };
-//   } catch (error) {
-//     throw error;
-//   }
-// }
-
-  
 }

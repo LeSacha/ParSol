@@ -56,8 +56,8 @@ export class Ad {
     @OneToOne(() => Carpooling, (carpooling) => (carpooling.info_ad))
     info_carpooling: Carpooling;
 
-    @OneToOne(() => Outing, (outing) => (outing.info_ad))
-    info_outing: Outing
+    @OneToOne(() => Outing, (outing) => (outing.info_ad), { cascade: true })
+    info_outing: Outing;
 
     @OneToOne(() => Tutoring, (tutoring) => (tutoring.info_ad))
     //@JoinColumn()

@@ -167,6 +167,12 @@ export const Routes = [
       controller: ChatController,
       action: "read",
   },
+  {
+    method: "get",
+    route: "/api/chat",
+    controller: ChatController,
+    action: "getAll",
+},
   ////////////// MESSAGE
   {
       method: "post",
@@ -287,8 +293,8 @@ export const Routes = [
   {
       method: "delete",
       route: "/api/ad/outing/:id",
-      controller: AdController,
-      action: "outingAdDelete",
+      controller: OutingController,
+      action: "OutingDelete",
   },
   {
       method: "put",
@@ -297,13 +303,12 @@ export const Routes = [
       action: "OutingUpdate"
   },
 
-  //filtrer les outings
-//   {
-//     method: "get",
-//     route: "/api/outing",
-//     controller: OutingController,
-//     action: "getFilterOuting"
-// },
+  {
+    method: "get",
+    route: "/api/myoutings",
+    controller: OutingController,
+    action: "getMyOutings"
+},
 
   ////////////// TUTORING
 

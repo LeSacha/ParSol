@@ -1,5 +1,7 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Ad } from "./Ad";
+import { CreateAdDto } from "../../controllers/DTO/createAdDto";
+import { IsNumber } from "class-validator";
 
 export enum outingLevel {
     primaire = "primaire",
@@ -12,7 +14,7 @@ export enum priceOuting{
 }
 
 @Entity()
-export class Outing {
+export class Outing extends CreateAdDto {
 
     @PrimaryGeneratedColumn()
     id: number;
@@ -38,5 +40,8 @@ export class Outing {
 
     @UpdateDateColumn()
     updated_at: Date;
+
+    @IsNumber()
+    userId: number;
 
 }

@@ -23,11 +23,13 @@ export class OutingAdService {
   }
 
   async delete(id: number): Promise<void> {
-    await this.outingRepository.delete(id);
+    const result = await this.outingRepository.delete(id);
+    if (result.affected === 0) {
+      throw new Error("La suppression a échoué, l'annonce n'existe pas avec l'id " + id);
+    }
   }
 
   async getAllOutings(query: {
-    user?: number;
     schoolLevel?: outingLevel;
     start?: string;
     price?: priceOuting;
@@ -53,19 +55,13 @@ export class OutingAdService {
     }
     return outings;
   }
-  
-  async getMyOutings(
-    userId: number,
-    query: { schoolLevel?: outingLevel; start?: string; price?: priceOuting }
-  ): Promise<Outing[]> {
-    const start = query.start ? new Date(query.start) : undefined;
 
+  async getMyOutings(userId: number): Promise<Outing[]> {
     const outings = await this.outingRepository.find({
       where: {
-        schoolLevel: query.schoolLevel || undefined,
-        start: start && MoreThanOrEqual(start),
-        price: query.price || undefined,
-        // user: query.user|| undefined,
+        info_ad: {
+          userId: userId,
+        },
       },
       order: {
         start: "asc",
@@ -75,7 +71,7 @@ export class OutingAdService {
       },
     });
     if (outings.length === 0) {
-      throw new NotFoundError("Aucune annonce trouvé");
+      throw new NotFoundError("Aucune sortie trouvée pour cet utilisateur.");
     }
     return outings;
   }
@@ -103,26 +99,44 @@ export class OutingAdService {
     }
   }
 
-  async update(id: number, body: Partial<Outing>): Promise<Outing> {
+  async update(id: number, adData: Partial<Ad>, outingData: Partial<Outing>): Promise<Outing> {
     try {
-      await this.outingRepository.update(id, body);
-      return this.outingRepository.findOne({
-        where: {
-          id,
-        },
-        select: {
+      console.log("on entre dans le try update");
+  
+      // Si adData contient un id, utilisez-le pour mettre à jour l'entité Ad liée
+      if (adData && adData.id) {
+        await this.adRepository.update(adData.id, adData);
+      }
+  
+      // Mettre à jour l'entité Outing
+      await this.outingRepository.update(id, outingData);
+      console.log("update await");
+  
+      // Récupérer l'entité Outing mise à jour avec la relation info_ad
+      return await this.outingRepository.findOne({
+        where: { id },
+        select:{
           id: true,
-          price: true,
+          info_ad:{
+            title: true,
+            description:true,
+            city: true,
+            picture:true
+          },
+          schoolLevel: true,
           start: true,
           end: true,
+          price: true,
         },
         relations: {
           info_ad: true,
         },
       });
     } catch (err) {
+      console.error("Erreur capturée dans le catch:", err);
       const message = err.message ? err.message : err;
       throw new Error(message);
     }
   }
+  
 }
