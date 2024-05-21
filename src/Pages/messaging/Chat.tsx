@@ -37,7 +37,7 @@ export default function Chat() {
     console.log("🚀 ~ Chat ~ userData:", userData)
 
     // Après avoir récupéré les données du chat on récupére le 2eme utilisateur
-    const otherUserId = data.chat.users.find((user: any) => user.userId !== userId)?.userId;
+    const otherUserId = isSuccess && data?.chat?.users.find((user: any) => user.userId !== userId)?.userId;
 
     const { data: otherUserData } = useQuery({
         queryKey: ["user", `userId:${otherUserId}`],
@@ -97,11 +97,12 @@ export default function Chat() {
             </main>
 
             <div className="">
-                <form className="bg-white p-4 rounded-lg mb-2">
+                <form className="bg-white p-4 rounded-lg mb-2" onSubmit={handleMessageSend}>
                     <div className="flex items-center">
                         <VscSmiley style={{ fontSize: "2rem" }} className="flex-2 mr-2" />
-                        <TextInput id="small" type="text" sizing="sm" className="flex-1" value={messageInput} onChange={(e) => setMessageInput(e.target.value)} />
-                        <AiOutlineSend onClick={handleMessageSend} style={{ fontSize: "2rem" }} className="flex-2 ml-2" />
+                        <TextInput id="small" type="text" sizing="sm" className="flex-1" value={messageInput}
+                            onChange={(e) => setMessageInput(e.target.value)} />
+                        <AiOutlineSend type="submit" style={{ fontSize: "2rem" }} className="flex-2 ml-2" />
                     </div>
                 </form>
             </div>
@@ -112,110 +113,3 @@ export default function Chat() {
 
 
 
-{/* <div>
-<div className="overflow-y-auto mb-2">
-    <div className="flex flex-col items-start mb-2 mt-2">
-        <Card className="max-w-sm bg-blue-100 ">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Denny Suarez
-            </h5>
-            <p className="font-normal text-gray-700 dark:text-gray-400">
-                Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.
-            </p>
-            <p className="text-gray-400 flex justify-end">12:12</p>
-        </Card>
-    </div>
-    <div className="flex items-end flex-col">
-        <Card className="max-w-sm bg-gray-100 ">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                You
-            </h5>
-            <p className="font-normal text-gray-700 dark:text-gray-400">
-                I don't remember anything
-            </p>
-            <p className="text-gray-400 flex justify-end">12:12</p>
-        </Card>
-    </div>
-    <div className="flex flex-col items-start mb-2 mt-2">
-        <Card className="max-w-sm bg-blue-100 ">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Denny Suarez
-            </h5>
-            <p className="font-normal text-gray-700 dark:text-gray-400">
-                Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.
-            </p>
-            <p className="text-gray-400 flex justify-end">12:12</p>
-        </Card>
-    </div>
-    <div className="flex items-end flex-col">
-        <Card className="max-w-sm bg-gray-100 ">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                You
-            </h5>
-            <p className="font-normal text-gray-700 dark:text-gray-400">
-                I don't remember anything
-            </p>
-            <p className="text-gray-400 flex justify-end">12:12</p>
-        </Card>
-    </div>
-    <div className="flex flex-col items-start mb-2 mt-2">
-        <Card className="max-w-sm bg-blue-100 ">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Denny Suarez
-            </h5>
-            <p className="font-normal text-gray-700 dark:text-gray-400">
-                Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.
-            </p>
-            <p className="text-gray-400 flex justify-end">12:12</p>
-        </Card>
-    </div>
-    <div className="flex items-end flex-col">
-        <Card className="max-w-sm bg-gray-100 ">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                You
-            </h5>
-            <p className="font-normal text-gray-700 dark:text-gray-400">
-                I don't remember anything
-            </p>
-            <p className="text-gray-400 flex justify-end">12:12</p>
-        </Card>
-    </div>
-    <div className="flex flex-col items-start mb-2 mt-2">
-        <Card className="max-w-sm bg-blue-100 ">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Denny Suarez
-            </h5>
-            <p className="font-normal text-gray-700 dark:text-gray-400">
-                Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.
-            </p>
-            <p className="text-gray-400 flex justify-end">12:12</p>
-        </Card>
-    </div>
-    <div className="flex items-end flex-col">
-        <Card className="max-w-sm bg-gray-100">
-            <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                You
-            </h5>
-            <div className="flex flex-col">
-                <p className="font-normal text-gray-700 dark:text-gray-400">
-                    I don't remember anything
-                </p>
-                <p className="text-gray-400 flex justify-end">12:12</p>
-            </div>
-        </Card>
-    </div>
-
-</div>
-
-</div>
-
-</main>
-<div className="">
-<form className="bg-white p-4 rounded-lg mb-2">
-<div className="flex items-center">
-    <VscSmiley style={{ fontSize: "2rem" }} className="flex-2 mr-2" />
-    <TextInput id="small" type="text" sizing="sm" className="flex-1" />
-    <AiOutlineSend style={{ fontSize: "2rem" }} className="flex-2 ml-2" />
-</div>
-</form>
-</div> */}
