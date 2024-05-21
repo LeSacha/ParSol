@@ -34,6 +34,7 @@ export class ChatController {
                 return chat;
             })
         );
+        
         res.status(200).json({
             message: `Chats de l'utilisateur ${userId}`,
             data: { chatList },
