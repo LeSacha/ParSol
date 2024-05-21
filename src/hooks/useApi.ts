@@ -60,8 +60,6 @@ export function useApi() {
                         window.location.href="/authentication/signin";
                     }
 
-
-
                 } else {
                     window.location.href="/authentication/signin";
                 }
