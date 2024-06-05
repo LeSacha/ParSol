@@ -1,29 +1,48 @@
 version: "3"
 services:
+  back:
+    # image: parsol_back:latest
+    build: 
+      context: .
+    environment:
+      PORT: 3000
+      TYPE_ORM_ENTITIES: ./build/entities/*.js
+      SECRET_KEY: azertyazerty 
+      SECRET_REFRESH_KEY: azertyazertyazertyazerty
+      DB_USERNAME: "user"
+      DB_PASSWORD: "password" 
+      DB_NAME: parsol_db
+      DB_PORT: 3306
+      DB_HOST: db
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+    restart: always
+
   db:
     image: mysql:8.3.0
     restart: always
     environment:
       MYSQL_DATABASE: "parsol_db"
-      # So you don't have to use root, but you can if you like
       MYSQL_USER: "user"
-      # You can use whatever password you like
       MYSQL_PASSWORD: "password"
-      # Password for root access
       MYSQL_ROOT_PASSWORD: "root"
     ports:
       - "3306:3306"
     volumes:
       - my-db-mysql2:/var/lib/mysql
+
   phpmyadmin:
     image: phpmyadmin:latest
-    # links:
-    #   - db
-    # environment:
-    #   PMA_HOST: db
-    #   PMA_PORT: 3306
+    links:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
     restart: always
     ports:
       - 8081:80
+
 volumes:
   my-db-mysql2:

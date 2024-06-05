@@ -9,6 +9,7 @@ import { plainToClass } from "class-transformer";
 import { CreateChatDto } from "./dto/createChatDto";
 import { RequestwithUser } from "../../../type";
 import { BadRequestError, ForbiddenError, NotFoundError } from "../../../errors/errors";
+import { emit, send } from "../../../utils/nats";
 
 export class MessageController {
     private messageService = new MessageService();
@@ -87,4 +88,34 @@ export class MessageController {
             message: "Si le message existait il a été supprimé",
         });
     }
+
+    //Pour Nats ms
+    async read(req: Request, res: Response, next: Function): Promise<any> {
+        try {
+          const data = await send("findOneMessage", { id: req.params.id });
+          console.log("🚀 ~ MessageController ~ read ~ data:", data)
+          res.json(data);
+        } catch (err) {
+          console.error(`Error in read method: ${err.message}`);
+          res.status(500).json({ error: err.message });
+        }
+      }
+
+      async createMessage(req: Request, res: Response, next: Function) {
+        try {
+
+            const message = await send("creatMessage", req.body)
+
+            //envoie message de confirmation
+            res.status(201).json({
+                data: { message },
+                date: new Date(),
+                message: "le message a bien été envoyé",
+            });
+            return;
+        } catch (err) {
+            res.send(err.message);
+        }
+    }
+
 }

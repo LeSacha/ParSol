@@ -4,11 +4,11 @@ dotenv.config();
 
 export const AppDataSource = new DataSource({
     type: "mysql",
-    host: process.env.DB_Host,
-    port: +process.env.DB_Host,
-    username: "root",
-    password: "root",
-    database: "parsol_db",
+    host: process.env.DB_HOST,
+    port: +process.env.DB_PORT,
+    username: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
     synchronize: true,
     logging: false,
     entities: [
@@ -20,3 +20,4 @@ export const AppDataSource = new DataSource({
     migrations: [],
     subscribers: [],
 });
+   

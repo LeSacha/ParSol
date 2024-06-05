@@ -6,6 +6,7 @@
           "DOM"
        ],
        "target": "es5",
+       "typeRoots": ["./src/modules"],
        "module": "commonjs",
        "moduleResolution": "node",
        "outDir": "./build",
