@@ -1,7 +1,7 @@
 version: "3"
 services:
   back:
-    # image: parsol_back:latest
+    # image: registry.alt-tools.tech/kiri_parsol/back_express:prod
     build: 
       context: .
     environment:
@@ -14,6 +14,12 @@ services:
       DB_NAME: parsol_db
       DB_PORT: 3306
       DB_HOST: db
+      TYPE_ORM_ENTITIE_1: ./build/entities/*.js
+      TYPE_ORM_ENTITIE_2: ./build/entities/*/*.js
+      TYPE_ORM_ENTITIE_3: ./build/entities/*/*/*.js
+      TYPE_ORM_ENTITIE_4: ./build/entities/*/*/*/*.js
+    networks: 
+      - default
     depends_on:
       - db
     ports:
@@ -28,6 +34,8 @@ services:
       MYSQL_USER: "user"
       MYSQL_PASSWORD: "password"
       MYSQL_ROOT_PASSWORD: "root"
+    networks: 
+      - default
     ports:
       - "3306:3306"
     volumes:
@@ -46,3 +54,5 @@ services:
 
 volumes:
   my-db-mysql2:
+networks:
+  default:
